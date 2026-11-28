@@ -1,5 +1,14 @@
 # Release Notes
 
+## 1.0.13
+- Fix issue with Unarmed Strike using the wrong To Hit calculation.
+- Fix issue with some spells not showing To Hit or DC when they should.
+- Show attack roll or save DC in the Spellcasting list section.
+- Fix issue with spell damage not including the spellcasting ability modifier when upcasting.
+- Invert spell slot tracking, so they appear to count up rather than down.
+- Fix issue with spellcasting ability modifier or a fixed value not being included in the damage roll when upcasting.
+- Improve handling of when racial Ability Score Increase should be applied.
+
 ## 1.0.12
 - Improve handling of spell durations, add handling for generic types.
 

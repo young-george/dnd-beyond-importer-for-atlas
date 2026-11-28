@@ -60,6 +60,7 @@ export interface DdbStat {
 }
 
 export interface DdbDice {
+    fixedValue: number;
     diceCount: number;
     diceValue: number;
     diceString: string;
@@ -107,6 +108,7 @@ export interface DdbRange {
 
 export interface DdbDefinition {
     grantedModifiers: DdbModifier[];
+    grantedFeats: {name: string}[];
     id?: number;
     entityTypeId?: number;
     definitionKey?: string;

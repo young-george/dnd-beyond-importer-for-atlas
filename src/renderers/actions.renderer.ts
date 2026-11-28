@@ -185,7 +185,7 @@ export default class ActionsRenderer extends AbstractRenderer {
         }
 
         // Unarmed strike always present
-        const unarmedModifier = Math.max(this.character.stats.str.mod, this.character.raw.classes?.some(c => c.definition?.name === "Monk") ? this.character.stats.dex.mod : 0);
+        const unarmedModifier = Math.max(this.character.stats.str.mod, this.character.raw.classes?.some(c => c.definition?.name === "Monk") ? this.character.stats.dex.mod : -Infinity);
 
         const unarmedDamageDie: {
             diceValue: number; 
@@ -229,7 +229,7 @@ export default class ActionsRenderer extends AbstractRenderer {
                 if (action.activation?.activationType != 3 && action.activation?.activationType != 4) continue;
             }
             
-            const spellcastingAbilityId = action.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.id == action.characterClassId)?.definition?.spellCastingAbilityId;
+            const spellcastingAbilityId = action.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.id == action.characterClassId)?.definition?.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.definition?.spellCastingAbilityId)?.definition?.spellCastingAbilityId;
             
             const spellAttackBonus = spellcastingAbilityId ?
                 (this.character.getSpellcastingModifier(spellcastingAbilityId) +
@@ -237,7 +237,7 @@ export default class ActionsRenderer extends AbstractRenderer {
                 (this.character.allModifiers.find(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.value ?? 0))
                 : null;
             
-            const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(action.spellCastingAbilityId) + (this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
+            const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(spellcastingAbilityId) + (this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
             
             const damages = action.definition?.modifiers?.filter(mod => mod.type === "damage") ?? [];
             const damageBonuses = this.character.allModifiers.filter(mod => mod.subType === "bonus-damage" && mod.friendlyTypeName === action.definition?.name)?.sum(m => (m.statId ? this.character.statsById[m.statId].mod : m.value) ?? 0) ?? 0;

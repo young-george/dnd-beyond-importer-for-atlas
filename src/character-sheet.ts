@@ -9,12 +9,12 @@ export default class CharacterSheet {
     get allModifiers(): DdbModifier[] {
         
         const isMultiClass = (this.raw.classes?.length ?? 0) > 1;
-        const hasBackground = this.raw.background?.definition?.id != null;
+        const hasBackgroundAbilityScoreIncrease = this.raw.background?.definition?.grantedFeats?.find(f => f.name == "Ability Scores") != null;
         const raceStatIncreasesId = this.raw.options?.race.find(o => o.componentTypeId === 1960452172)?.definition?.entityTypeId;
         
         return [
             ...(this.raw.modifiers?.class ?? []),
-            ...(this.raw.modifiers?.race?.filter(m => !(hasBackground && m.componentTypeId === raceStatIncreasesId)) ?? []),
+            ...(this.raw.modifiers?.race?.filter(m => !(hasBackgroundAbilityScoreIncrease && m.componentTypeId === raceStatIncreasesId)) ?? []),
             ...(this.raw.modifiers?.background ?? []),
             ...(this.raw.modifiers?.feat ?? []),
             ...(this.raw.modifiers?.item ?? []),
