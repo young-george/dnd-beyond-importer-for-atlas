@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.7
+importer_version: 1.1.0
 dndbeyond_id: 164732427
 name: Ak'tar
 species: "Orc"
@@ -18,6 +18,11 @@ tags: ["dnd-character", "orc", "Barbarian"]
 proficiency_bonus: "+3"
 pb: "+3"
 image: [[Ak'tar_164732427.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 50
 hp_current: 50
 hp_temp: 0
@@ -30,7 +35,17 @@ hit_dice_pool:
   - name: "Barbarian (d12)"
     max: 5
     used: 0
-initiative: "+2"
+death_save_success:
+- name: Success
+  max: 3
+  used: 3
+  templateMax: 3
+death_save_failure:
+- name: Failure
+  max: 3
+  used: 3
+  templateMax: 3
+initiative: +2 
 ac: 14
 speed: 40
 stats:
@@ -41,36 +56,48 @@ stats:
   - 10
   - 12
 saves:
-- str: " +6"
-- dex: " +2"
-- con: " +5"
-- int: " -1"
-- wis: " +0"
-- cha: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +1"
-acrobatics_override: " +2"
-animal_handling_override: " +0"
-arcana_override: " -1"
-athletics_override: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +6"
-deception_override: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +1"
-history_override: " -1"
-insight_override: " +0"
-intimidation_override: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +4"
-investigation_override: " -1"
-medicine_override: " +3"
-nature_override: " -1"
-perception_override: " +3"
-performance_override: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +1"
-persuasion_override: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +1"
-religion_override: " -1"
-sleight_of_hand_override: " +2"
-stealth_override: " +2"
-survival_override: " +3"
-
+- str: "+6 "
+- dex: "+2 adv"
+- con: "+5 "
+- int: "-1 "
+- wis: "+0 "
+- cha: "+1 adv"
+acrobatics_prof: ◇
+acrobatics_override: "+2 "
+animal_handling_prof: ◇
+animal_handling_override: "+0 "
+arcana_prof: ◇
+arcana_override: "-1 "
 athletics_prof: ◆
+athletics_override: "+6 adv"
+deception_prof: ◇
+deception_override: "+1 adv"
+history_prof: ◇
+history_override: "-1 "
+insight_prof: ◇
+insight_override: "+0 "
 intimidation_prof: ◆
+intimidation_override: "+4 adv"
+investigation_prof: ◇
+investigation_override: "-1 "
 medicine_prof: ◆
+medicine_override: "+3 "
+nature_prof: ◇
+nature_override: "-1 "
 perception_prof: ◆
+perception_override: "+3 "
+performance_prof: ◇
+performance_override: "+1 adv"
+persuasion_prof: ◇
+persuasion_override: "+1 adv"
+religion_prof: ◇
+religion_override: "-1 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "+2 "
+stealth_prof: ◇
+stealth_override: "+2 "
 survival_prof: ◆
+survival_override: "+3 "
 damage_resistances: Bludgeoning, Piercing, Slashing
 damage_immunities: None
 damage_vulnerabilities: None
@@ -129,7 +156,7 @@ bonus_actions:
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: " Uses: / short rest"
 - name: "Enhanced Dual Wielding"
   range: ""
   attack: ""
@@ -147,7 +174,7 @@ bonus_actions:
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
 
 otheractions:
 - name: "Rage: Primal Knowledge"
@@ -161,7 +188,7 @@ otheractions:
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
 
 class_features:
 - name: "Core Barbarian Traits"
@@ -224,7 +251,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

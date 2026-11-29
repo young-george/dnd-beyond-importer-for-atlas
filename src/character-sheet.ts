@@ -1,4 +1,4 @@
-import {DdbCharacter, DdbModifier, DdbStat, DnDBeyondImporterSettings, Stat, Stats} from "./types";
+import {DdbCharacter, DdbModifier, DdbStat, DnDBeyondImporterSettings, SheetFrontmatter, Stat, Stats} from "./types";
 
 export default class CharacterSheet {
     
@@ -47,7 +47,7 @@ export default class CharacterSheet {
         return this.statsById[spellcastingAbilityId]?.mod ?? 0;
     }
     
-    constructor(public raw: DdbCharacter, private settings: Partial<DnDBeyondImporterSettings> = {}) {
+    constructor(public raw: DdbCharacter, private existingFrontmatter?: SheetFrontmatter, private settings: Partial<DnDBeyondImporterSettings> = {}) {
         this.stats = this.computeStats(raw);
         this.statsById = [
             {} as Stat, // 0 index is unused
@@ -117,5 +117,12 @@ export default class CharacterSheet {
         // return name;
         this.linkedDescriptions.push({name, description});
         return `**[${name}](#${name?.replace(/\s+/g, '%20').replace(':', '') ?? ""})**`;
+    }
+    
+    useAtlasResource<T>(atlasSelector: (frontMatter: SheetFrontmatter) => T, ddbSelector: (char: CharacterSheet) => T): T {
+        if (this.settings.atlasResources && this.existingFrontmatter){
+            return atlasSelector(this.existingFrontmatter) as T;
+        }
+        return ddbSelector(this) as T;
     }
 }

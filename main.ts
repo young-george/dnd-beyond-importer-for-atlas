@@ -4,9 +4,15 @@ import {
 	Plugin,
 	requestUrl,
 	TFile,
-	WorkspaceLeaf, MarkdownView,
+	WorkspaceLeaf, MarkdownView, Menu,
 } from "obsidian";
-import {DdbApiResponse, DEFAULT_SETTINGS, DnDBeyondImporterSettings, PartyInventory} from "./src/types";
+import {
+	DdbApiResponse,
+	DEFAULT_SETTINGS,
+	DnDBeyondImporterSettings,
+	PartyInventory,
+	SheetFrontmatter
+} from "./src/types";
 import DnDBeyondSettingTab, {PluginWithSettings} from "./src/settings-tab";
 import ImportModal from "./src/import-modal";
 import MarkdownBuilder from "./src/markdown.builder";
@@ -123,44 +129,76 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 
 			const refreshBtn = row.createEl("button", { cls: "dndbi-refresh-btn" });
 			refreshBtn.setText("🔄 Refresh sheet from D&D Beyond");
-
+			
 			if (!charId) {
 				refreshBtn.disabled = true;
 				refreshBtn.title = "This note has no D&D Beyond character ID.";
 			} else {
-				refreshBtn.addEventListener("click", () => {
-					const originalLabel = "🔄 Refresh from D&D Beyond";
-					refreshBtn.setText("⏳ Refreshing…");
-					refreshBtn.disabled = true;
-					refreshBtn.classList.remove("dndbi-flash-success", "dndbi-flash-error");
+				this.registerDomEvent(refreshBtn, 'contextmenu', (event: MouseEvent) => {
+					event.preventDefault();
 
-					const view = this.app.workspace.getActiveViewOfType(MarkdownView);
-					if (view) {
-						// rebuildView() is an internal WorkspaceLeaf method
-						(view.leaf as unknown as { rebuildView: () => void }).rebuildView();
-					}
-		
-					this.importCharacter(charId).then(() => {
-						refreshBtn.setText("✅ Refreshed");
-						refreshBtn.classList.add("dndbi-flash-success");
-					}).catch((e: unknown) => {
-						const msg = e instanceof Error ? e.message : String(e);
-						new Notice(`❌ Refresh failed: ${msg}`, 4000);
-						refreshBtn.setText("❌ Refresh failed");
-						refreshBtn.classList.add("dndbi-flash-error");
-						console.error("[DnD Beyond Importer]", e);
-					}).finally(() => {
-						window.setTimeout(() => {
-							refreshBtn.setText(originalLabel);
-							refreshBtn.classList.remove("dndbi-flash-success", "dndbi-flash-error");
-							refreshBtn.disabled = false;
-						}, 1600);
-					});
+					const menu = new Menu();
+					menu.setUseNativeMenu(false);
+
+					menu.addItem((item) =>
+						item
+							.setTitle('Refresh sheet and resources')
+							.setDisabled(!this.pluginSettings.atlasResources)
+							.onClick(() => {
+								this.refreshSheet(refreshBtn, charId, true);
+							})
+					).addItem((item) =>
+						item
+							.setTitle(
+								this.pluginSettings.atlasResources ?
+								'Refreshes the character sheet and overrides\n' +
+								'Atlas resources with D&D Beyond values, even\n' +
+								'when \'Track resources in Atlas\' is enabled.' : 
+								'\'Track resources in Atlas\' is disabled, resources\n' +
+								'are always refreshed from D&D Beyond.')
+							.setIsLabel(true)
+					);
+
+					menu.showAtMouseEvent(event);
+				});
+				
+				refreshBtn.addEventListener("click", () => {
+					this.refreshSheet(refreshBtn, charId);
 				});
 			}
 		});
 	}
 
+	refreshSheet(refreshBtn: HTMLButtonElement, charId: string, forceSkipAtlasResources = false) {
+		const originalLabel = "🔄 Refresh from D&D Beyond";
+		refreshBtn.setText("⏳ Refreshing…");
+		refreshBtn.disabled = true;
+		refreshBtn.classList.remove("dndbi-flash-success", "dndbi-flash-error");
+
+		const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+		if (view) {
+			// rebuildView() is an internal WorkspaceLeaf method
+			(view.leaf as unknown as { rebuildView: () => void }).rebuildView();
+		}
+
+		this.importCharacter(charId, forceSkipAtlasResources).then(() => {
+			refreshBtn.setText("✅ Refreshed");
+			refreshBtn.classList.add("dndbi-flash-success");
+		}).catch((e: unknown) => {
+			const msg = e instanceof Error ? e.message : String(e);
+			new Notice(`❌ Refresh failed: ${msg}`, 4000);
+			refreshBtn.setText("❌ Refresh failed");
+			refreshBtn.classList.add("dndbi-flash-error");
+			console.error("[DnD Beyond Importer]", e);
+		}).finally(() => {
+			window.setTimeout(() => {
+				refreshBtn.setText(originalLabel);
+				refreshBtn.classList.remove("dndbi-flash-success", "dndbi-flash-error");
+				refreshBtn.disabled = false;
+			}, 1600);
+		});
+	}
+	
 	async loadSettings() {
 		const loaded = (await this.loadData()) as Partial<DnDBeyondImporterSettings> | null;
 		this.pluginSettings = Object.assign({}, DEFAULT_SETTINGS, loaded ?? {});
@@ -170,7 +208,12 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 		await this.saveData(this.pluginSettings);
 	}
 	
-	async importCharacter(idOrUrl: string): Promise<void> {
+	async importCharacter(idOrUrl: string, forceSkipAtlasResources = false): Promise<void> {
+		
+		const settingsToUse = {...this.pluginSettings};
+		if (forceSkipAtlasResources) {
+			settingsToUse.atlasResources = false;
+		}
 		
 		const id = extractCharacterId(idOrUrl);
 		if (!id) {
@@ -219,7 +262,7 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 		
 		let markdown: string;
 		try {
-			markdown = MarkdownBuilder.buildMarkdown(data, this.pluginSettings, existing ? this.app.metadataCache.getFileCache(existing)?.frontmatter : undefined);
+			markdown = MarkdownBuilder.buildMarkdown(data, settingsToUse, existing ? this.app.metadataCache.getFileCache(existing)?.frontmatter as SheetFrontmatter : undefined);
 		} catch (e) {
 			const msg = e instanceof Error ? e.message : String(e);
 			new Notice(`❌ Failed to build character note: ${msg}`, 5000);

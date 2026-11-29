@@ -36,11 +36,19 @@ spell_attack_bonus: ${spellAttackBonus >= 0 ? `+${spellAttackBonus}` : `${spellA
         const slots = this.getSpellSlots();
         if (!slots || !this.character.spellcastingModifier) return "";
 
-        const slotDetails = slots.map((s, i) => ({
-            name: `${i + 1}${Utilities.getOrdinal(i + 1)} Level`,
-            max: s,
-            used: s - (this.character.raw.spellSlots?.[i]?.used ?? 0)
-        }));
+        const slotDetails = slots.map((s, i) => {
+            const slotName =  `${i + 1}${Utilities.getOrdinal(i + 1)} Level`
+            const used = this.character.useAtlasResource(
+                (frontMatter) => frontMatter?.slots?.find(d => d.name === slotName)?.used ?? 0,
+                (char) => s - (char.raw.spellSlots?.[i]?.used ?? 0)
+            );
+            return {
+                name: slotName,
+                max: s,
+                used
+            }
+        });
+
 
         return `slots:\n${slotDetails.map((s) => `- name: ${s.name}\n  max: ${s.max}\n  used: ${s.used}`).join("\n")}\n`;
     }

@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.7
+importer_version: 1.1.0
 dndbeyond_id: 171620138
 name: All feats
 species: "Human"
@@ -18,6 +18,11 @@ tags: ["dnd-character", "human", "Barbarian", "Fighter"]
 proficiency_bonus: "+2"
 pb: "+2"
 image: [[All feats_171620138.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 28
 hp_current: 28
 hp_temp: 0
@@ -33,7 +38,17 @@ hit_dice_pool:
   - name: "Fighter (d10)"
     max: 1
     used: 0
-initiative: "+10"
+death_save_success:
+- name: Success
+  max: 3
+  used: 3
+  templateMax: 3
+death_save_failure:
+- name: Failure
+  max: 3
+  used: 3
+  templateMax: 3
+initiative: +10 
 ac: 17
 speed: 40
 stats:
@@ -44,37 +59,48 @@ stats:
   - 11
   - 14
 saves:
-- str: " +2"
-- dex: " +3"
-- con: " +3"
-- int: " +0"
-- wis: " +2"
-- cha: " +2"
-acrobatics_override: " +3"
-animal_handling_override: " +2"
-arcana_override: " +2"
-athletics_override: " +0"
-deception_override: " +4"
-history_override: " +2"
-insight_override: " +2"
-intimidation_override: " +2"
-investigation_override: " +0"
-medicine_override: " +0"
-nature_override: " +2"
-perception_override: " +0"
-performance_override: " +2"
-persuasion_override: " +2"
-religion_override: " +0"
-sleight_of_hand_override: " +3"
-stealth_override: " +3"
-survival_override: " +0"
-
+- str: "+2 "
+- dex: "+3 "
+- con: "+3 "
+- int: "+0 "
+- wis: "+2 "
+- cha: "+2 "
+acrobatics_prof: ◇
+acrobatics_override: "+3 "
 animal_handling_prof: ◆
+animal_handling_override: "+2 "
 arcana_prof: ◆
+arcana_override: "+2 "
+athletics_prof: ◇
+athletics_override: "+0 "
 deception_prof: ◆
+deception_override: "+4 "
 history_prof: ◆
+history_override: "+2 "
 insight_prof: ◆
+insight_override: "+2 "
+intimidation_prof: ◇
+intimidation_override: "+2 "
+investigation_prof: ◇
+investigation_override: "+0 "
+medicine_prof: ◇
+medicine_override: "+0 "
 nature_prof: ◆
+nature_override: "+2 "
+perception_prof: ◇
+perception_override: "+0 "
+performance_prof: ◇
+performance_override: "+2 "
+persuasion_prof: ◇
+persuasion_override: "+2 "
+religion_prof: ◇
+religion_override: "+0 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "+3 "
+stealth_prof: ◇
+stealth_override: "+3 "
+survival_prof: ◇
+survival_override: "+0 "
 damage_resistances: Damage Dealt by Traps
 damage_immunities: None
 damage_vulnerabilities: None
@@ -114,9 +140,9 @@ actions:
 - name: "Chromatic Orb"
   range: "90 ft"
   attack: "+2"
-  damage: "3d8 + 3d8 + 3d8 + 3d8 + 3d8 + 3d8"
+  damage: "3d8"
   type: "Acid, Cold, Fire, Lightning, Poison, Thunder"
-  desc: " <input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
 - name: "Fire Bolt"
   range: "120 ft"
   attack: "+2"
@@ -201,13 +227,13 @@ bonus_actions:
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
 - name: "Gift of the Chromatic Dragon: Chromatic Infusion"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
 - name: "Great Weapon Master Attack"
   range: ""
   attack: ""
@@ -231,13 +257,13 @@ bonus_actions:
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
 - name: "Second Wind"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
 - name: "Shield Master Shove"
   range: ""
   attack: ""
@@ -263,13 +289,13 @@ reactions:
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: " Uses: / long rest"
 - name: "Gift of the Metallic Dragon: Protective Wings"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: " Uses: / long rest"
 - name: "Interception"
   range: ""
   attack: ""
@@ -319,13 +345,13 @@ otheractions:
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: " Uses: / long rest"
 - name: "Chef: Special Food"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ short rest"
 - name: "Crusher"
   range: ""
   attack: ""
@@ -349,7 +375,7 @@ otheractions:
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: " Uses: / long rest"
 - name: "Maneuvers: Bait and Switch"
   range: ""
   attack: ""
@@ -379,7 +405,7 @@ otheractions:
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: " Uses: / undefined"
 - name: "Pull (Atgeir)"
   range: ""
   attack: ""
@@ -421,7 +447,7 @@ otheractions:
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
 - name: "Topple (Blunderbuss (Steinhardt's)) "
   range: ""
   attack: ""
@@ -436,48 +462,56 @@ otheractions:
   desc: " "
 spellcasting:
 - name: " " 
+  attack: ""
   range: undefined
-  duration: Unknown
+  duration: undefined
   cost: "Other"
   damage: 
   type: 
 - name: " " 
+  attack: ""
   range: undefined
-  duration: Unknown
+  duration: undefined
   cost: "Other"
   damage: 
   type: 
 - name: "Acid Splash " 
+  attack: "DC10 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 1d6
   type: Acid
 - name: "Fire Bolt " 
+  attack: "+2"
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
   damage: 1d10
   type: Fire
 - name: "Guidance " 
+  attack: ""
   range: Touch
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Light " 
+  attack: ""
   range: Touch
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Poison Spray " 
+  attack: "+2"
   range: 30 ft
   duration: Instantaneous
   cost: "Action"
   damage: 1d12
   type: Poison
 - name: "Starry Wisp " 
+  attack: "+2"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
@@ -486,182 +520,25 @@ spellcasting:
 
 tab_2:
 - name: "Bane " 
+  attack: "DC12 CHA"
   range: 30 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Charm Person " 
+  attack: "DC10 WIS"
   range: 30 ft
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Chromatic Orb " 
+  attack: "+2"
   range: 90 ft
   duration: Instantaneous
   cost: "Action"
   damage: 3d8
-  type: Acid, Cold, Fire, Lightning, Poison, Thunder
-
-tab_3:
-- name: "Bane (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Charm Person (Upcast)" 
-  range: 30 ft
-  duration: Up to 1 hour
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Chromatic Orb (Upcast)" 
-  range: 90 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 4d8 + 4d8 + 4d8 + 4d8 + 4d8 + 4d8
-  type: Acid, Cold, Fire, Lightning, Poison, Thunder
-
-tab_4:
-- name: "Bane (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Charm Person (Upcast)" 
-  range: 30 ft
-  duration: Up to 1 hour
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Chromatic Orb (Upcast)" 
-  range: 90 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 5d8 + 5d8 + 5d8 + 5d8 + 5d8 + 5d8
-  type: Acid, Cold, Fire, Lightning, Poison, Thunder
-
-tab_5:
-- name: "Bane (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Charm Person (Upcast)" 
-  range: 30 ft
-  duration: Up to 1 hour
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Chromatic Orb (Upcast)" 
-  range: 90 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 6d8 + 6d8 + 6d8 + 6d8 + 6d8 + 6d8
-  type: Acid, Cold, Fire, Lightning, Poison, Thunder
-
-tab_6:
-- name: "Bane (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Charm Person (Upcast)" 
-  range: 30 ft
-  duration: Up to 1 hour
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Chromatic Orb (Upcast)" 
-  range: 90 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 7d8 + 7d8 + 7d8 + 7d8 + 7d8 + 7d8
-  type: Acid, Cold, Fire, Lightning, Poison, Thunder
-
-tab_7:
-- name: "Bane (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Charm Person (Upcast)" 
-  range: 30 ft
-  duration: Up to 1 hour
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Chromatic Orb (Upcast)" 
-  range: 90 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 8d8 + 8d8 + 8d8 + 8d8 + 8d8 + 8d8
-  type: Acid, Cold, Fire, Lightning, Poison, Thunder
-
-tab_8:
-- name: "Bane (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Charm Person (Upcast)" 
-  range: 30 ft
-  duration: Up to 1 hour
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Chromatic Orb (Upcast)" 
-  range: 90 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 9d8 + 9d8 + 9d8 + 9d8 + 9d8 + 9d8
-  type: Acid, Cold, Fire, Lightning, Poison, Thunder
-
-tab_9:
-- name: "Bane (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Charm Person (Upcast)" 
-  range: 30 ft
-  duration: Up to 1 hour
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Chromatic Orb (Upcast)" 
-  range: 90 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 10d8 + 10d8 + 10d8 + 10d8 + 10d8 + 10d8
-  type: Acid, Cold, Fire, Lightning, Poison, Thunder
-
-tab_10:
-- name: "Bane (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Charm Person (Upcast)" 
-  range: 30 ft
-  duration: Up to 1 hour
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Chromatic Orb (Upcast)" 
-  range: 90 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 11d8 + 11d8 + 11d8 + 11d8 + 11d8 + 11d8
   type: Acid, Cold, Fire, Lightning, Poison, Thunder
 class_features:
 - name: "Core Barbarian Traits"
@@ -795,7 +672,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

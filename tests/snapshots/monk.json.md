@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.7
+importer_version: 1.1.0
 dndbeyond_id: 173042556
 name: Monk
 species: "Human"
@@ -18,6 +18,11 @@ tags: ["dnd-character", "human", "Monk"]
 proficiency_bonus: "+5"
 pb: "+5"
 image: [[Monk_173042556.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 81
 hp_current: 81
 hp_temp: 0
@@ -30,7 +35,17 @@ hit_dice_pool:
   - name: "Monk (d8)"
     max: 13
     used: 0
-initiative: "+7"
+death_save_success:
+- name: Success
+  max: 3
+  used: 3
+  templateMax: 3
+death_save_failure:
+- name: Failure
+  max: 3
+  used: 3
+  templateMax: 3
+initiative: +7 
 ac: 12
 speed: 50
 stats:
@@ -41,34 +56,48 @@ stats:
   - 10
   - 8
 saves:
-- str: " +7"
-- dex: " +7"
-- con: " +1"
-- int: " +1"
-- wis: " +0"
-- cha: " -1"
-acrobatics_override: " +2"
-animal_handling_override: " +5"
-arcana_override: " +1"
-athletics_override: " +7"
-deception_override: " -1"
-history_override: " +1"
-insight_override: " +5"
-intimidation_override: " -1"
-investigation_override: " +1"
-medicine_override: " +0"
-nature_override: " +1"
-perception_override: " +0"
-performance_override: " -1"
-persuasion_override: " -1"
-religion_override: " +1"
-sleight_of_hand_override: " +2"
-stealth_override: " +2"
-survival_override: " +0"
-
+- str: "+7 "
+- dex: "+7 "
+- con: "+1 "
+- int: "+1 "
+- wis: "+0 "
+- cha: "-1 "
+acrobatics_prof: ◇
+acrobatics_override: "+2 "
 animal_handling_prof: ◆
+animal_handling_override: "+5 "
+arcana_prof: ◇
+arcana_override: "+1 "
 athletics_prof: ◆
+athletics_override: "+7 "
+deception_prof: ◇
+deception_override: "-1 "
+history_prof: ◇
+history_override: "+1 "
 insight_prof: ◆
+insight_override: "+5 "
+intimidation_prof: ◇
+intimidation_override: "-1 "
+investigation_prof: ◇
+investigation_override: "+1 "
+medicine_prof: ◇
+medicine_override: "+0 "
+nature_prof: ◇
+nature_override: "+1 "
+perception_prof: ◇
+perception_override: "+0 "
+performance_prof: ◇
+performance_override: "-1 "
+persuasion_prof: ◇
+persuasion_override: "-1 "
+religion_prof: ◇
+religion_override: "+1 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "+2 "
+stealth_prof: ◇
+stealth_override: "+2 "
+survival_prof: ◇
+survival_override: "+0 "
 damage_resistances: None
 damage_immunities: None
 damage_vulnerabilities: None
@@ -171,7 +200,7 @@ bonus_actions:
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: " Uses: / long rest"
 
 reactions:
 - name: "Deflect Attack"
@@ -211,13 +240,13 @@ otheractions:
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ short rest"
 - name: "Uncanny Metabolism"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
 
 class_features:
 - name: "Core Monk Traits"
@@ -277,7 +306,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.7
+importer_version: 1.1.0
 dndbeyond_id: 168673586
 name: Therai
 species: "Tiefling"
@@ -18,6 +18,11 @@ tags: ["dnd-character", "tiefling", "Wizard"]
 proficiency_bonus: "+3"
 pb: "+3"
 image: [[Therai_168673586.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 30
 hp_current: 30
 hp_temp: 0
@@ -30,7 +35,17 @@ hit_dice_pool:
   - name: "Wizard (d6)"
     max: 7
     used: 0
-initiative: "+3"
+death_save_success:
+- name: Success
+  max: 3
+  used: 3
+  templateMax: 3
+death_save_failure:
+- name: Failure
+  max: 3
+  used: 3
+  templateMax: 3
+initiative: +3 
 ac: 16
 speed: 30
 stats:
@@ -41,36 +56,48 @@ stats:
   - 10
   - 12
 saves:
-- str: " -1"
-- dex: " +3"
-- con: " +0"
-- int: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +7"
-- wis: " +3"
-- cha: " +1"
-acrobatics_override: " +3"
-animal_handling_override: " +0"
-arcana_override: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +7"
-athletics_override: " -1"
-deception_override: " +1"
-history_override: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +4"
-insight_override: " +0"
-intimidation_override: " +1"
-investigation_override: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +7"
-medicine_override: " +0"
-nature_override: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +4"
-perception_override: " +0"
-performance_override: " +4"
-persuasion_override: " +1"
-religion_override: " <span style=\"color:#22c55e;font-weight:700;\">▲A</span> +4"
-sleight_of_hand_override: " +6"
-stealth_override: " +6"
-survival_override: " +0"
-
+- str: "-1 "
+- dex: "+3 "
+- con: "+0 "
+- int: "+7 adv"
+- wis: "+3 "
+- cha: "+1 "
+acrobatics_prof: ◇
+acrobatics_override: "+3 "
+animal_handling_prof: ◇
+animal_handling_override: "+0 "
 arcana_prof: ◆
+arcana_override: "+7 adv"
+athletics_prof: ◇
+athletics_override: "-1 "
+deception_prof: ◇
+deception_override: "+1 "
+history_prof: ◇
+history_override: "+4 adv"
+insight_prof: ◇
+insight_override: "+0 "
+intimidation_prof: ◇
+intimidation_override: "+1 "
 investigation_prof: ◆
+investigation_override: "+7 adv"
+medicine_prof: ◇
+medicine_override: "+0 "
+nature_prof: ◇
+nature_override: "+4 adv"
+perception_prof: ◇
+perception_override: "+0 "
 performance_prof: ◆
+performance_override: "+4 "
+persuasion_prof: ◇
+persuasion_override: "+1 "
+religion_prof: ◇
+religion_override: "+4 adv"
 sleight_of_hand_prof: ◆
+sleight_of_hand_override: "+6 "
 stealth_prof: ◆
+stealth_override: "+6 "
+survival_prof: ◇
+survival_override: "+0 "
 damage_resistances: Fire
 damage_immunities: None
 damage_vulnerabilities: None
@@ -89,12 +116,6 @@ actions:
   damage: "1d8+3"
   type: "Piercing"
   desc: "Finesse, Vex "
-- name: "Unarmed Strike"
-  range: "5 ft"
-  attack: "+3"
-  damage: "1"
-  type: "Bludgeoning"
-  desc: " "
 - name: "Scorching Ray"
   range: "120 ft"
   attack: "+8"
@@ -114,20 +135,50 @@ actions:
   type: "Lightning, Lightning"
   desc: " "
 bonus_actions:
-- name: "Spells"
-  range: ""
+- name: "Dragon's Breath"
+  range: "Touch"
+  attack: "DC16 DEX"
+  damage: "3d6"
+  type: "Acid, Cold, Fire, Lightning, Poison"
+  desc: " "
+- name: "Misty Step"
+  range: "Self"
   attack: ""
   damage: ""
   type: ""
-  desc: "Misty Step, Shadow Blade, Dragon's Breath "
+  desc: " "
+- name: "Shadow Blade"
+  range: "Self"
+  attack: ""
+  damage: "2d8"
+  type: "Psychic"
+  desc: " "
 - name: "Bladesong"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: " Uses: / long rest"
 
 reactions:
+- name: "Counterspell"
+  range: "60 ft"
+  attack: ""
+  damage: ""
+  type: ""
+  desc: " "
+- name: "Feather Fall"
+  range: "60 ft"
+  attack: ""
+  damage: ""
+  type: ""
+  desc: " "
+- name: "Shield"
+  range: "Self"
+  attack: ""
+  damage: ""
+  type: ""
+  desc: " "
 - name: "Reactive Spell"
   range: ""
   attack: ""
@@ -141,7 +192,7 @@ otheractions:
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
 - name: "Cantrip Formulas"
   range: ""
   attack: ""
@@ -155,16 +206,16 @@ spell_attack_bonus: +8
 slots:
 - name: 1st Level
   max: 4
-  used: 0
+  used: 4
 - name: 2nd Level
   max: 3
-  used: 0
+  used: 3
 - name: 3rd Level
   max: 3
-  used: 0
+  used: 3
 - name: 4th Level
   max: 1
-  used: 0
+  used: 1
 - name: 5th Level
   max: 0
   used: 0
@@ -183,114 +234,133 @@ slots:
 
 tab_3:
 - name: "Alter Self " 
+  attack: ""
   range: Self
   duration: Concentration, up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Burning Hands (Upcast)" 
+  attack: "DC16 DEX"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 4d6
   type: Fire
 - name: "Catapult (Upcast)" 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 4d8
   type: Bludgeoning
 - name: "Darkness " 
+  attack: ""
   range: 60 ft
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Darkness " 
+  attack: ""
   range: 60 ft
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Dragon's Breath " 
+  attack: "DC16 DEX"
   range: Touch
   duration: Concentration, up to 1 minute
   cost: "Bonus Action"
   damage: 3d6
   type: Acid, Cold, Fire, Lightning, Poison
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 3d10
   type: Fire
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 3d10
   type: Fire
 - name: "Knock " 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 
   type: 
 - name: "Magic Missile (Upcast)" 
+  attack: ""
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
-  damage: 1d4
+  damage: 1d4 +1
   type: Force
 - name: "Misty Step " 
+  attack: ""
   range: Self
   duration: Instantaneous
   cost: "Bonus Action"
   damage: 
   type: 
 - name: "Rime's Binding Ice " 
+  attack: "DC16 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 3d8
   type: Cold
 - name: "Rope Trick " 
+  attack: ""
   range: Touch
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Scorching Ray " 
+  attack: "+8"
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
   damage: 2d6
   type: Fire
 - name: "Shadow Blade " 
+  attack: ""
   range: Self
   duration: Concentration, up to 1 minute
   cost: "Bonus Action"
   damage: 3d8
   type: Psychic
 - name: "Shatter " 
+  attack: "DC16 CON"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 3d8
   type: Thunder
 - name: "Thunderwave (Upcast)" 
+  attack: "DC16 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 3d8
   type: Thunder
 - name: "Witch Bolt (Upcast)" 
+  attack: "+8"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 3d12 + 1d12
-  type: Lightning, Lightning
+  type: Lightning
 - name: "Wither and Bloom " 
+  attack: "DC16 CON"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
@@ -299,224 +369,261 @@ tab_3:
 
 tab_2:
 - name: "Burning Hands " 
+  attack: "DC16 DEX"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 3d6
   type: Fire
 - name: "Catapult " 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 3d8
   type: Bludgeoning
 - name: "Comprehend Languages " 
+  attack: ""
   range: Self
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Detect Magic " 
+  attack: ""
   range: Self
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Feather Fall " 
+  attack: ""
   range: 60 ft
   duration: Up to 1 minute
   cost: "Reaction"
   damage: 
   type: 
 - name: "Find Familiar " 
+  attack: ""
   range: 10 ft
   duration: Instantaneous
   cost: "Time: 1 hour"
   damage: 
   type: 
 - name: "Hellish Rebuke " 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 2d10
   type: Fire
 - name: "Hellish Rebuke " 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 2d10
   type: Fire
 - name: "Identify " 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Time: 1 minute"
   damage: 
   type: 
 - name: "Magic Missile " 
+  attack: ""
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
-  damage: 1d4 + 1
+  damage: 1d4 + 1 + 1
   type: Force
 - name: "Protection from Evil and Good " 
+  attack: ""
   range: Touch
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Shield " 
+  attack: ""
   range: Self
   duration: Up to 1 round
   cost: "Reaction"
   damage: 
   type: 
 - name: "Tasha's Hideous Laughter " 
+  attack: "DC16 WIS"
   range: 30 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Tenser's Floating Disk " 
+  attack: ""
   range: 30 ft
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Thunderwave " 
+  attack: "DC16 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 2d8
   type: Thunder
 - name: "Witch Bolt " 
+  attack: "+8"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 2d12 + 1d12
-  type: Lightning, Lightning
+  type: Lightning
 
 tab_4:
 - name: "Burning Hands (Upcast)" 
+  attack: "DC16 DEX"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 5d6
   type: Fire
 - name: "Catapult (Upcast)" 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 5d8
   type: Bludgeoning
 - name: "Counterspell " 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 
   type: 
 - name: "Dispel Magic " 
+  attack: ""
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
   damage: 
   type: 
 - name: "Dragon's Breath (Upcast)" 
+  attack: "DC16 DEX"
   range: Touch
   duration: Concentration, up to 1 minute
   cost: "Bonus Action"
-  damage: 4d6 + 4d6 + 4d6 + 4d6 + 4d6
+  damage: 4d6
   type: Acid, Cold, Fire, Lightning, Poison
 - name: "Fireball " 
+  attack: "DC16 DEX"
   range: 150 ft
   duration: Instantaneous
   cost: "Action"
   damage: 8d6
   type: Fire
 - name: "Fly " 
+  attack: ""
   range: Touch
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Haste " 
+  attack: ""
   range: 30 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 4d10
   type: Fire
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 4d10
   type: Fire
 - name: "Magic Missile (Upcast)" 
+  attack: ""
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
-  damage: 1d4
+  damage: 1d4 +1
   type: Force
 - name: "Melf's Minute Meteors " 
+  attack: "DC16 DEX"
   range: Self
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 2d6
   type: Fire
 - name: "Rime's Binding Ice (Upcast)" 
+  attack: "DC16 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 4d8
   type: Cold
 - name: "Scorching Ray (Upcast)" 
+  attack: "+8"
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
   damage: 2d6
   type: Fire
 - name: "Shadow Blade (Upcast)" 
+  attack: ""
   range: Self
   duration: Concentration, up to 1 minute
   cost: "Bonus Action"
   damage: 5d8
   type: Psychic
 - name: "Shatter (Upcast)" 
+  attack: "DC16 CON"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 4d8
   type: Thunder
 - name: "Thunderwave (Upcast)" 
+  attack: "DC16 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 4d8
   type: Thunder
 - name: "Tiny Hut " 
+  attack: ""
   range: Self
   duration: Up to 8 hours
   cost: "Time: 1 minute"
   damage: 
   type: 
 - name: "Vampiric Touch " 
+  attack: "+8"
   range: Self
   duration: Concentration, up to 1 minute
   cost: "Action"
-  damage: 3d6
-  type: Necrotic
+  damage: 3d6 + null
+  type: Necrotic, Healing
 - name: "Witch Bolt (Upcast)" 
+  attack: "+8"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 4d12 + 1d12
-  type: Lightning, Lightning
+  type: Lightning
 - name: "Wither and Bloom (Upcast)" 
+  attack: "DC16 CON"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
@@ -525,774 +632,191 @@ tab_4:
 
 tab_5:
 - name: "Burning Hands (Upcast)" 
+  attack: "DC16 DEX"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 6d6
   type: Fire
 - name: "Catapult (Upcast)" 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 6d8
   type: Bludgeoning
 - name: "Counterspell (Upcast)" 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 
   type: 
 - name: "Dispel Magic (Upcast)" 
+  attack: ""
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
   damage: 
   type: 
 - name: "Dragon's Breath (Upcast)" 
+  attack: "DC16 DEX"
   range: Touch
   duration: Concentration, up to 1 minute
   cost: "Bonus Action"
-  damage: 5d6 + 5d6 + 5d6 + 5d6 + 5d6
+  damage: 5d6
   type: Acid, Cold, Fire, Lightning, Poison
 - name: "Fire Shield " 
+  attack: ""
   range: Self
   duration: Up to 10 minutes
   cost: "Action"
   damage: 2d8
   type: Fire, Cold
 - name: "Fireball (Upcast)" 
+  attack: "DC16 DEX"
   range: 150 ft
   duration: Instantaneous
   cost: "Action"
   damage: 9d6
   type: Fire
 - name: "Fly (Upcast)" 
+  attack: ""
   range: Touch
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 5d10
   type: Fire
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC16 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 5d10
   type: Fire
 - name: "Magic Missile (Upcast)" 
+  attack: ""
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
-  damage: 1d4
+  damage: 1d4 +1
   type: Force
 - name: "Melf's Minute Meteors (Upcast)" 
+  attack: "DC16 DEX"
   range: Self
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 2d6
   type: Fire
 - name: "Rime's Binding Ice (Upcast)" 
+  attack: "DC16 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 5d8
   type: Cold
 - name: "Scorching Ray (Upcast)" 
+  attack: "+8"
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
   damage: 2d6
   type: Fire
 - name: "Shadow Blade (Upcast)" 
+  attack: ""
   range: Self
   duration: Concentration, up to 1 minute
   cost: "Bonus Action"
   damage: 8d8
   type: Psychic
 - name: "Shatter (Upcast)" 
+  attack: "DC16 CON"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 5d8
   type: Thunder
 - name: "Thunderwave (Upcast)" 
+  attack: "DC16 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 5d8
   type: Thunder
 - name: "Vampiric Touch (Upcast)" 
+  attack: "+8"
   range: Self
   duration: Concentration, up to 1 minute
   cost: "Action"
-  damage: 4d6
-  type: Necrotic
+  damage: 4d6 + 0dnull
+  type: Necrotic, Healing
 - name: "Vitriolic Sphere " 
+  attack: "DC16 DEX"
   range: 150 ft
   duration: Instantaneous
   cost: "Action"
   damage: 10d4 + 5d4
-  type: Acid, Acid
+  type: Acid
 - name: "Witch Bolt (Upcast)" 
+  attack: "+8"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 5d12 + 1d12
-  type: Lightning, Lightning
+  type: Lightning
 - name: "Wither and Bloom (Upcast)" 
+  attack: "DC16 CON"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 4d6
   type: Necrotic
 
-tab_6:
-- name: "Burning Hands (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 7d6
-  type: Fire
-- name: "Catapult (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 7d8
-  type: Bludgeoning
-- name: "Counterspell (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 
-  type: 
-- name: "Dispel Magic (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Dragon's Breath (Upcast)" 
-  range: Touch
-  duration: Concentration, up to 1 minute
-  cost: "Bonus Action"
-  damage: 6d6 + 6d6 + 6d6 + 6d6 + 6d6
-  type: Acid, Cold, Fire, Lightning, Poison
-- name: "Fireball (Upcast)" 
-  range: 150 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 10d6
-  type: Fire
-- name: "Fly (Upcast)" 
-  range: Touch
-  duration: Concentration, up to 10 minutes
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Hellish Rebuke (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 6d10
-  type: Fire
-- name: "Hellish Rebuke (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 6d10
-  type: Fire
-- name: "Magic Missile (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 1d4
-  type: Force
-- name: "Melf's Minute Meteors (Upcast)" 
-  range: Self
-  duration: Concentration, up to 10 minutes
-  cost: "Action"
-  damage: 2d6
-  type: Fire
-- name: "Rime's Binding Ice (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 6d8
-  type: Cold
-- name: "Scorching Ray (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 2d6
-  type: Fire
-- name: "Shadow Blade (Upcast)" 
-  range: Self
-  duration: Concentration, up to 1 minute
-  cost: "Bonus Action"
-  damage: 11d8
-  type: Psychic
-- name: "Shatter (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 6d8
-  type: Thunder
-- name: "Thunderwave (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 6d8
-  type: Thunder
-- name: "Vampiric Touch (Upcast)" 
-  range: Self
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 5d6
-  type: Necrotic
-- name: "Vitriolic Sphere (Upcast)" 
-  range: 150 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 12d4 + 5d4
-  type: Acid, Acid
-- name: "Witch Bolt (Upcast)" 
-  range: 60 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 6d12 + 1d12
-  type: Lightning, Lightning
-- name: "Wither and Bloom (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 5d6
-  type: Necrotic
-
-tab_7:
-- name: "Burning Hands (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 8d6
-  type: Fire
-- name: "Catapult (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 8d8
-  type: Bludgeoning
-- name: "Counterspell (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 
-  type: 
-- name: "Dispel Magic (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Dragon's Breath (Upcast)" 
-  range: Touch
-  duration: Concentration, up to 1 minute
-  cost: "Bonus Action"
-  damage: 7d6 + 7d6 + 7d6 + 7d6 + 7d6
-  type: Acid, Cold, Fire, Lightning, Poison
-- name: "Fireball (Upcast)" 
-  range: 150 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 11d6
-  type: Fire
-- name: "Fly (Upcast)" 
-  range: Touch
-  duration: Concentration, up to 10 minutes
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Hellish Rebuke (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 7d10
-  type: Fire
-- name: "Hellish Rebuke (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 7d10
-  type: Fire
-- name: "Magic Missile (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 1d4
-  type: Force
-- name: "Melf's Minute Meteors (Upcast)" 
-  range: Self
-  duration: Concentration, up to 10 minutes
-  cost: "Action"
-  damage: 2d6
-  type: Fire
-- name: "Rime's Binding Ice (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 7d8
-  type: Cold
-- name: "Scorching Ray (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 2d6
-  type: Fire
-- name: "Shadow Blade (Upcast)" 
-  range: Self
-  duration: Concentration, up to 1 minute
-  cost: "Bonus Action"
-  damage: 14d8
-  type: Psychic
-- name: "Shatter (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 7d8
-  type: Thunder
-- name: "Thunderwave (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 7d8
-  type: Thunder
-- name: "Vampiric Touch (Upcast)" 
-  range: Self
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 6d6
-  type: Necrotic
-- name: "Vitriolic Sphere (Upcast)" 
-  range: 150 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 14d4 + 5d4
-  type: Acid, Acid
-- name: "Witch Bolt (Upcast)" 
-  range: 60 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 7d12 + 1d12
-  type: Lightning, Lightning
-- name: "Wither and Bloom (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 6d6
-  type: Necrotic
-
-tab_8:
-- name: "Burning Hands (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 9d6
-  type: Fire
-- name: "Catapult (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 9d8
-  type: Bludgeoning
-- name: "Counterspell (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 
-  type: 
-- name: "Dispel Magic (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Dragon's Breath (Upcast)" 
-  range: Touch
-  duration: Concentration, up to 1 minute
-  cost: "Bonus Action"
-  damage: 8d6 + 8d6 + 8d6 + 8d6 + 8d6
-  type: Acid, Cold, Fire, Lightning, Poison
-- name: "Fireball (Upcast)" 
-  range: 150 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 12d6
-  type: Fire
-- name: "Fly (Upcast)" 
-  range: Touch
-  duration: Concentration, up to 10 minutes
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Hellish Rebuke (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 8d10
-  type: Fire
-- name: "Hellish Rebuke (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 8d10
-  type: Fire
-- name: "Magic Missile (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 1d4
-  type: Force
-- name: "Melf's Minute Meteors (Upcast)" 
-  range: Self
-  duration: Concentration, up to 10 minutes
-  cost: "Action"
-  damage: 2d6
-  type: Fire
-- name: "Rime's Binding Ice (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 8d8
-  type: Cold
-- name: "Scorching Ray (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 2d6
-  type: Fire
-- name: "Shadow Blade (Upcast)" 
-  range: Self
-  duration: Concentration, up to 1 minute
-  cost: "Bonus Action"
-  damage: 17d8
-  type: Psychic
-- name: "Shatter (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 8d8
-  type: Thunder
-- name: "Thunderwave (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 8d8
-  type: Thunder
-- name: "Vampiric Touch (Upcast)" 
-  range: Self
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 7d6
-  type: Necrotic
-- name: "Vitriolic Sphere (Upcast)" 
-  range: 150 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 16d4 + 5d4
-  type: Acid, Acid
-- name: "Witch Bolt (Upcast)" 
-  range: 60 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 8d12 + 1d12
-  type: Lightning, Lightning
-- name: "Wither and Bloom (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 7d6
-  type: Necrotic
-
-tab_9:
-- name: "Burning Hands (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 10d6
-  type: Fire
-- name: "Catapult (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 10d8
-  type: Bludgeoning
-- name: "Counterspell (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 
-  type: 
-- name: "Dispel Magic (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Dragon's Breath (Upcast)" 
-  range: Touch
-  duration: Concentration, up to 1 minute
-  cost: "Bonus Action"
-  damage: 9d6 + 9d6 + 9d6 + 9d6 + 9d6
-  type: Acid, Cold, Fire, Lightning, Poison
-- name: "Fireball (Upcast)" 
-  range: 150 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 13d6
-  type: Fire
-- name: "Fly (Upcast)" 
-  range: Touch
-  duration: Concentration, up to 10 minutes
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Hellish Rebuke (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 9d10
-  type: Fire
-- name: "Hellish Rebuke (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 9d10
-  type: Fire
-- name: "Magic Missile (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 1d4
-  type: Force
-- name: "Melf's Minute Meteors (Upcast)" 
-  range: Self
-  duration: Concentration, up to 10 minutes
-  cost: "Action"
-  damage: 2d6
-  type: Fire
-- name: "Rime's Binding Ice (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 9d8
-  type: Cold
-- name: "Scorching Ray (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 2d6
-  type: Fire
-- name: "Shadow Blade (Upcast)" 
-  range: Self
-  duration: Concentration, up to 1 minute
-  cost: "Bonus Action"
-  damage: 20d8
-  type: Psychic
-- name: "Shatter (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 9d8
-  type: Thunder
-- name: "Thunderwave (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 9d8
-  type: Thunder
-- name: "Vampiric Touch (Upcast)" 
-  range: Self
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 8d6
-  type: Necrotic
-- name: "Vitriolic Sphere (Upcast)" 
-  range: 150 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 18d4 + 5d4
-  type: Acid, Acid
-- name: "Witch Bolt (Upcast)" 
-  range: 60 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 9d12 + 1d12
-  type: Lightning, Lightning
-- name: "Wither and Bloom (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 8d6
-  type: Necrotic
-
-tab_10:
-- name: "Burning Hands (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 11d6
-  type: Fire
-- name: "Catapult (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 11d8
-  type: Bludgeoning
-- name: "Counterspell (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 
-  type: 
-- name: "Dispel Magic (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Dragon's Breath (Upcast)" 
-  range: Touch
-  duration: Concentration, up to 1 minute
-  cost: "Bonus Action"
-  damage: 10d6 + 10d6 + 10d6 + 10d6 + 10d6
-  type: Acid, Cold, Fire, Lightning, Poison
-- name: "Fireball (Upcast)" 
-  range: 150 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 14d6
-  type: Fire
-- name: "Fly (Upcast)" 
-  range: Touch
-  duration: Concentration, up to 10 minutes
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Hellish Rebuke (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 10d10
-  type: Fire
-- name: "Hellish Rebuke (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Reaction"
-  damage: 10d10
-  type: Fire
-- name: "Magic Missile (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 1d4
-  type: Force
-- name: "Melf's Minute Meteors (Upcast)" 
-  range: Self
-  duration: Concentration, up to 10 minutes
-  cost: "Action"
-  damage: 2d6
-  type: Fire
-- name: "Rime's Binding Ice (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 10d8
-  type: Cold
-- name: "Scorching Ray (Upcast)" 
-  range: 120 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 2d6
-  type: Fire
-- name: "Shadow Blade (Upcast)" 
-  range: Self
-  duration: Concentration, up to 1 minute
-  cost: "Bonus Action"
-  damage: 23d8
-  type: Psychic
-- name: "Shatter (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 10d8
-  type: Thunder
-- name: "Thunderwave (Upcast)" 
-  range: Self
-  duration: Instantaneous
-  cost: "Action"
-  damage: 10d8
-  type: Thunder
-- name: "Vampiric Touch (Upcast)" 
-  range: Self
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 9d6
-  type: Necrotic
-- name: "Vitriolic Sphere (Upcast)" 
-  range: 150 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 20d4 + 5d4
-  type: Acid, Acid
-- name: "Witch Bolt (Upcast)" 
-  range: 60 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 10d12 + 1d12
-  type: Lightning, Lightning
-- name: "Wither and Bloom (Upcast)" 
-  range: 60 ft
-  duration: Instantaneous
-  cost: "Action"
-  damage: 9d6
-  type: Necrotic
-
 spellcasting:
 - name: "Dancing Lights " 
+  attack: ""
   range: 120 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Fire Bolt " 
+  attack: "+8"
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
   damage: 2d10
   type: Fire
 - name: "Green-Flame Blade " 
+  attack: "+8"
   range: Self
   duration: Instantaneous
   cost: "Action"
-  damage: 1d8
-  type: Fire, Fire
+  damage: 1d8 + 1d8 + 4
+  type: Fire
 - name: "Message " 
+  attack: ""
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 
   type: 
 - name: "Prestidigitation " 
+  attack: ""
   range: 10 ft
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Thaumaturgy " 
+  attack: ""
   range: 30 ft
   duration: Up to 1 minute
   cost: "Action"
@@ -1377,7 +901,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

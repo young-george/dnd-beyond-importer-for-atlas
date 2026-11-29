@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.7
+importer_version: 1.1.0
 dndbeyond_id: 166044682
 name: Rolf
 species: "Human"
@@ -18,6 +18,11 @@ tags: ["dnd-character", "human", "Cleric", "Fighter"]
 proficiency_bonus: "+3"
 pb: "+3"
 image: [[Rolf_166044682.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 40
 hp_current: 40
 hp_temp: 0
@@ -33,7 +38,17 @@ hit_dice_pool:
   - name: "Fighter (d10)"
     max: 2
     used: 0
-initiative: "+2"
+death_save_success:
+- name: Success
+  max: 3
+  used: 3
+  templateMax: 3
+death_save_failure:
+- name: Failure
+  max: 3
+  used: 3
+  templateMax: 3
+initiative: +2 
 ac: 17
 speed: 30
 stats:
@@ -44,34 +59,48 @@ stats:
   - 15
   - 12
 saves:
-- str: " +3"
-- dex: " -1"
-- con: " +2"
-- int: " +0"
-- wis: " +5"
-- cha: " +4"
-acrobatics_override: " -1"
-animal_handling_override: " +2"
-arcana_override: " +0"
-athletics_override: " +3"
-deception_override: " +1"
-history_override: " +3"
-insight_override: " +2"
-intimidation_override: " +4"
-investigation_override: " +0"
-medicine_override: " +2"
-nature_override: " +0"
-perception_override: " +2"
-performance_override: " +1"
-persuasion_override: " +1"
-religion_override: " +3"
-sleight_of_hand_override: " -1"
-stealth_override: " <span style=\"color:#ef4444;font-weight:700;\">▼D</span> -1"
-survival_override: " +2"
-
+- str: "+3 "
+- dex: "-1 "
+- con: "+2 "
+- int: "+0 "
+- wis: "+5 "
+- cha: "+4 "
+acrobatics_prof: ◇
+acrobatics_override: "-1 "
+animal_handling_prof: ◇
+animal_handling_override: "+2 "
+arcana_prof: ◇
+arcana_override: "+0 "
+athletics_prof: ◇
+athletics_override: "+3 "
+deception_prof: ◇
+deception_override: "+1 "
 history_prof: ◆
+history_override: "+3 "
+insight_prof: ◇
+insight_override: "+2 "
 intimidation_prof: ◆
+intimidation_override: "+4 "
+investigation_prof: ◇
+investigation_override: "+0 "
+medicine_prof: ◇
+medicine_override: "+2 "
+nature_prof: ◇
+nature_override: "+0 "
+perception_prof: ◇
+perception_override: "+2 "
+performance_prof: ◇
+performance_override: "+1 "
+persuasion_prof: ◇
+persuasion_override: "+1 "
 religion_prof: ◆
+religion_override: "+3 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "-1 "
+stealth_prof: ◇
+stealth_override: "-1 dis"
+survival_prof: ◇
+survival_override: "+2 "
 damage_resistances: None
 damage_immunities: None
 damage_vulnerabilities: None
@@ -111,7 +140,7 @@ actions:
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
 - name: "Channel Divinity: Divine Spark"
   range: ""
   attack: ""
@@ -143,24 +172,24 @@ actions:
   type: ""
   desc: " "
 bonus_actions:
-- name: "Spells"
-  range: ""
+- name: "Shield of Faith"
+  range: "60 ft"
   attack: ""
   damage: ""
   type: ""
-  desc: "Shield of Faith "
+  desc: " "
 - name: "Second Wind"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' checked/><input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' checked/><input class='action-use' type='checkbox' />/ long rest"
 - name: "War Priest: Bonus Attack"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' checked/><input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' checked/><input class='action-use' type='checkbox' />/ short rest"
 
 reactions:
 - name: "Channel Divinity: Guided Strike (Benefit Ally)"
@@ -176,7 +205,7 @@ otheractions:
   attack: ""
   damage: ""
   type: ""
-  desc: " <input class='action-use' type='checkbox' />"
+  desc: " Uses: <input class='action-use' type='checkbox' />/ short rest"
 - name: "Channel Divinity: Guided Strike (Self)"
   range: ""
   attack: ""
@@ -196,10 +225,10 @@ spell_attack_bonus: +5
 slots:
 - name: 1st Level
   max: 4
-  used: 1
+  used: 3
 - name: 2nd Level
   max: 2
-  used: 0
+  used: 2
 - name: 3rd Level
   max: 0
   used: 0
@@ -224,24 +253,28 @@ slots:
 
 tab_2:
 - name: "Bless " 
+  attack: ""
   range: 30 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Cure Wounds " 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
-  type: 
+  damage: 2d8 + 2
+  type: Healing
 - name: "Guiding Bolt " 
+  attack: "+5"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 4d6
   type: Radiant
 - name: "Shield of Faith " 
+  attack: ""
   range: 60 ft
   duration: Concentration, up to 10 minutes
   cost: "Bonus Action"
@@ -250,178 +283,44 @@ tab_2:
 
 tab_3:
 - name: "Bless (Upcast)" 
+  attack: ""
   range: 30 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Cure Wounds (Upcast)" 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
-  type: 
+  damage: 4d8 +2
+  type: Healing
 - name: "Guiding Bolt (Upcast)" 
+  attack: "+5"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 5d6
   type: Radiant
 
-tab_4:
-- name: "Bless (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Cure Wounds (Upcast)" 
-  range: Touch
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Guiding Bolt (Upcast)" 
-  range: 120 ft
-  duration: Up to 1 round
-  cost: "Action"
-  damage: 6d6
-  type: Radiant
-
-tab_5:
-- name: "Bless (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Cure Wounds (Upcast)" 
-  range: Touch
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Guiding Bolt (Upcast)" 
-  range: 120 ft
-  duration: Up to 1 round
-  cost: "Action"
-  damage: 7d6
-  type: Radiant
-
-tab_6:
-- name: "Bless (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Cure Wounds (Upcast)" 
-  range: Touch
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Guiding Bolt (Upcast)" 
-  range: 120 ft
-  duration: Up to 1 round
-  cost: "Action"
-  damage: 8d6
-  type: Radiant
-
-tab_7:
-- name: "Bless (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Cure Wounds (Upcast)" 
-  range: Touch
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Guiding Bolt (Upcast)" 
-  range: 120 ft
-  duration: Up to 1 round
-  cost: "Action"
-  damage: 9d6
-  type: Radiant
-
-tab_8:
-- name: "Bless (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Cure Wounds (Upcast)" 
-  range: Touch
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Guiding Bolt (Upcast)" 
-  range: 120 ft
-  duration: Up to 1 round
-  cost: "Action"
-  damage: 10d6
-  type: Radiant
-
-tab_9:
-- name: "Bless (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Cure Wounds (Upcast)" 
-  range: Touch
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Guiding Bolt (Upcast)" 
-  range: 120 ft
-  duration: Up to 1 round
-  cost: "Action"
-  damage: 11d6
-  type: Radiant
-
-tab_10:
-- name: "Bless (Upcast)" 
-  range: 30 ft
-  duration: Concentration, up to 1 minute
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Cure Wounds (Upcast)" 
-  range: Touch
-  duration: Instantaneous
-  cost: "Action"
-  damage: 
-  type: 
-- name: "Guiding Bolt (Upcast)" 
-  range: 120 ft
-  duration: Up to 1 round
-  cost: "Action"
-  damage: 12d6
-  type: Radiant
-
 spellcasting:
 - name: "Guidance " 
+  attack: ""
   range: Touch
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Toll the Dead " 
+  attack: "DC13 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 2d8
   type: Necrotic
 - name: "Word of Radiance " 
+  attack: "DC13 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
@@ -486,7 +385,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

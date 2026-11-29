@@ -357,6 +357,7 @@ export interface DdbApiResponse {
 }
 
 export interface DnDBeyondImporterSettings {
+    atlasResources: boolean;
     importSkillValues: boolean;
     imageOutputFolder: string;
     includeDescriptions: boolean;
@@ -374,6 +375,7 @@ export const DEFAULT_SETTINGS: DnDBeyondImporterSettings = {
     importOnStartup: true,
     importWhenOpening: true,
     embedDndBeyond: true,
+    atlasResources: false
 };
 
 // Advantage/disadvantage on a saving throw or skill check. Checks both the
@@ -394,4 +396,25 @@ export interface PartyInventory {
             grantedModifiers: DdbModifier[];
         }[];
     };
+}
+
+export interface SheetFrontmatter {
+    hit_dice_pool: {
+        name: string;
+        max: number;
+        used: number;
+    }[];
+    heroic_inspiration: {
+        used: number;
+    }[];
+    death_save_success: {
+        used: number;
+    }[];
+    death_save_failure: {
+        used: number;
+    }[];
+    slots: {
+        name: string;
+        used: number;
+    }[];
 }

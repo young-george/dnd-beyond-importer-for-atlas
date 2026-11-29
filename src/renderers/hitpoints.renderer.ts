@@ -34,12 +34,19 @@ ${this.renderHitDice()}`
     }
 
     renderHitDice(): string {
-        const dicePools = this.character.raw?.classes?.map(c => ({
-            name: `${c.definition?.name} (d${c.definition?.hitDice})`,
-            max: c.level,
-            used: c.hitDiceUsed,
-            formula: `${c.level}d${c.definition?.hitDice}`,
-        })) ?? [];
+        
+        const dicePools = this.character.raw?.classes?.map(c => {
+            const used = this.character.useAtlasResource<number>(
+                (frontMatter) => frontMatter?.hit_dice_pool?.find(d => d.name === `${c.definition?.name} (d${c.definition?.hitDice})`)?.used ?? 0,
+                (char) => c.hitDiceUsed ?? 0
+            );
+            return {
+                name: `${c.definition?.name} (d${c.definition?.hitDice})`,
+                max: c.level,
+                used,
+                formula: `${c.level}d${c.definition?.hitDice}`,
+            }
+        }) ?? [];
 
         return `
 hit_dice: "${dicePools.map(d => d.formula).join(", ")}"

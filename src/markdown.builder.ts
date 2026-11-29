@@ -1,4 +1,4 @@
-import {DdbApiResponse, DnDBeyondImporterSettings} from "./types";
+import {DdbApiResponse, DnDBeyondImporterSettings, SheetFrontmatter} from "./types";
 import CharacterSheet from "./character-sheet";
 import FrontmatterRenderer from "./renderers/frontmatter.renderer";
 import BasicDetailsRenderer from "./renderers/basic-details.renderer";
@@ -25,13 +25,13 @@ export default class MarkdownBuilder {
     static buildMarkdown(
         data: DdbApiResponse,
         settings: Partial<DnDBeyondImporterSettings>,
-        existingFrontmatter?: Record<string, unknown>
+        existingFrontmatter?: SheetFrontmatter
     ): string {
 
         const char = data.data;
         if (!char) throw new Error("Unexpected API response structure");
 
-        const sheet = new CharacterSheet(char, settings);
+        const sheet = new CharacterSheet(char, existingFrontmatter, settings);
 
         const renderers = [
             new FrontmatterRenderer(sheet, settings, existingFrontmatter),

@@ -1,6 +1,13 @@
 # Release Notes
 
-## 1.0.13
+## 1.1.0
+### New Beta Feature: Track resources in Atlas
+- Add a new setting `Track resources in Atlas` (disabled by default), which prevents plugin from overwriting Atlas resources when refreshing the character sheet.
+- When `Track resources in Atlas` is enabled, the plugin will use the existing values in Atlas for uses of spell slots, hit dice, heroic inspiration, and death saves, instead of overwriting them with values from D&D Beyond.
+- You can freely rely on Atlas to track uses of these fields, while still using D&D Beyond for managing the character sheet and other details.
+- When this setting is enabled, right-click on the 'Refresh sheet from D&D Beyond' button to force refresh those resources anyway.
+
+### Other Changes
 - Fix issue with Unarmed Strike using the wrong To Hit calculation.
 - Fix issue with some spells not showing To Hit or DC when they should.
 - Show attack roll or save DC in the Spellcasting list section.

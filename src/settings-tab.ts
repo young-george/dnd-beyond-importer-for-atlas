@@ -75,6 +75,21 @@ export default class DnDBeyondSettingTab extends PluginSettingTab {
                 }
             },
             {
+                name: "Track resources in Atlas (BETA)",
+                desc: "Track hit dice, heroic inspiration, death saves, and spell slots in Atlas, rather than D&D Beyond. When syncing a character, these fields will be skipped and not overwritten by D&D Beyond values.\n" +
+                    "Right click the 'Refresh sheet from D&D Beyond' button in the character note to force a refresh of these values from D&D Beyond, even when this setting is enabled.",
+                render: (setting: Setting) => {
+                    void setting.addToggle((toggle) =>
+                        toggle
+                            .setValue(this.plugin.pluginSettings.atlasResources)
+                            .onChange((value) => {
+                                this.plugin.pluginSettings.atlasResources = value;
+                                void this.plugin.saveSettings();
+                            })
+                    );
+                }
+            },
+            {
                 type: 'group',
                 heading: 'Automatically Sync...',
                 items: [
