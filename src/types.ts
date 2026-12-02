@@ -41,6 +41,7 @@ export interface CharacterAction {
     displayOrder?: number;
     save?: string;
     name: string;
+    description?: string;
     isWeaponAttack?: boolean;
     attackBonus: number | null;
     damageDice: string | null;
@@ -107,6 +108,7 @@ export interface DdbRange {
 }
 
 export interface DdbDefinition {
+    type: string;
     grantedModifiers: DdbModifier[];
     grantedFeats: {name: string}[];
     id?: number;
@@ -155,6 +157,7 @@ export interface DdbClassSpell {
 }
 
 export interface DdbInventoryItem {
+    id: number;
     grantedModifiers: DdbModifier[];
     definition?: DdbDefinition;
     equipped?: boolean;
@@ -246,7 +249,7 @@ export interface DdbCurrencies {
 export interface CharacterValue {
     valueId: string;
     typeId: number;
-    value: number;
+    value: number | string;
 }
 
 export interface DdbAction extends HasLimitedUse {

@@ -1,5 +1,10 @@
 # Release Notes
 
+## 1.1.1
+- Improve support for weapon proficiencies.
+- Support customised weapon names.
+- Link weapon descriptions.
+
 ## 1.1.0
 ### New Beta Feature: Track resources in Atlas
 - Add a new setting `Track resources in Atlas` (disabled by default), which prevents plugin from overwriting Atlas resources when refreshing the character sheet.

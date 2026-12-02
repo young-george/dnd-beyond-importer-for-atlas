@@ -18,42 +18,44 @@ const optionalClassFeatureIds = [
 
 export default class ActionsRenderer extends AbstractRenderer {
 
+    formatUses(uses?: ActionUses): string {
+        if (!uses) return "";
+        const checkboxes = Array.from({ length: uses.maximum }, (_, index) => `<input class='action-use' type='checkbox' ${index < uses.used ? 'checked':''}/>`).join("");
+        return `Uses: ${checkboxes}/ ${uses.reset}`;
+    }
+
+    formatAttackDetails(a: CharacterAction): string {
+        const atkStr = a.attackBonus != null
+            ? (a.attackBonus >= 0 ? `+${a.attackBonus}` : `${a.attackBonus}`)
+            : "";
+        let dmgStr = a.damageDice
+            ? `${a.damageDice}${a.damageBonus !== 0 ? (a.damageBonus >= 0 ? `+${a.damageBonus}` : `${a.damageBonus}`) : ""}`
+            : (a.damageBonus !== 0 ? `${a.damageBonus}` : "");
+
+        if (a.twoHandedDamage){
+            dmgStr = `${dmgStr} (${a.twoHandedDamage} two-handed)`;
+        }
+
+        const hitSave = a.save ? a.save : atkStr;
+
+        return `- name: "${this.character.linkName(a.name, a.description)}"\n  range: "${a.range}"\n  attack: "${hitSave}"\n  damage: "${dmgStr}"\n  type: "${a.damageType ?? ''}"\n  desc: "${a.notes ?? ''} ${this.formatUses(a.uses)}"\n`;
+    }
+    
     render(): string {
 
         const actionsObj = this.extractActions();
         
-        function formatUses(uses?: ActionUses): string {
-            if (!uses) return "";
-            const checkboxes = Array.from({ length: uses.maximum }, (_, index) => `<input class='action-use' type='checkbox' ${index < uses.used ? 'checked':''}/>`).join("");
-            return `Uses: ${checkboxes}/ ${uses.reset}`;
-        }
-        
-        function formatAttackDetails(a: CharacterAction): string {
-            const atkStr = a.attackBonus != null
-                ? (a.attackBonus >= 0 ? `+${a.attackBonus}` : `${a.attackBonus}`)
-                : "";
-            let dmgStr = a.damageDice
-                ? `${a.damageDice}${a.damageBonus !== 0 ? (a.damageBonus >= 0 ? `+${a.damageBonus}` : `${a.damageBonus}`) : ""}`
-                : (a.damageBonus !== 0 ? `${a.damageBonus}` : "");
-            
-            if (a.twoHandedDamage){
-                dmgStr = `${dmgStr} (${a.twoHandedDamage} two-handed)`;
-            }
-            
-            const hitSave = a.save ? a.save : atkStr;
 
-            return `- name: "${a.name}"\n  range: "${a.range}"\n  attack: "${hitSave}"\n  damage: "${dmgStr}"\n  type: "${a.damageType ?? ''}"\n  desc: "${a.notes ?? ''} ${formatUses(a.uses)}"\n`;
-        }
 
         let md = `actions:\n`;
         for (const a of actionsObj.actions.toSorted((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))) {
-            const attackDetails = formatAttackDetails(a);
+            const attackDetails = this.formatAttackDetails(a);
             md += attackDetails;
         }
         if (actionsObj.bonusActions.length) {
             md += `bonus_actions:\n`;
             for (const a of actionsObj.bonusActions) {
-                const attackDetails = formatAttackDetails(a);
+                const attackDetails = this.formatAttackDetails(a);
                 md += attackDetails;
             }
             md += "\n";
@@ -61,7 +63,7 @@ export default class ActionsRenderer extends AbstractRenderer {
         if (actionsObj.reactions.length) {
             md += `reactions:\n`;
             for (const a of actionsObj.reactions) {
-                const attackDetails = formatAttackDetails(a);
+                const attackDetails = this.formatAttackDetails(a);
                 md += attackDetails;
             }
             md += "\n";
@@ -69,7 +71,7 @@ export default class ActionsRenderer extends AbstractRenderer {
         if (actionsObj.other.length) {
             md += `otheractions:\n`;
             for (const a of actionsObj.other) {
-                const attackDetails = formatAttackDetails(a);
+                const attackDetails = this.formatAttackDetails(a);
                 md += attackDetails;
             }
             md += "\n";
@@ -132,6 +134,7 @@ export default class ActionsRenderer extends AbstractRenderer {
                 (isFinesse ? Math.max(this.character.stats.str.mod, this.character.stats.dex.mod) : this.character.stats.str.mod);
             
             let isProficient = this.character.allModifiers.find(mod => mod.type === "proficiency" && mod.entityId == item.definition?.categoryId && mod.subType.includes('weapon')) != null;
+            isProficient = isProficient || this.character.findModifiers("proficiency", def.type.toLowerCase()).length > 0;
             isProficient = isProficient || this.character.raw.characterValues?.find(cv => cv.typeId === 33 && cv.valueId === item.definition?.id?.toString()) != null;
             
             const attackBonus = ([
@@ -169,8 +172,11 @@ export default class ActionsRenderer extends AbstractRenderer {
                 }
             }
             
+            const weaponName = this.character.raw.characterValues.find(cv => cv.valueId == item.id?.toString() && cv.typeId == 8)?.value ?? def?.name ?? "Unknown Weapon";
+            
             responses[0].push({
-                name: def.name ?? "Unknown Weapon",
+                name: `${weaponName}`,
+                description: def.description ?? "",
                 isWeaponAttack: true,
                 attackBonus,
                 damageDice: dmgDice,
