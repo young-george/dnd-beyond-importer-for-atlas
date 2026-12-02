@@ -1,4 +1,4 @@
-import {DdbApiResponse, DnDBeyondImporterSettings} from "./types";
+import {DdbApiResponse, DnDBeyondImporterSettings, SheetFrontmatter} from "./types";
 import CharacterSheet from "./character-sheet";
 import FrontmatterRenderer from "./renderers/frontmatter.renderer";
 import BasicDetailsRenderer from "./renderers/basic-details.renderer";
@@ -16,6 +16,7 @@ import EquipmentRenderer from "./renderers/equipment.renderer";
 import CurrenciesRenderer from "./renderers/currencies.renderer";
 import NotesRenderer from "./renderers/notes.renderer";
 import TurndownService from 'turndown';
+import DeathSavesRenderer from "./renderers/death-saves.renderer";
 import SettingsRenderer from "./renderers/settings.renderer";
 
 export default class MarkdownBuilder {
@@ -26,7 +27,7 @@ export default class MarkdownBuilder {
         data: DdbApiResponse,
         settings: Partial<DnDBeyondImporterSettings>,
         settingsOverrides?: Partial<DnDBeyondImporterSettings>,
-        existingFrontmatter?: Record<string, unknown>
+        existingFrontmatter?: SheetFrontmatter
     ): string {
 
         const char = data.data;
@@ -46,7 +47,7 @@ export default class MarkdownBuilder {
 
         console.log("Building markdown with settings:", settings,  overrideSettings);
         
-        const sheet = new CharacterSheet(char, overrideSettings);
+        const sheet = new CharacterSheet(char, existingFrontmatter, overrideSettings);
         
         
         const renderers = [

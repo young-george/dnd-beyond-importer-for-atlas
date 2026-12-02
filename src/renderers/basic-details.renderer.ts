@@ -1,12 +1,14 @@
 import AbstractRenderer from "./abstract.renderer";
 import Utilities from "../utilities";
 import {creatureSizes} from "../damageTypes";
-import {requestUrl} from "obsidian";
-
 
 export default class BasicDetailsRenderer extends AbstractRenderer {
 
     render(): string {
+        const inspiration = this.character.useAtlasResource<boolean>(
+            (frontMatter) => frontMatter?.heroic_inspiration?.[0]?.used === 0,
+            (char) => char.raw.inspiration
+        );
         
         return `
 name: ${this.character.raw.name ?? ""}
@@ -22,6 +24,11 @@ tags: [${this.tags().map((t) => `"${t}"`).join(", ")}]
 proficiency_bonus: "${Utilities.toModString(this.character.proficiencyBonus)}"
 pb: "${Utilities.toModString(this.character.proficiencyBonus)}"
 image: [[${this.character.raw.name ?? "character"}_${this.character.raw.id}.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: ${inspiration ? 0 : 1}
+    templateMax: 1
 `
 // image: ${this.character.raw.decorations?.avatarUrl?.split('?')[0] ?? ""}
     }

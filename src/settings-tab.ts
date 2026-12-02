@@ -1,8 +1,7 @@
-import {App, Plugin, PluginSettingTab, Setting, SettingDefinitionGroup, TFile, WorkspaceLeaf} from "obsidian";
+import {App, Plugin, PluginSettingTab, Setting, SettingDefinitionGroup } from "obsidian";
 import {DnDBeyondImporterSettings} from "./types";
-import DnDBeyondImporterPlugin from "../main";
 
-type PluginWithSettings = InstanceType<typeof Plugin> & {
+export type PluginWithSettings = InstanceType<typeof Plugin> & {
     pluginSettings: DnDBeyondImporterSettings;
     saveSettings: () => Promise<void>;
 };
@@ -52,7 +51,7 @@ export default class DnDBeyondSettingTab extends PluginSettingTab {
                 name: SETTING_DEFINITIONS.outputFolder.name,
                 desc: SETTING_DEFINITIONS.outputFolder.desc,
                 render: (setting: Setting) => {
-                    setting.addText((text) =>
+                    void setting.addText((text) =>
                         text
                             .setPlaceholder("Characters")
                             .setValue(this.plugin.pluginSettings.outputFolder)
@@ -67,7 +66,7 @@ export default class DnDBeyondSettingTab extends PluginSettingTab {
                 name: SETTING_DEFINITIONS.imageOutputFolder.name,
                 desc: SETTING_DEFINITIONS.imageOutputFolder.desc,
                 render: (setting: Setting) => {
-                    setting.addText((text) =>
+                    void setting.addText((text) =>
                         text
                             .setPlaceholder("~/Images/")
                             .setValue(this.plugin.pluginSettings.imageOutputFolder)
@@ -82,7 +81,7 @@ export default class DnDBeyondSettingTab extends PluginSettingTab {
                 name: SETTING_DEFINITIONS.includeDescriptions.name,
                 desc: SETTING_DEFINITIONS.includeDescriptions.desc,
                 render: (setting: Setting) => {
-                    setting.addToggle((toggle) =>
+                    void setting.addToggle((toggle) =>
                         toggle
                             .setValue(this.plugin.pluginSettings.includeDescriptions ?? true)
                             .onChange((value) => {
@@ -96,11 +95,26 @@ export default class DnDBeyondSettingTab extends PluginSettingTab {
                 name: SETTING_DEFINITIONS.embedDndBeyond.name,
                 desc: SETTING_DEFINITIONS.embedDndBeyond.desc,
                 render: (setting: Setting) => {
-                    setting.addToggle((toggle) =>
+                    void setting.addToggle((toggle) =>
                         toggle
                             .setValue(this.plugin.pluginSettings.embedDndBeyond ?? true)
                             .onChange((value) => {
                                 this.plugin.pluginSettings.embedDndBeyond = value;
+                                void this.plugin.saveSettings();
+                            })
+                    );
+                }
+            },
+            {
+                name: "Track resources in Atlas (BETA)",
+                desc: "Track hit dice, heroic inspiration, death saves, and spell slots in Atlas, rather than D&D Beyond. When syncing a character, these fields will be skipped and not overwritten by D&D Beyond values.\n" +
+                    "Right click the 'Refresh sheet from D&D Beyond' button in the character note to force a refresh of these values from D&D Beyond, even when this setting is enabled.",
+                render: (setting: Setting) => {
+                    void setting.addToggle((toggle) =>
+                        toggle
+                            .setValue(this.plugin.pluginSettings.atlasResources)
+                            .onChange((value) => {
+                                this.plugin.pluginSettings.atlasResources = value;
                                 void this.plugin.saveSettings();
                             })
                     );
@@ -114,7 +128,7 @@ export default class DnDBeyondSettingTab extends PluginSettingTab {
                         name: SETTING_DEFINITIONS.importOnStartup.name,
                         desc: SETTING_DEFINITIONS.importOnStartup.desc,
                         render: (setting: Setting) => {
-                            setting.addToggle((toggle) =>
+                            void setting.addToggle((toggle) =>
                                 toggle
                                     .setValue(this.plugin.pluginSettings.importOnStartup ?? true)
                                     .onChange((value) => {
@@ -128,7 +142,7 @@ export default class DnDBeyondSettingTab extends PluginSettingTab {
                         name: SETTING_DEFINITIONS.importWhenOpening.name,
                         desc: SETTING_DEFINITIONS.importWhenOpening.desc,
                         render: (setting: Setting) => {
-                            setting.addToggle((toggle) =>
+                            void setting.addToggle((toggle) =>
                                 toggle
                                     .setValue(this.plugin.pluginSettings.importWhenOpening ?? true)
                                     .onChange((value) => {
@@ -148,7 +162,7 @@ export default class DnDBeyondSettingTab extends PluginSettingTab {
                         name: SETTING_DEFINITIONS.importSkillValues.name,
                         desc: SETTING_DEFINITIONS.importSkillValues.desc,
                         render: (setting: Setting) => {
-                            setting.addToggle((toggle) =>
+                            void setting.addToggle((toggle) =>
                                 toggle
                                     .setValue(!this.plugin.pluginSettings.importSkillValues)
                                     .onChange((value) => {

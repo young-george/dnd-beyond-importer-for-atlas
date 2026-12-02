@@ -36,11 +36,19 @@ spell_attack_bonus: ${spellAttackBonus >= 0 ? `+${spellAttackBonus}` : `${spellA
         const slots = this.getSpellSlots();
         if (!slots || !this.character.spellcastingModifier) return "";
 
-        const slotDetails = slots.map((s, i) => ({
-            name: `${i + 1}${Utilities.getOrdinal(i + 1)} Level`,
-            max: s,
-            used: this.character.raw.spellSlots?.[i]?.used ?? 0
-        }));
+        const slotDetails = slots.map((s, i) => {
+            const slotName =  `${i + 1}${Utilities.getOrdinal(i + 1)} Level`
+            const used = this.character.useAtlasResource(
+                (frontMatter) => frontMatter?.slots?.find(d => d.name === slotName)?.used ?? 0,
+                (char) => s - (char.raw.spellSlots?.[i]?.used ?? 0)
+            );
+            return {
+                name: slotName,
+                max: s,
+                used
+            }
+        });
+
 
         return `slots:\n${slotDetails.map((s) => `- name: ${s.name}\n  max: ${s.max}\n  used: ${s.used}`).join("\n")}\n`;
     }
@@ -72,7 +80,7 @@ spell_attack_bonus: ${spellAttackBonus >= 0 ? `+${spellAttackBonus}` : `${spellA
             if (!byLevel.has(lvl)) byLevel.set(lvl, []);
             byLevel.get(lvl)!.push(spell);
             if (spell.definition?.canCastAtHigherLevel && spell.definition.level != 0){
-                Array.from({length: maximumLevel! - spell.definition.level}, (_, i) => spell.definition!.level + i + 1).forEach(lvl => {
+                Array.from({length: maximumLevel! - (spell.definition.level ?? 0)}, (_, i) => (spell.definition!.level ?? 0) + i + 1).forEach(lvl => {
                     if (!byLevel.has(lvl)) byLevel.set(lvl, []);
                     byLevel.get(lvl)!.push({...spell, upcastLevel: lvl});
                 });
@@ -81,11 +89,7 @@ spell_attack_bonus: ${spellAttackBonus >= 0 ? `+${spellAttackBonus}` : `${spellA
 
         const durations: Record<string, (duration: {durationUnit: string, durationInterval: number}) => string> = {
             "Time": ({durationUnit, durationInterval}) => `Up to ${durationInterval} ${durationUnit.toLowerCase()}${durationInterval > 1 ? 's' : ''}`,
-            "Instantaneous": () => `Instantaneous`,
             "Concentration": ({durationUnit, durationInterval}) => `Concentration, up to ${durationInterval} ${durationUnit.toLowerCase()}${durationInterval > 1 ? 's' : ''}`,
-            undefined: () => `Unknown`,
-            "None": () => `Unknown`,
-            "Until Dispelled": () => `Until Dispelled`,
         }
         
         const costs: Record<number, string> = {
@@ -99,8 +103,9 @@ spell_attack_bonus: ${spellAttackBonus >= 0 ? `+${spellAttackBonus}` : `${spellA
 
         return [...byLevel.entries()].map(([lvl, spells]) => {
             return `${spellTabNames[lvl]}:\n${spells.map(spell => `- name: "${this.character.linkName(spell.definition?.name, spell.definition?.description)} ${spell.upcastLevel ? `(Upcast)` : ""}" 
+  attack: "${this.getAttackRoll(spell)}"
   range: ${spell.definition?.range?.rangeValue ? `${spell.definition?.range?.rangeValue} ft` : spell.definition?.range?.origin}
-  duration: ${durations[spell.definition?.duration?.durationType ?? "None"](spell.definition?.duration ?? {durationUnit: "None", durationInterval: 0})}
+  duration: ${durations[spell.definition?.duration?.durationType ?? "None"]?.(spell.definition?.duration ?? {durationUnit: "None", durationInterval: 0}) ?? spell.definition?.duration?.durationType}
   cost: "${costs[spell.definition?.activation?.activationType ?? 8]}"
   damage: ${this.getDamage(spell)}
   type: ${this.getDamageType(spell)}
@@ -108,14 +113,41 @@ spell_attack_bonus: ${spellAttackBonus >= 0 ? `+${spellAttackBonus}` : `${spellA
         }).join('\n');
     }
     
+    private getAttackRoll(spell: DdbSpell): string {
+
+        if (!spell.definition?.requiresAttackRoll && !spell.definition?.requiresSavingThrow) {
+            return '';
+        }
+        
+        const spellcastingAbilityId = spell.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.id == spell.characterClassId)?.definition?.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.definition?.spellCastingAbilityId)?.definition?.spellCastingAbilityId;
+
+        const spellAttackBonus = spellcastingAbilityId ?
+            (this.character.getSpellcastingModifier(spellcastingAbilityId) +
+                this.character.proficiencyBonus +
+                (this.character.allModifiers.find(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.value ?? 0))
+            : 0;
+
+        const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(spellcastingAbilityId) + (this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
+       
+        if (spell.definition?.saveDcAbilityId) {
+            return `DC${spellSaveDc} ${statKeys[spell.definition?.saveDcAbilityId - 1]?.label}`;
+        }
+        if (spell.activation?.activationType === 1) {
+            return Utilities.toModString(spellAttackBonus);
+        }
+        return '';
+
+    }
+    
     private getDamage(spell: DdbSpell): string {
         
         if (spell.upcastLevel){
-            const modifiers = spell.definition?.modifiers.filter(mod => mod.type == 'damage').map(mod => ({baseDice: mod.die, upcastDice: mod.atHigherLevels?.higherLevelDefinitions?.[0]?.dice}));
+            const modifiers = spell.definition?.modifiers.filter(mod => mod.type == 'damage' || (mod.type == 'bonus' && mod.subType == 'hit-points')).map(mod => ({usePrimaryStat: mod.usePrimaryStat, baseDice: mod.die, upcastDice: mod.atHigherLevels?.higherLevelDefinitions?.[0]?.dice}));
             
             const diceStrings = modifiers?.map(mod => {
                 const diceCount = (mod.baseDice?.diceCount ?? 0) + ((mod.upcastDice?.diceCount ?? 0) * ((spell.upcastLevel ?? 0) - (spell.definition?.level ?? 0)));
-                return `${diceCount}d${mod.baseDice?.diceValue}`;
+                const fixedValue = mod.usePrimaryStat ? this.character.spellcastingModifier : (mod.baseDice?.fixedValue ?? 0);
+                return `${diceCount}d${mod.baseDice?.diceValue}${fixedValue ? ` ${Utilities.toModString(fixedValue)}` : ""}`;
             });
             
             return Array.from(new Set(diceStrings)).join(" + ") ?? "";
@@ -123,7 +155,7 @@ spell_attack_bonus: ${spellAttackBonus >= 0 ? `+${spellAttackBonus}` : `${spellA
  
         const diceStrings = spell.definition?.modifiers.filter(mod => mod.type == 'damage' || (mod.type == 'bonus' && mod.subType == 'hit-points')).map(mod => {
             const atLevel = mod.atHigherLevels?.higherLevelDefinitions?.find(hl => hl.level != 1 && hl.level <= this.character.level)?.dice ?? mod.die;
-            return atLevel?.diceString;
+            return atLevel?.diceString + (mod.usePrimaryStat ? ` + ${this.character.spellcastingModifier}` : (mod.die?.fixedValue ? ` + ${mod.die?.fixedValue}` : ""));
         }) ?? []
         
         return Array.from(new Set(diceStrings)).join(" + ") ?? "";
@@ -131,8 +163,8 @@ spell_attack_bonus: ${spellAttackBonus >= 0 ? `+${spellAttackBonus}` : `${spellA
     
     private getDamageType(spell: DdbSpell): string {
         return Array.from(new Set([
-                ...(spell.definition?.modifiers.filter(mod => mod.type == 'damage').map(mod => mod.friendlySubtypeName) ?? []),
-                ...(spell.definition?.modifiers.filter(mod => mod.type == 'bonus' && mod.subType == 'hit-points').map(mod => 'Healing') ?? [])
+                ...spell.definition?.modifiers.filter(mod => mod.type == 'damage').map(mod => mod.friendlySubtypeName) ?? [],
+                ...spell.definition?.modifiers.filter(mod => mod.type == 'bonus' && mod.subType == 'hit-points').map(mod => 'Healing') ?? []
            ])).join(", ") ?? "";
     }
 

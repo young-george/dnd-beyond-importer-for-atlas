@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.9
+importer_version: 1.1.0
 dndbeyond_id: 16051611
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -25,6 +25,11 @@ tags: ["dnd-character", "skeleton", "Cleric"]
 proficiency_bonus: "+3"
 pb: "+3"
 image: [[Highflow Chugspout the 2nd_16051611.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 52
 hp_current: 52
 hp_temp: 0
@@ -37,7 +42,7 @@ hit_dice_pool:
   - name: "Cleric (d8)"
     max: 7
     used: 0
-initiative: "-1"
+initiative: -1 
 ac: 18
 speed: 30
 stats:
@@ -48,35 +53,48 @@ stats:
   - 16
   - 8
 saves:
-- str: " +2"
-- dex: " -1"
-- con: " +2"
-- int: " +2"
-- wis: " +6"
-- cha: " +2"
-acrobatics_override: " -1"
-animal_handling_override: " +3"
-arcana_override: " +2"
-athletics_override: " +5"
-deception_override: " -1"
-history_override: " +5"
-insight_override: " +6"
-intimidation_override: " -1"
-investigation_override: " +2"
-medicine_override: " +3"
-nature_override: " +2"
-perception_override: " +6"
-performance_override: " -1"
-persuasion_override: " -1"
-religion_override: " +2"
-sleight_of_hand_override: " -1"
-stealth_override: "▼D -1"
-survival_override: " +3"
-
+- str: "+2 "
+- dex: "-1 "
+- con: "+2 "
+- int: "+2 "
+- wis: "+6 "
+- cha: "+2 "
+acrobatics_prof: ◇
+acrobatics_override: "-1 "
+animal_handling_prof: ◇
+animal_handling_override: "+3 "
+arcana_prof: ◇
+arcana_override: "+2 "
 athletics_prof: ◆
+athletics_override: "+5 "
+deception_prof: ◇
+deception_override: "-1 "
 history_prof: ◆
+history_override: "+5 "
 insight_prof: ◆
+insight_override: "+6 "
+intimidation_prof: ◇
+intimidation_override: "-1 "
+investigation_prof: ◇
+investigation_override: "+2 "
+medicine_prof: ◇
+medicine_override: "+3 "
+nature_prof: ◇
+nature_override: "+2 "
 perception_prof: ◆
+perception_override: "+6 "
+performance_prof: ◇
+performance_override: "-1 "
+persuasion_prof: ◇
+persuasion_override: "-1 "
+religion_prof: ◇
+religion_override: "+2 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "-1 "
+stealth_prof: ◇
+stealth_override: "-1 dis"
+survival_prof: ◇
+survival_override: "+3 "
 damage_resistances: None
 damage_immunities: Poison
 damage_vulnerabilities: Radiant
@@ -166,16 +184,16 @@ spell_attack_bonus: +6
 slots:
 - name: 1st Level
   max: 4
-  used: 0
+  used: 4
 - name: 2nd Level
   max: 3
-  used: 0
+  used: 3
 - name: 3rd Level
   max: 3
-  used: 0
+  used: 3
 - name: 4th Level
   max: 1
-  used: 0
+  used: 1
 - name: 5th Level
   max: 0
   used: 0
@@ -194,24 +212,28 @@ slots:
 
 tab_2:
 - name: "Cure Wounds " 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 1d8
+  damage: 1d8 + 3
   type: Healing
 - name: "Guiding Bolt " 
+  attack: "+6"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 4d6
   type: Radiant
 - name: "Healing Word " 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Bonus Action"
-  damage: 1d4
+  damage: 1d4 + 3
   type: Healing
 - name: "Shield of Faith " 
+  attack: ""
   range: 60 ft
   duration: Concentration, up to 10 minutes
   cost: "Bonus Action"
@@ -220,102 +242,118 @@ tab_2:
 
 tab_3:
 - name: "Cure Wounds (Upcast)" 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
+  damage: 2d8 +3
   type: Healing
 - name: "Guiding Bolt (Upcast)" 
+  attack: "+6"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 5d6
   type: Radiant
 - name: "Healing Word (Upcast)" 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Bonus Action"
-  damage: 
+  damage: 2d4 +3
   type: Healing
 - name: "Prayer of Healing " 
+  attack: ""
   range: 30 ft
   duration: Instantaneous
   cost: "Time: 1 minute"
-  damage: 2d8
+  damage: 2d8 + 3
   type: Healing
 
 tab_4:
 - name: "Cure Wounds (Upcast)" 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
+  damage: 3d8 +3
   type: Healing
 - name: "Guiding Bolt (Upcast)" 
+  attack: "+6"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 6d6
   type: Radiant
 - name: "Healing Word (Upcast)" 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Bonus Action"
-  damage: 
+  damage: 3d4 +3
   type: Healing
 - name: "Prayer of Healing (Upcast)" 
+  attack: ""
   range: 30 ft
   duration: Instantaneous
   cost: "Time: 1 minute"
-  damage: 
+  damage: 3d8 +3
   type: Healing
 
 tab_5:
 - name: "Cure Wounds (Upcast)" 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
+  damage: 4d8 +3
   type: Healing
 - name: "Guiding Bolt (Upcast)" 
+  attack: "+6"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 7d6
   type: Radiant
 - name: "Healing Word (Upcast)" 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Bonus Action"
-  damage: 
+  damage: 4d4 +3
   type: Healing
 - name: "Prayer of Healing (Upcast)" 
+  attack: ""
   range: 30 ft
   duration: Instantaneous
   cost: "Time: 1 minute"
-  damage: 
+  damage: 4d8 +3
   type: Healing
 
 spellcasting:
 - name: "Light " 
+  attack: "DC14 DEX"
   range: Touch
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Mending " 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Time: 1 minute"
   damage: 
   type: 
 - name: "Sacred Flame " 
+  attack: "DC14 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 2d8
   type: Radiant
 - name: "Spare the Dying " 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
@@ -393,7 +431,7 @@ eyes: No
 skin: No
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

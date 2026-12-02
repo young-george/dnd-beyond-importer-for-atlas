@@ -1,4 +1,4 @@
-import {DdbCharacter, DdbModifier, DdbStat, DnDBeyondImporterSettings, Stat, Stats} from "./types";
+import {DdbCharacter, DdbModifier, DdbStat, DnDBeyondImporterSettings, SheetFrontmatter, Stat, Stats} from "./types";
 
 export default class CharacterSheet {
     
@@ -9,19 +9,19 @@ export default class CharacterSheet {
     get allModifiers(): DdbModifier[] {
         
         const isMultiClass = (this.raw.classes?.length ?? 0) > 1;
-        const hasBackground = this.raw.background?.definition?.id != null;
+        const hasBackgroundAbilityScoreIncrease = this.raw.background?.definition?.grantedFeats?.find(f => f.name == "Ability Scores") != null;
         const raceStatIncreasesId = this.raw.options?.race.find(o => o.componentTypeId === 1960452172)?.definition?.entityTypeId;
         
         return [
             ...(this.raw.modifiers?.class ?? []),
-            ...(this.raw.modifiers?.race?.filter(m => !(hasBackground && m.componentTypeId === raceStatIncreasesId)) ?? []),
+            ...(this.raw.modifiers?.race?.filter(m => !(hasBackgroundAbilityScoreIncrease && m.componentTypeId === raceStatIncreasesId)) ?? []),
             ...(this.raw.modifiers?.background ?? []),
             ...(this.raw.modifiers?.feat ?? []),
             ...(this.raw.modifiers?.item ?? []),
             ...(this.raw.inventory?.flatMap(item => item.grantedModifiers ?? []) ?? [])
         ].filter(m => {
             if (isMultiClass){
-                return m.availableToMulticlass || (this.raw.classes?.[0].definition.classFeatures.some(f => f.id === m.componentId) ?? false);
+                return m.availableToMulticlass || (this.raw.classes?.[0].definition?.classFeatures.some(f => f.id === m.componentId) ?? false);
             }
             return true;
         })
@@ -47,7 +47,7 @@ export default class CharacterSheet {
         return this.statsById[spellcastingAbilityId]?.mod ?? 0;
     }
     
-    constructor(public raw: DdbCharacter, private settings: Partial<DnDBeyondImporterSettings> = {}) {
+    constructor(public raw: DdbCharacter, private existingFrontmatter?: SheetFrontmatter, private settings: Partial<DnDBeyondImporterSettings> = {}) {
         this.stats = this.computeStats(raw);
         this.statsById = [
             {} as Stat, // 0 index is unused
@@ -117,5 +117,12 @@ export default class CharacterSheet {
         // return name;
         this.linkedDescriptions.push({name, description});
         return `**[${name}](#${name?.replace(/\s+/g, '%20').replace(':', '') ?? ""})**`;
+    }
+    
+    useAtlasResource<T>(atlasSelector: (frontMatter: SheetFrontmatter) => T, ddbSelector: (char: CharacterSheet) => T): T {
+        if (this.settings.atlasResources && this.existingFrontmatter){
+            return atlasSelector(this.existingFrontmatter) as T;
+        }
+        return ddbSelector(this) as T;
     }
 }

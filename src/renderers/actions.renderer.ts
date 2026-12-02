@@ -1,5 +1,5 @@
 import AbstractRenderer from "./abstract.renderer";
-import {CharacterAction, DdbAction, DdbDefinition, DdbDice, DdbSpell} from "../types";
+import {ActionUses, CharacterAction, DdbDefinition, DdbDice, HasLimitedUse} from "../types";
 import {statKeys} from "../damageTypes";
 
 const optionalClassFeatureIds = [
@@ -22,7 +22,7 @@ export default class ActionsRenderer extends AbstractRenderer {
 
         const actionsObj = this.extractActions();
         
-        function formatUses(uses: { reset: string; used: number, maximum: number} | undefined): string {
+        function formatUses(uses?: ActionUses): string {
             if (!uses) return "";
             const checkboxes = Array.from({ length: uses.maximum }, (_, index) => `<input class='action-use' type='checkbox' ${index < uses.used ? 'checked':''}/>`).join("");
             return `Uses: ${checkboxes}/ ${uses.reset}`;
@@ -185,7 +185,7 @@ export default class ActionsRenderer extends AbstractRenderer {
         }
 
         // Unarmed strike always present
-        const unarmedModifier = Math.max(this.character.stats.str.mod, this.character.raw.classes?.some(c => c.definition?.name === "Monk") ? this.character.stats.dex.mod : 0);
+        const unarmedModifier = Math.max(this.character.stats.str.mod, this.character.raw.classes?.some(c => c.definition?.name === "Monk") ? this.character.stats.dex.mod : -Infinity);
 
         const unarmedDamageDie: {
             diceValue: number; 
@@ -229,7 +229,7 @@ export default class ActionsRenderer extends AbstractRenderer {
                 if (action.activation?.activationType != 3 && action.activation?.activationType != 4) continue;
             }
             
-            const spellcastingAbilityId = action.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.id == action.characterClassId)?.definition?.spellCastingAbilityId;
+            const spellcastingAbilityId = action.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.id == action.characterClassId)?.definition?.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.definition?.spellCastingAbilityId)?.definition?.spellCastingAbilityId;
             
             const spellAttackBonus = spellcastingAbilityId ?
                 (this.character.getSpellcastingModifier(spellcastingAbilityId) +
@@ -237,7 +237,7 @@ export default class ActionsRenderer extends AbstractRenderer {
                 (this.character.allModifiers.find(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.value ?? 0))
                 : null;
             
-            const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(action.spellCastingAbilityId) + (this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
+            const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(spellcastingAbilityId) + (this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
             
             const damages = action.definition?.modifiers?.filter(mod => mod.type === "damage") ?? [];
             const damageBonuses = this.character.allModifiers.filter(mod => mod.subType === "bonus-damage" && mod.friendlyTypeName === action.definition?.name)?.sum(m => (m.statId ? this.character.statsById[m.statId].mod : m.value) ?? 0) ?? 0;
@@ -251,7 +251,7 @@ export default class ActionsRenderer extends AbstractRenderer {
                 damageDice: damages.map(d => d.die.diceString?.replace(' + ', '+')).distinct().join(" + ") || null,
                 damageBonus: damageBonuses,
                 range: action.range?.rangeValue ? `${action.range?.rangeValue} ft` : (action.range?.origin ?? ''),
-                damageType: damages.map(d => d.friendlySubtypeName).join(", ") || null,
+                damageType: damages.map(d => d.friendlySubtypeName).join(", ") || undefined,
                 notes: ``,
                 isSpell: true,
                 uses: this.getUses(action),
@@ -315,13 +315,13 @@ export default class ActionsRenderer extends AbstractRenderer {
         return responses.map(response => response.toSorted((a, b) => a.name.localeCompare(b.name)));
     }
 
-    private getUses(action: DdbAction | DdbSpell){
+    private getUses(action: HasLimitedUse) : ActionUses | undefined{
         if (!action.limitedUse){
             return undefined;
         }
         const maximum = action.limitedUse.statModifierUsesId ? this.character.statsById[action.limitedUse.statModifierUsesId]?.mod : action.limitedUse.maxUses;
         
-        return {used: action.limitedUse.numberUsed, maximum, reset: [null, "short rest", "long rest", "day"][action.limitedUse.resetType ?? 0] ?? null};
+        return {used: action.limitedUse.numberUsed, maximum, reset: [null, "short rest", "long rest", "day"][action.limitedUse.resetType ?? 0] ?? undefined};
     }
     
     private getActionResponse() {

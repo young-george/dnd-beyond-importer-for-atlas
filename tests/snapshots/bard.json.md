@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.9
+importer_version: 1.1.0
 dndbeyond_id: 169957259
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -25,6 +25,11 @@ tags: ["dnd-character", "tiefling", "Bard"]
 proficiency_bonus: "+3"
 pb: "+3"
 image: [[Elerra_169957259.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 0
+    templateMax: 1
 hp: 45
 hp_current: 45
 hp_temp: 0
@@ -37,7 +42,7 @@ hit_dice_pool:
   - name: "Bard (d8)"
     max: 7
     used: 0
-initiative: "3"
+initiative: +3 
 ac: 15
 speed: 30
 stats:
@@ -48,48 +53,48 @@ stats:
   - 12
   - 18
 saves:
-- str: " +0"
-- dex: " +6"
-- con: " +1"
-- int: " -1"
-- wis: " +1"
-- cha: " +7"
-acrobatics_override: " +6"
-animal_handling_override: " +4"
-arcana_override: " +0"
-athletics_override: " +3"
-deception_override: " +5"
-history_override: " +0"
-insight_override: " +2"
-intimidation_override: " +5"
-investigation_override: " +0"
-medicine_override: " +2"
-nature_override: " +0"
-perception_override: " +2"
-performance_override: " +10"
-persuasion_override: " +10"
-religion_override: " +0"
-sleight_of_hand_override: " +4"
-stealth_override: " +4"
-survival_override: " +2"
-performance_prof: ❖
-persuasion_prof: ❖
+- str: "+0 "
+- dex: "+6 "
+- con: "+1 "
+- int: "-1 "
+- wis: "+1 "
+- cha: "+7 "
 acrobatics_prof: ◆
+acrobatics_override: "+6 "
 animal_handling_prof: ◆
-athletics_prof: ◆
+animal_handling_override: "+4 "
 arcana_prof: ⬖
+arcana_override: "+0 "
+athletics_prof: ◆
+athletics_override: "+3 "
 deception_prof: ⬖
+deception_override: "+5 "
 history_prof: ⬖
+history_override: "+0 "
 insight_prof: ⬖
+insight_override: "+2 "
 intimidation_prof: ⬖
+intimidation_override: "+5 "
 investigation_prof: ⬖
+investigation_override: "+0 "
 medicine_prof: ⬖
+medicine_override: "+2 "
 nature_prof: ⬖
+nature_override: "+0 "
 perception_prof: ⬖
+perception_override: "+2 "
+performance_prof: ❖
+performance_override: "+10 "
+persuasion_prof: ❖
+persuasion_override: "+10 "
 religion_prof: ⬖
+religion_override: "+0 "
 sleight_of_hand_prof: ⬖
+sleight_of_hand_override: "+4 "
 stealth_prof: ⬖
+stealth_override: "+4 "
 survival_prof: ⬖
+survival_override: "+2 "
 damage_resistances: None
 damage_immunities: None
 damage_vulnerabilities: None
@@ -181,16 +186,16 @@ spell_attack_bonus: +7
 slots:
 - name: 1st Level
   max: 4
-  used: 0
+  used: 4
 - name: 2nd Level
   max: 3
-  used: 0
+  used: 3
 - name: 3rd Level
   max: 3
-  used: 0
+  used: 3
 - name: 4th Level
   max: 1
-  used: 0
+  used: 1
 - name: 5th Level
   max: 0
   used: 0
@@ -209,154 +214,179 @@ slots:
 
 tab_4:
 - name: "Astral Flood " 
+  attack: "DC15 DEX"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 4d10
   type: Cold, Radiant
 - name: "Command (Upcast)" 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 
   type: 
 - name: "Cure Wounds (Upcast)" 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
+  damage: 6d8 +4
   type: Healing
 - name: "Dissonant Whispers (Upcast)" 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 5d6
   type: Psychic
 - name: "Healing Word (Upcast)" 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Bonus Action"
-  damage: 
+  damage: 6d4 +4
   type: Healing
 - name: "Heat Metal (Upcast)" 
+  attack: "DC15 CON"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 3d8
   type: Fire
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 4d10
   type: Fire
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 4d10
   type: Fire
 - name: "Mass Healing Word " 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Bonus Action"
-  damage: 2d4
+  damage: 2d4 + 4
   type: Healing
 
 tab_5:
 - name: "Astral Flood (Upcast)" 
+  attack: "DC15 DEX"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 5d10
   type: Cold, Radiant
 - name: "Command (Upcast)" 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 
   type: 
 - name: "Cure Wounds (Upcast)" 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
+  damage: 8d8 +4
   type: Healing
 - name: "Dissonant Whispers (Upcast)" 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 6d6
   type: Psychic
 - name: "Healing Word (Upcast)" 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Bonus Action"
-  damage: 
+  damage: 8d4 +4
   type: Healing
 - name: "Heat Metal (Upcast)" 
+  attack: "DC15 CON"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 4d8
   type: Fire
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 5d10
   type: Fire
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 5d10
   type: Fire
 - name: "Mass Healing Word (Upcast)" 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Bonus Action"
-  damage: 
+  damage: 3d4 +4
   type: Healing
 
 tab_2:
 - name: "Command " 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 
   type: 
 - name: "Cure Wounds " 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 2d8
+  damage: 2d8 + 4
   type: Healing
 - name: "Dissonant Whispers " 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 3d6
   type: Psychic
 - name: "Healing Word " 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Bonus Action"
-  damage: 2d4
+  damage: 2d4 + 4
   type: Healing
 - name: "Hellish Rebuke " 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 2d10
   type: Fire
 - name: "Hellish Rebuke " 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 2d10
   type: Fire
 - name: "Unseen Servant " 
+  attack: ""
   range: 60 ft
   duration: Up to 1 hour
   cost: "Action"
@@ -365,60 +395,70 @@ tab_2:
 
 tab_3:
 - name: "Command (Upcast)" 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 
   type: 
 - name: "Crown of Madness " 
+  attack: "DC15 WIS"
   range: 120 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Cure Wounds (Upcast)" 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
+  damage: 4d8 +4
   type: Healing
 - name: "Darkness " 
+  attack: ""
   range: 60 ft
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Darkness " 
+  attack: ""
   range: 60 ft
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Dissonant Whispers (Upcast)" 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 4d6
   type: Psychic
 - name: "Healing Word (Upcast)" 
+  attack: ""
   range: 60 ft
   duration: Instantaneous
   cost: "Bonus Action"
-  damage: 
+  damage: 4d4 +4
   type: Healing
 - name: "Heat Metal " 
+  attack: "DC15 CON"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 2d8
   type: Fire
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 3d10
   type: Fire
 - name: "Hellish Rebuke (Upcast)" 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
@@ -427,30 +467,35 @@ tab_3:
 
 spellcasting:
 - name: "Fire Bolt " 
+  attack: "+7"
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
   damage: 2d10
   type: Fire
 - name: "Message " 
+  attack: ""
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 
   type: 
 - name: "Prestidigitation " 
+  attack: ""
   range: 10 ft
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Thaumaturgy " 
+  attack: ""
   range: 30 ft
   duration: Up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Vicious Mockery " 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
@@ -543,7 +588,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

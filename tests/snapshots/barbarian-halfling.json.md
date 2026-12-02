@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.9
+importer_version: 1.1.0
 dndbeyond_id: 154562875
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -25,6 +25,11 @@ tags: ["dnd-character", "halfling", "Barbarian"]
 proficiency_bonus: "+3"
 pb: "+3"
 image: [[Butch Tungles_154562875.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 96
 hp_current: 96
 hp_temp: 0
@@ -37,7 +42,7 @@ hit_dice_pool:
   - name: "Barbarian (d12)"
     max: 7
     used: 0
-initiative: "2"
+initiative: +2 adv
 ac: 16
 speed: 40
 stats:
@@ -48,36 +53,48 @@ stats:
   - 9
   - 8
 saves:
-- str: " +6"
-- dex: " +2"
-- con: " +7"
-- int: " +0"
-- wis: " -1"
-- cha: " -1"
-acrobatics_override: " +2"
-animal_handling_override: " +2"
-arcana_override: " +0"
-athletics_override: " +6"
-deception_override: " -1"
-history_override: " +0"
-insight_override: " -1"
-intimidation_override: " +2"
-investigation_override: " +0"
-medicine_override: " -1"
-nature_override: " +3"
-perception_override: " -1"
-performance_override: " -1"
-persuasion_override: " -1"
-religion_override: " +0"
-sleight_of_hand_override: " +2"
-stealth_override: " +2"
-survival_override: " +2"
-
+- str: "+6 "
+- dex: "+2 adv"
+- con: "+7 "
+- int: "+0 "
+- wis: "-1 "
+- cha: "-1 "
+acrobatics_prof: ◇
+acrobatics_override: "+2 "
 animal_handling_prof: ◆
+animal_handling_override: "+2 "
+arcana_prof: ◇
+arcana_override: "+0 "
 athletics_prof: ◆
+athletics_override: "+6 "
+deception_prof: ◇
+deception_override: "-1 "
+history_prof: ◇
+history_override: "+0 "
+insight_prof: ◇
+insight_override: "-1 "
 intimidation_prof: ◆
+intimidation_override: "+2 "
+investigation_prof: ◇
+investigation_override: "+0 "
+medicine_prof: ◇
+medicine_override: "-1 "
 nature_prof: ◆
+nature_override: "+3 "
+perception_prof: ◇
+perception_override: "-1 "
+performance_prof: ◇
+performance_override: "-1 "
+persuasion_prof: ◇
+persuasion_override: "-1 "
+religion_prof: ◇
+religion_override: "+0 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "+2 "
+stealth_prof: ◇
+stealth_override: "+2 "
 survival_prof: ◆
+survival_override: "+2 "
 damage_resistances: None
 damage_immunities: None
 damage_vulnerabilities: None
@@ -243,7 +260,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

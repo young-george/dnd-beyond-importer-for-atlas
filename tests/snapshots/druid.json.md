@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.9
+importer_version: 1.1.0
 dndbeyond_id: 163437390
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -25,6 +25,11 @@ tags: ["dnd-character", "elf", "Druid"]
 proficiency_bonus: "+3"
 pb: "+3"
 image: [[Finrod Dewstar_163437390.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 38
 hp_current: 38
 hp_temp: 0
@@ -37,7 +42,7 @@ hit_dice_pool:
   - name: "Druid (d8)"
     max: 5
     used: 0
-initiative: "1"
+initiative: +1 
 ac: 17
 speed: 30
 stats:
@@ -48,36 +53,48 @@ stats:
   - 18
   - 8
 saves:
-- str: " +1"
-- dex: " +1"
-- con: " +2"
-- int: " +3"
-- wis: " +7"
-- cha: " -1"
-acrobatics_override: " +1"
-animal_handling_override: " +4"
-arcana_override: " +3"
-athletics_override: " +1"
-deception_override: " -1"
-history_override: " +3"
-insight_override: " +4"
-intimidation_override: " -1"
-investigation_override: " +0"
-medicine_override: " +7"
-nature_override: " +3"
-perception_override: " +7"
-performance_override: " -1"
-persuasion_override: " -1"
-religion_override: " +0"
-sleight_of_hand_override: " +1"
-stealth_override: " +1"
-survival_override: " +4"
-
+- str: "+1 "
+- dex: "+1 "
+- con: "+2 "
+- int: "+3 "
+- wis: "+7 "
+- cha: "-1 "
+acrobatics_prof: ◇
+acrobatics_override: "+1 "
+animal_handling_prof: ◇
+animal_handling_override: "+4 "
 arcana_prof: ◆
+arcana_override: "+3 "
+athletics_prof: ◇
+athletics_override: "+1 "
+deception_prof: ◇
+deception_override: "-1 "
 history_prof: ◆
+history_override: "+3 "
+insight_prof: ◇
+insight_override: "+4 "
+intimidation_prof: ◇
+intimidation_override: "-1 "
+investigation_prof: ◇
+investigation_override: "+0 "
 medicine_prof: ◆
+medicine_override: "+7 "
 nature_prof: ◆
+nature_override: "+3 "
 perception_prof: ◆
+perception_override: "+7 "
+performance_prof: ◇
+performance_override: "-1 "
+persuasion_prof: ◇
+persuasion_override: "-1 "
+religion_prof: ◇
+religion_override: "+0 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "+1 "
+stealth_prof: ◇
+stealth_override: "+1 "
+survival_prof: ◇
+survival_override: "+4 "
 damage_resistances: None
 damage_immunities: Magical Sleep
 damage_vulnerabilities: None
@@ -117,13 +134,13 @@ actions:
   desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
 - name: "Guiding Bolt"
   range: "120 ft"
-  attack: ""
+  attack: "+7"
   damage: "4d6"
   type: "Radiant"
   desc: " "
 - name: "Guiding Bolt"
   range: "120 ft"
-  attack: ""
+  attack: "+7"
   damage: "4d6"
   type: "Radiant"
   desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
@@ -203,13 +220,13 @@ spell_attack_bonus: +7
 slots:
 - name: 1st Level
   max: 4
-  used: 0
+  used: 4
 - name: 2nd Level
   max: 3
-  used: 0
+  used: 3
 - name: 3rd Level
   max: 2
-  used: 0
+  used: 2
 - name: 4th Level
   max: 0
   used: 0
@@ -231,96 +248,112 @@ slots:
 
 tab_3:
 - name: "Aid " 
+  attack: ""
   range: 30 ft
   duration: Up to 8 hours
   cost: "Action"
-  damage: 
+  damage: null + 5
   type: Healing
 - name: "Barkskin " 
+  attack: ""
   range: Touch
   duration: Up to 1 hour
   cost: "Bonus Action"
   damage: 
   type: 
 - name: "Chromatic Orb (Upcast)" 
+  attack: "+7"
   range: 90 ft
   duration: Instantaneous
   cost: "Action"
   damage: 4d8
   type: Acid, Cold, Fire, Lightning, Poison, Thunder
 - name: "Cure Wounds (Upcast)" 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
+  damage: 4d8 +4
   type: Healing
 - name: "Guiding Bolt (Upcast)" 
+  attack: "+7"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 5d6
   type: Radiant
 - name: "Guiding Bolt (Upcast)" 
+  attack: "+7"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 5d6
   type: Radiant
 - name: "Hold Person " 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Hunter's Mark (Upcast)" 
+  attack: ""
   range: 90 ft
   duration: Concentration, up to 1 hour
   cost: "Bonus Action"
   damage: 1d6
   type: Force
 - name: "Ice Knife (Upcast)" 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 1d10 + 3d6
   type: Piercing, Cold
 - name: "Longstrider (Upcast)" 
+  attack: ""
   range: Touch
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Longstrider (Upcast)" 
+  attack: ""
   range: Touch
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Misty Step " 
+  attack: ""
   range: Self
   duration: Instantaneous
   cost: "Bonus Action"
   damage: 
   type: 
 - name: "Misty Step " 
+  attack: ""
   range: Self
   duration: Instantaneous
   cost: "Bonus Action"
   damage: 
   type: 
 - name: "Pass without Trace " 
+  attack: ""
   range: Self
   duration: Concentration, up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Pass without Trace " 
+  attack: ""
   range: Self
   duration: Concentration, up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Thunderwave (Upcast)" 
+  attack: "DC15 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
@@ -329,78 +362,91 @@ tab_3:
 
 tab_4:
 - name: "Aid (Upcast)" 
+  attack: ""
   range: 30 ft
   duration: Up to 8 hours
   cost: "Action"
-  damage: 
+  damage: 0dnull +5
   type: Healing
 - name: "Call Lightning " 
+  attack: "DC15 DEX"
   range: 120 ft
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 3d10 + 1d10
   type: Lightning
 - name: "Chromatic Orb (Upcast)" 
+  attack: "+7"
   range: 90 ft
   duration: Instantaneous
   cost: "Action"
   damage: 5d8
   type: Acid, Cold, Fire, Lightning, Poison, Thunder
 - name: "Cure Wounds (Upcast)" 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
+  damage: 6d8 +4
   type: Healing
 - name: "Guiding Bolt (Upcast)" 
+  attack: "+7"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 6d6
   type: Radiant
 - name: "Guiding Bolt (Upcast)" 
+  attack: "+7"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 6d6
   type: Radiant
 - name: "Hold Person (Upcast)" 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Hunter's Mark (Upcast)" 
+  attack: ""
   range: 90 ft
   duration: Concentration, up to 1 hour
   cost: "Bonus Action"
   damage: 1d6
   type: Force
 - name: "Ice Knife (Upcast)" 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 1d10 + 4d6
   type: Piercing, Cold
 - name: "Longstrider (Upcast)" 
+  attack: ""
   range: Touch
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Longstrider (Upcast)" 
+  attack: ""
   range: Touch
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Thunderwave (Upcast)" 
+  attack: "DC15 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 4d8
   type: Thunder
 - name: "Wind Wall " 
+  attack: "DC15 STR"
   range: 120 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
@@ -409,42 +455,49 @@ tab_4:
 
 spellcasting:
 - name: "Blade Ward " 
+  attack: ""
   range: Self
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Druidcraft " 
+  attack: ""
   range: 30 ft
   duration: Instantaneous
   cost: "Action"
   damage: 
   type: 
 - name: "Elementalism " 
+  attack: ""
   range: 30 ft
   duration: Instantaneous
   cost: "Action"
   damage: 
   type: 
 - name: "Guidance " 
+  attack: ""
   range: Touch
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Message " 
+  attack: ""
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 
   type: 
 - name: "Starry Wisp " 
+  attack: "+7"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 2d8
   type: Radiant
 - name: "Toll the Dead " 
+  attack: "DC15 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
@@ -453,72 +506,84 @@ spellcasting:
 
 tab_2:
 - name: "Chromatic Orb " 
+  attack: "+7"
   range: 90 ft
   duration: Instantaneous
   cost: "Action"
   damage: 3d8
   type: Acid, Cold, Fire, Lightning, Poison, Thunder
 - name: "Cure Wounds " 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 2d8
+  damage: 2d8 + 4
   type: Healing
 - name: "Detect Magic " 
+  attack: ""
   range: Self
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Find Familiar " 
+  attack: ""
   range: 10 ft
   duration: Instantaneous
   cost: "Time: 1 hour"
   damage: 
   type: 
 - name: "Guiding Bolt " 
+  attack: "+7"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 4d6
   type: Radiant
 - name: "Guiding Bolt " 
+  attack: "+7"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 4d6
   type: Radiant
 - name: "Hunter's Mark " 
+  attack: ""
   range: 90 ft
   duration: Concentration, up to 1 hour
   cost: "Bonus Action"
   damage: 1d6
   type: Force
 - name: "Ice Knife " 
+  attack: "DC15 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 1d10 + 2d6
   type: Piercing, Cold
 - name: "Longstrider " 
+  attack: ""
   range: Touch
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Longstrider " 
+  attack: ""
   range: Touch
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Speak with Animals " 
+  attack: ""
   range: Self
   duration: Up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Thunderwave " 
+  attack: "DC15 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
@@ -614,7 +679,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   🌿 Lethariel Mosswhisper — Former Druidic Mentor
   An elder wood elf druid who once oversaw Finrod’s early training.
