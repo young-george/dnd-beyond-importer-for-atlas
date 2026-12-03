@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.0
+importer_version: 1.1.1
 dndbeyond_id: 171620138
 name: All feats
 species: "Human"
@@ -108,10 +108,10 @@ senses: Passive Perception **15**, Passive Investigation **15**, Passive Insight
 passive_perception: 15
 passive_investigation: 15
 passive_insight: 12
-languages: Common, Select a Standard Language, Abyssal, Common Sign Language, Dwarvish, Choose a Language, Telepathy
-armor_training: Light Armor, Medium Armor, Heavy Armor
-weapon_proficiencies: Simple Weapons, Martial Weapons, Improvised Weapons, Choose a Weapon
-tool_proficiencies: Alchemist's Supplies, Bagpipes, Brewer's Supplies, Calligrapher's Supplies, Cook's Utensils, Drum, Poisoner's Kit
+languages: Abyssal, Common, Common Sign Language, Dwarvish, Telepathy
+armor_training: Heavy Armor, Light Armor, Medium Armor
+weapon_proficiencies: Improvised Weapons, Martial Weapons, Simple Weapons
+tool_proficiencies: Alchemist's Supplies, Bagpipes, Birdpipes, Brewer's Supplies, Calligrapher's Supplies, Cook's Utensils, Drum, Poisoner's Kit
 weapon_mastery:
   - name: "Topple (Battleaxe)"
   - name: "Topple (Blunderbuss (Steinhardt's))"

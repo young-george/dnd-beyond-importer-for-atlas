@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.0
+importer_version: 1.1.1
 dndbeyond_id: 163437390
 name: Finrod Dewstar
 species: "Elf"
@@ -105,9 +105,9 @@ senses: Passive Perception **17**, Passive Investigation **10**, Passive Insight
 passive_perception: 17
 passive_investigation: 10
 passive_insight: 14
-languages: Druidic, Common, Orc, Elvish
+languages: Common, Druidic, Elvish, Orc
 armor_training: Light Armor, Medium Armor
-weapon_proficiencies: Simple Weapons, Martial Weapons
+weapon_proficiencies: Martial Weapons, Simple Weapons
 tool_proficiencies: Calligrapher's Supplies, Herbalism Kit
 weapon_mastery:
 actions:

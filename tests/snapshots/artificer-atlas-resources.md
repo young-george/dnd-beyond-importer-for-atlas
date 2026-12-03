@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.0
+importer_version: 1.1.1
 dndbeyond_id: 164733102
 name: A.E.G.I.S.
 species: "Warforged"
@@ -105,8 +105,8 @@ senses: Passive Perception **14**, Passive Investigation **17**, Passive Insight
 passive_perception: 14
 passive_investigation: 17
 passive_insight: 11
-languages: Common, Gnomish, Dwarvish
-armor_training: Light Armor, Medium Armor, Heavy Armor
+languages: Common, Dwarvish, Gnomish
+armor_training: Heavy Armor, Light Armor, Medium Armor
 weapon_proficiencies: Simple Weapons
 tool_proficiencies: Calligrapher's Supplies, Cook's Utensils, Horn, Smith's Tools, Thieves' Tools, Tinker's Tools
 weapon_mastery:

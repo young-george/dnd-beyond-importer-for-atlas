@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.0
+importer_version: 1.1.1
 dndbeyond_id: 173032227
 name: Fighty McFightface
 species: "Goliath"
@@ -106,8 +106,8 @@ passive_perception: 10
 passive_investigation: 11
 passive_insight: 10
 languages: Common, Common Sign Language, Elvish
-armor_training: Light Armor, Medium Armor, Heavy Armor
-weapon_proficiencies: Simple Weapons, Martial Weapons
+armor_training: Heavy Armor, Light Armor, Medium Armor
+weapon_proficiencies: Martial Weapons, Simple Weapons
 tool_proficiencies: Thieves' Tools
 weapon_mastery:
   - name: "Topple (Battleaxe)"

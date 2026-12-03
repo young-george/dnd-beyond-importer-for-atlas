@@ -304,6 +304,7 @@ export interface DdbCharacter {
     height: string;
     age: number;
     customProficiencies: {
+        type: number;
         miscBonus?: number;
         magicBonus?: number;
         statId: number;
@@ -314,8 +315,6 @@ export interface DdbCharacter {
     customSenses: {
         senseId: number;
         distance: number;
-        
-        
     }[];
     customDefenseAdjustments?: {
         adjustmentId: number;
@@ -420,4 +419,5 @@ export interface SheetFrontmatter {
         name: string;
         used: number;
     }[];
+    notes_2?: string;
 }

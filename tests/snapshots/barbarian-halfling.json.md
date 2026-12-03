@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.0
+importer_version: 1.1.1
 dndbeyond_id: 154562875
 name: Butch Tungles
 species: "Halfling"
@@ -105,9 +105,9 @@ senses: Passive Perception **9**, Passive Investigation **10**, Passive Insight 
 passive_perception: 9
 passive_investigation: 10
 passive_insight: 9
-languages: Common, Halfling, Dwarvish
+languages: Common, Dwarvish, Halfling
 armor_training: Light Armor, Medium Armor
-weapon_proficiencies: Simple Weapons, Martial Weapons
+weapon_proficiencies: Martial Weapons, Simple Weapons
 tool_proficiencies: Carpenter's Tools
 weapon_mastery:
   - name: "Cleave (Greataxe)"

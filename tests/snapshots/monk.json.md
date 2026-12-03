@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.0
+importer_version: 1.1.1
 dndbeyond_id: 173042556
 name: Monk
 species: "Human"
@@ -105,7 +105,7 @@ senses: Passive Perception **10**, Passive Investigation **11**, Passive Insight
 passive_perception: 10
 passive_investigation: 11
 passive_insight: 15
-languages: Common, Select a Standard Language
+languages: Common
 weapon_proficiencies: Simple Weapons
 tool_proficiencies: Alchemist's Supplies
 weapon_mastery:

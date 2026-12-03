@@ -4,6 +4,7 @@
 - Improve support for weapon proficiencies.
 - Support customised weapon names.
 - Link weapon descriptions.
+- Improve handling of custom proficiencies.
 
 ## 1.1.0
 ### New Beta Feature: Track resources in Atlas

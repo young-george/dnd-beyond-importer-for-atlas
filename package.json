@@ -1,6 +1,6 @@
 {
   "name": "dndbeyond-importer-for-atlas",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "description": "Obsidian plugin to import D&D Beyond characters as Atlas VTT compatible statblocks",
   "main": "main.js",
   "scripts": {

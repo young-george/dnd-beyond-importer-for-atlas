@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.0
+importer_version: 1.1.1
 dndbeyond_id: 168673586
 name: Therai
 species: "Tiefling"
@@ -112,7 +112,7 @@ weapon_mastery:
 actions:
 - name: "Rapier"
   range: "5 ft "
-  attack: "+3"
+  attack: "+6"
   damage: "1d8+3"
   type: "Piercing"
   desc: "Finesse, Vex "

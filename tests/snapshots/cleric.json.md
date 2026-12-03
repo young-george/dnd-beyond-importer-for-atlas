@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.0
+importer_version: 1.1.1
 dndbeyond_id: 16051611
 name: Highflow Chugspout the 2nd
 species: "Skeleton"
@@ -106,7 +106,7 @@ passive_perception: 16
 passive_investigation: 12
 passive_insight: 16
 languages: Goblin, Infernal
-armor_training: Light Armor, Medium Armor, Heavy Armor
+armor_training: Heavy Armor, Light Armor, Medium Armor
 weapon_proficiencies: Simple Weapons
 
 weapon_mastery:

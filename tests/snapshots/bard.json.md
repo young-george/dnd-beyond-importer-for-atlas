@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.0
+importer_version: 1.1.1
 dndbeyond_id: 169957259
 name: Elerra
 species: "Tiefling"
@@ -105,10 +105,10 @@ senses: Passive Perception **11**, Passive Investigation **9**, Passive Insight 
 passive_perception: 11
 passive_investigation: 9
 passive_insight: 11
-languages: Common, Select a Standard Language
+languages: Common
 armor_training: Light Armor, Medium Armor
-weapon_proficiencies: Simple Weapons, Martial Weapons
-tool_proficiencies: Bagpipes, Flute, Pan Flute
+weapon_proficiencies: Martial Weapons, Simple Weapons
+tool_proficiencies: Bagpipes, Fiddle, Flute, Hand Drum, Pan Flute, Trumpet
 weapon_mastery:
 actions:
 - name: "Dagger"

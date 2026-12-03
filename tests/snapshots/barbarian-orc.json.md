@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.0
+importer_version: 1.1.1
 dndbeyond_id: 164732427
 name: Ak'tar
 species: "Orc"
@@ -105,9 +105,9 @@ senses: Passive Perception **13**, Passive Investigation **9**, Passive Insight 
 passive_perception: 13
 passive_investigation: 9
 passive_insight: 10
-languages: Common, Goblin, Gnomish
+languages: Common, Gnomish, Goblin
 armor_training: Light Armor, Medium Armor
-weapon_proficiencies: Simple Weapons, Martial Weapons
+weapon_proficiencies: Martial Weapons, Simple Weapons
 tool_proficiencies: Dice Set
 weapon_mastery:
   - name: "Topple (Battleaxe)"
