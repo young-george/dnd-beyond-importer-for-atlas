@@ -1,5 +1,6 @@
 import AbstractRenderer from "./abstract.renderer";
 import Utilities from "../utilities";
+import {ProfIcons} from "../types";
 
 export default class SkillsRenderer extends AbstractRenderer {
     
@@ -37,30 +38,30 @@ export default class SkillsRenderer extends AbstractRenderer {
         let md = '';
         for (const skill of skillDefs) {
             
-            const overrideBaseStat = this.character.raw.characterValues?.find(cv => cv.typeId == 27 && cv.valueId == skill.ddbId)?.value;
+            const overrideBaseStat = this.character.raw.characterValues?.find(cv => cv.typeId == 27 && cv.valueId == skill.ddbId)?.value as number;
             
             const base = overrideBaseStat ? this.character.statsById[overrideBaseStat]?.mod : this.character.stats[skill.stat]?.mod;
             
             const customProf = this.character.raw.characterValues?.find(cv => cv.typeId == 26 && cv.valueId == skill.ddbId)?.value;
             
-            const expertise = customProf != 1 && this.character.allModifiers.some(
+            const expertise = customProf != 1 && this.character.allModifiers().some(
                 (m) => m.type === "expertise" && m.subType === skill.key
             ) || customProf == 4;
-            const prof = customProf != 1 && this.character.allModifiers.some(
+            const prof = customProf != 1 && this.character.allModifiers().some(
                 (m) => m.type === "proficiency" && m.subType === skill.key
             ) || customProf == 3;
-            const halfProf = customProf != 1 && this.character.allModifiers.some(
+            const halfProf = customProf != 1 && this.character.allModifiers().some(
                 (m) => m.type === "half-proficiency" && [skill.key, 'ability-checks'].includes(m.subType) && !prof
             ) || customProf == 2;
             
             if (expertise){
-                md += `${skill.fieldOverride ?? skill.key}_prof: ❖\n`
+                md += `${skill.fieldOverride ?? skill.key}_prof: ${ProfIcons.expertise}\n`
             } else if (prof) {
-                md += `${skill.fieldOverride ?? skill.key}_prof: ◆\n`
+                md += `${skill.fieldOverride ?? skill.key}_prof: ${ProfIcons.proficiency}\n`
             } else if (halfProf) {
-                md += `${skill.fieldOverride ?? skill.key}_prof: ⬖\n`
+                md += `${skill.fieldOverride ?? skill.key}_prof: ${ProfIcons.halfProficiency}\n`
             } else {
-                md += `${skill.fieldOverride ?? skill.key}_prof: ◇\n`
+                md += `${skill.fieldOverride ?? skill.key}_prof: ${ProfIcons.none}\n`
             }
 
             let bonus = base;
@@ -68,13 +69,13 @@ export default class SkillsRenderer extends AbstractRenderer {
             else if (prof) bonus += this.character.proficiencyBonus;
             else if (halfProf) bonus += Math.floor(this.character.proficiencyBonus / 2);
 
-            bonus += this.character.raw.characterValues?.filter(cv => (cv.typeId == 24 || cv.typeId == 25) && cv.valueId == skill.ddbId).sum(cv => cv.value ?? 0) ?? 0;
+            bonus += this.character.raw.characterValues?.filter(cv => (cv.typeId == 24 || cv.typeId == 25) && cv.valueId == skill.ddbId).sum(cv => cv.value as number ?? 0) ?? 0;
             
             let bonusStr = bonus >= 0 ? `+${bonus}` : `${bonus}`;
             
             const modOverride = this.character.raw.characterValues?.find(cv => cv.typeId == 23 && cv.valueId == skill.ddbId);
             if (modOverride) {
-                bonusStr = Utilities.toModString(modOverride.value);
+                bonusStr = Utilities.toModString(modOverride.value as number);
             }
             
             const armorDisadvantage = skill.key === "stealth" && this.character.raw.inventory?.some(i => i.equipped && i.definition?.stealthCheck == 2);
@@ -82,8 +83,8 @@ export default class SkillsRenderer extends AbstractRenderer {
             const removeDisadvantage = this.character.findModifiers(`${skill.key}-disadvantage`, 'remove').length > 0;
             
             const advStates = [
-                Utilities.getAdvantageState(this.character.allModifiers, skill.key, "ability-checks"), 
-                Utilities.getAdvantageState(this.character.allModifiers, statKeys[skill.stat], "ability-checks"),
+                Utilities.getAdvantageState(this.character.allModifiers(), skill.key, "ability-checks"), 
+                Utilities.getAdvantageState(this.character.allModifiers(), statKeys[skill.stat], "ability-checks"),
                 armorDisadvantage ? "disadvantage" : "none",
             ].filter(a => a != 'none' && (removeDisadvantage ? a != 'disadvantage' : true));
             

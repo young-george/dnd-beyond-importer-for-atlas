@@ -5,7 +5,7 @@ export default class CombatStatsRenderer extends AbstractRenderer {
 
     render(): string {
         
-        const initiativeAdvantage = Utilities.getAdvantageState(this.character.allModifiers, "initiative", "initiative");
+        const initiativeAdvantage = Utilities.getAdvantageState(this.character.allModifiers(), "initiative", "initiative");
         
         return `
 initiative: ${Utilities.toModString(this.calculateInitiative())} ${Utilities.formatAdvMarkerMd(initiativeAdvantage)}
@@ -24,11 +24,11 @@ speed: ${this.calculateSpeed()}`
     
     private calculateAC(): number {
         
-        const acOverride = this.character.raw?.characterValues.find(cv => cv.typeId == 1)?.value;
+        const acOverride = this.character.raw?.characterValues.find(cv => cv.typeId == 1)?.value as number;
 
         if (acOverride != null) return acOverride;
         
-        let bestAC = this.character.raw.characterValues.find(cv => cv.typeId == 4)?.value ?? (10 + this.character.stats.dex.mod);
+        let bestAC = this.character.raw.characterValues.find(cv => cv.typeId == 4)?.value as number ?? (10 + this.character.stats.dex.mod);
         let shieldBonus = 0;
         let wearingArmor = false;
 
@@ -52,7 +52,7 @@ speed: ${this.calculateSpeed()}`
         // wearingArmor stays false when only a shield is equipped — allowing unarmored
         // defense to apply. The shield bonus is still added at the end either way.
         if (!wearingArmor) {
-            for (const m of this.character.allModifiers ?? []) {
+            for (const m of this.character.allModifiers() ?? []) {
                 if (m.subType === "unarmored-defense-constitution")
                     bestAC = Math.max(bestAC, 10 + this.character.stats.dex.mod + this.character.stats.con.mod);
                 if (m.subType === "unarmored-defense-wisdom")
@@ -64,13 +64,13 @@ speed: ${this.calculateSpeed()}`
             }
         }
         // Flat AC bonuses: Defense fighting style (+1), feats, magic items, etc.
-        for (const m of this.character.allModifiers ?? []) {
+        for (const m of this.character.allModifiers() ?? []) {
             if (m.type === "bonus" && m.subType === "armor-class" && m.value != null)
                 bestAC += m.value;
         }
 
         
-        const acOverrideBonuses = this.character.raw.characterValues?.filter(cv => [2, 3].includes(cv.typeId)).map(cv => cv.value ?? 0).reduce((a, b) => a + b, 0);
+        const acOverrideBonuses = this.character.raw.characterValues?.filter(cv => [2, 3].includes(cv.typeId)).map(cv => cv.value as number ?? 0).reduce((a, b) => a + b, 0);
 
         return bestAC + shieldBonus + acOverrideBonuses;
     }

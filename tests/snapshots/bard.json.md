@@ -98,13 +98,13 @@ stealth_prof: ⬖
 stealth_override: "+4 "
 survival_prof: ⬖
 survival_override: "+2 "
-damage_resistances: None
+damage_resistances: Fire
 damage_immunities: None
 damage_vulnerabilities: None
-senses: Passive Perception **11**, Passive Investigation **9**, Passive Insight **11**, Darkvision 60ft
-passive_perception: 11
-passive_investigation: 9
-passive_insight: 11
+senses: Passive Perception **12**, Passive Investigation **10**, Passive Insight **12**, Darkvision 60ft
+passive_perception: 12
+passive_investigation: 10
+passive_insight: 12
 languages: Common
 armor_training: Light Armor, Medium Armor
 weapon_proficiencies: Martial Weapons, Simple Weapons

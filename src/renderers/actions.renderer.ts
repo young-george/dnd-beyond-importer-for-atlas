@@ -133,14 +133,14 @@ export default class ActionsRenderer extends AbstractRenderer {
                 this.character.stats.dex.mod :
                 (isFinesse ? Math.max(this.character.stats.str.mod, this.character.stats.dex.mod) : this.character.stats.str.mod);
             
-            let isProficient = this.character.allModifiers.find(mod => mod.type === "proficiency" && mod.entityId == item.definition?.categoryId && mod.subType.includes('weapon')) != null;
+            let isProficient = this.character.allModifiers().find(mod => mod.type === "proficiency" && mod.entityId == item.definition?.categoryId && mod.subType.includes('weapon')) != null;
             isProficient = isProficient || this.character.findModifiers("proficiency", def.type.toLowerCase()).length > 0;
             isProficient = isProficient || this.character.raw.characterValues?.find(cv => cv.typeId === 33 && cv.valueId === item.definition?.id?.toString()) != null;
             
             const attackBonus = ([
                 [true, atkMod],
                 [isProficient, this.character.proficiencyBonus],
-                [isRanged, this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "ranged-weapon-attacks").sum(m => m.value ?? 0)],
+                [isRanged, this.character.allModifiers().filter(mod => mod.type === "bonus" && mod.subType === "ranged-weapon-attacks").sum(m => m.value ?? 0)],
             ] as [boolean, number][]).filter(([condition, _]) => condition).sum(([_, value]) => value ?? 0);
             
             // Only use damage dice if explicitly defined on the item — homebrew items with no
@@ -240,13 +240,13 @@ export default class ActionsRenderer extends AbstractRenderer {
             const spellAttackBonus = spellcastingAbilityId ?
                 (this.character.getSpellcastingModifier(spellcastingAbilityId) +
                 this.character.proficiencyBonus +
-                (this.character.allModifiers.find(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.value ?? 0))
+                (this.character.allModifiers().find(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.value ?? 0))
                 : null;
             
-            const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(spellcastingAbilityId) + (this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
+            const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(spellcastingAbilityId) + (this.character.allModifiers().filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
             
             const damages = action.definition?.modifiers?.filter(mod => mod.type === "damage") ?? [];
-            const damageBonuses = this.character.allModifiers.filter(mod => mod.subType === "bonus-damage" && mod.friendlyTypeName === action.definition?.name)?.sum(m => (m.statId ? this.character.statsById[m.statId].mod : m.value) ?? 0) ?? 0;
+            const damageBonuses = this.character.allModifiers().filter(mod => mod.subType === "bonus-damage" && mod.friendlyTypeName === action.definition?.name)?.sum(m => (m.statId ? this.character.statsById[m.statId].mod : m.value) ?? 0) ?? 0;
             
             const builtAction = {
                 name: this.character.linkName(action.definition?.name, action.definition?.description),

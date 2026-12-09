@@ -1,5 +1,12 @@
 # Release Notes
 
+## 1.1.2
+- Fix issue with AC bonuses applying multiple times, and with AC bonuses from unequipped items being applied.
+- Fix issue with half-proficiency not being applied to passive skills.
+- Fix issue with racial ability score increases applying when they are not supposed to.
+- Update saving throw overrides to use the new `_save_override` and `_save_prof` template fields.
+- Automatically suggest installation of the required character sheet template if it is not installed.
+
 ## 1.1.1
 - Improve support for weapon proficiencies.
 - Support customised weapon names.

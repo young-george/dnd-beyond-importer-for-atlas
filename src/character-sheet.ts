@@ -6,19 +6,19 @@ export default class CharacterSheet {
     
     level = this.raw.classes?.reduce((sum, c) => sum + (c.level ?? 0), 0) ?? 0
     
-    get allModifiers(): DdbModifier[] {
+    allModifiers(forAbilities = false): DdbModifier[] {
         
         const isMultiClass = (this.raw.classes?.length ?? 0) > 1;
-        const hasBackgroundAbilityScoreIncrease = this.raw.background?.definition?.grantedFeats?.find(f => f.name == "Ability Scores") != null;
-        const raceStatIncreasesId = this.raw.options?.race.find(o => o.componentTypeId === 1960452172)?.definition?.entityTypeId;
+        const backgroundFeatIds = this.raw.background?.definition?.grantedFeats.filter((f) => {
+            return f.name.includes("Ability Score");
+        }).map((f) => f.featIds).flat() ?? [];
         
         return [
             ...(this.raw.modifiers?.class ?? []),
-            ...(this.raw.modifiers?.race?.filter(m => !(hasBackgroundAbilityScoreIncrease && m.componentTypeId === raceStatIncreasesId)) ?? []),
+            ...(backgroundFeatIds.length > 0 && forAbilities ? [] : this.raw.modifiers?.race ?? []),
             ...(this.raw.modifiers?.background ?? []),
             ...(this.raw.modifiers?.feat ?? []),
-            ...(this.raw.modifiers?.item ?? []),
-            ...(this.raw.inventory?.flatMap(item => item.grantedModifiers ?? []) ?? [])
+            ...(this.raw.inventory?.filter(item => item.equipped).flatMap(item => item.definition?.grantedModifiers ?? []) ?? [])
         ].filter(m => {
             if (isMultiClass){
                 return m.availableToMulticlass || (this.raw.classes?.[0].definition?.classFeatures.some(f => f.id === m.componentId) ?? false);
@@ -85,7 +85,7 @@ export default class CharacterSheet {
     }
     
     findModifiers(type: string, subType?: string | string[]): DdbModifier[] {
-        return this.allModifiers.filter((m) => m.type === type && (subType == null || m.subType === subType || (Array.isArray(subType) && subType.includes(m.subType ?? ''))));
+        return this.allModifiers().filter((m) => m.type === type && (subType == null || m.subType === subType || (Array.isArray(subType) && subType.includes(m.subType ?? ''))));
     }
     
     computeStats(char: DdbCharacter): Stats {
@@ -93,13 +93,15 @@ export default class CharacterSheet {
             "strength-score": 1, "dexterity-score": 2, "constitution-score": 3,
             "intelligence-score": 4, "wisdom-score": 5, "charisma-score": 6,
         };
-        const modifierStatBonuses: DdbStat[] = this.allModifiers
+        
+        const modifierStatBonuses: DdbStat[] = this.allModifiers(true)
             .filter((m) => m.type === "bonus" && m.subType in statSubTypeToId && m.value != null)
             .map((m) => ({ id: statSubTypeToId[m.subType], value: m.value! }));
         const effectiveBonusStats = [
             ...(char.bonusStats ?? []).filter((s) => s.value != null),
             ...modifierStatBonuses,
         ];
+        
         return {
             str: this.getStatAndModifier(char.stats ?? [], char.overrideStats ?? [], effectiveBonusStats, 1),
             dex: this.getStatAndModifier(char.stats ?? [], char.overrideStats ?? [], effectiveBonusStats, 2),

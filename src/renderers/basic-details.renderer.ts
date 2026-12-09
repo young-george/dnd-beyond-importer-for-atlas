@@ -42,7 +42,7 @@ heroic_inspiration:
     
     raceName = () => this.character.raw.race?.fullName ?? this.character.raw.race?.baseName ?? "Unknown Race"
     
-    size = () => this.character.allModifiers.find(m => m.type === "size")?.friendlySubtypeName ?? creatureSizes.find(s => s.id === this.character.raw.race?.sizeId)?.name ?? "Medium";
+    size = () => this.character.allModifiers().find(m => m.type === "size")?.friendlySubtypeName ?? creatureSizes.find(s => s.id === this.character.raw.race?.sizeId)?.name ?? "Medium";
     
     alignmentName(id: number): string {
         const map: Record<number, string> = {

@@ -14,7 +14,7 @@ export default class ProficienciesRenderer extends AbstractRenderer {
         const collect = (filterFn: (m: DdbModifier) => boolean): string[] =>
             [
                 ...new Set(
-                    this.character.allModifiers
+                    this.character.allModifiers()
                         .filter(filterFn)
                         .map((m) => m.friendlySubtypeName ?? m.subType)
                         .filter(Boolean).filter(m => !m.includes("Select a") && !m.includes("Choose a"))
@@ -60,7 +60,7 @@ export default class ProficienciesRenderer extends AbstractRenderer {
     }
 
     buildWeaponMastery(): string {
-        const mods = this.character.allModifiers.filter(m => m.type == "weapon-mastery" && !m.friendlySubtypeName?.includes(","));
+        const mods = this.character.allModifiers().filter(m => m.type == "weapon-mastery" && !m.friendlySubtypeName?.includes(","));
 
         return `weapon_mastery:
 ${mods.map(m => `  - name: "${this.character.linkName(m.friendlySubtypeName ?? "", m.description ?? "")}"`).join("\n")}

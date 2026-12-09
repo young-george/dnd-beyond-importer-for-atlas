@@ -19,11 +19,11 @@ ${this.renderHitDice()}`
         const temp = this.character.raw.temporaryHitPoints ?? 0;
         const conMod = this.character.stats.con.mod;
         // Per-level HP bonuses (Tough feat +2/level, Dwarven Toughness +1/level, etc.)
-        const hpPerLevel = this.character.allModifiers
+        const hpPerLevel = this.character.allModifiers()
             .filter((m) => m.type === "bonus" && m.subType === "hit-points-per-level" && m.value != null)
             .reduce((sum, m) => sum + (m.value ?? 0), 0);
         // Flat HP bonuses
-        const flatHp = this.character.allModifiers
+        const flatHp = this.character.allModifiers()
             .filter((m) => m.type === "bonus" && m.subType === "hit-points" && m.value != null)
             .reduce((sum, m) => sum + (m.value ?? 0), 0);
         // If the user has manually overridden HP in D&D Beyond we use that value as-is.

@@ -47,7 +47,7 @@ death_save_failure:
   templateMax: 3
 initiative: +1 
 ac: 17
-speed: 30
+speed: 35
 stats:
   - 13
   - 12

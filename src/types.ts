@@ -1,4 +1,11 @@
 
+export const ProfIcons = {
+    expertise: "❖",
+    proficiency: "◆",
+    halfProficiency: "⬖",
+    none: "◇"
+}
+
 export interface Stat {
     score: number;
     mod: number;
@@ -110,7 +117,9 @@ export interface DdbRange {
 export interface DdbDefinition {
     type: string;
     grantedModifiers: DdbModifier[];
-    grantedFeats: {name: string}[];
+    grantedFeats: {
+        featIds: number[]; name: string
+}[];
     id?: number;
     entityTypeId?: number;
     definitionKey?: string;

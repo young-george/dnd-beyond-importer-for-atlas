@@ -15,9 +15,9 @@ export default class DefensesRenderer extends AbstractRenderer {
             }
         }) ?? [];
 
-        const resistances = [...this.character.allModifiers.filter(m => m.type === "resistance"), ...overrides.filter(o => o?.type === 1)];
-        const immunities = [...this.character.allModifiers.filter(m => m.type === "immunity"), ...overrides.filter(o => o?.type === 2)];
-        const vulnerabilities = [...this.character.allModifiers.filter(m => m.type === "vulnerability"), ...overrides.filter(o => o?.type === 3)];
+        const resistances = [...this.character.allModifiers().filter(m => m.type === "resistance"), ...overrides.filter(o => o?.type === 1)];
+        const immunities = [...this.character.allModifiers().filter(m => m.type === "immunity"), ...overrides.filter(o => o?.type === 2)];
+        const vulnerabilities = [...this.character.allModifiers().filter(m => m.type === "vulnerability"), ...overrides.filter(o => o?.type === 3)];
         
         return `
 damage_resistances: ${resistances.map(r => r?.friendlySubtypeName).join(", ") || "None"}

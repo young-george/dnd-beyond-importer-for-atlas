@@ -17,6 +17,7 @@ import DnDBeyondSettingTab, {PluginWithSettings} from "./src/settings-tab";
 import ImportModal from "./src/import-modal";
 import MarkdownBuilder from "./src/markdown.builder";
 import 'src/array-extensions';
+import TemplateManager from "./src/template-manager";
 
 declare global {
 	interface Array<T> {
@@ -209,6 +210,8 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 	}
 	
 	async importCharacter(idOrUrl: string, forceSkipAtlasResources = false): Promise<void> {
+		
+		new TemplateManager(this.app).verifyTemplate();
 		
 		const settingsToUse = {...this.pluginSettings};
 		if (forceSkipAtlasResources) {

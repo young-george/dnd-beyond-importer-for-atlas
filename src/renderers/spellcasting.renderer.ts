@@ -22,8 +22,8 @@ ${this.renderSpells()}`;
         
         const spellcastingModifier = this.character.spellcastingModifier;
         
-        const spellAttackBonus = spellcastingModifier + this.character.proficiencyBonus + (this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.sum(m => m.value ?? 0) ?? 0);
-        const spellSaveDc = 8 + this.character.proficiencyBonus + spellcastingModifier + (this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
+        const spellAttackBonus = spellcastingModifier + this.character.proficiencyBonus + (this.character.allModifiers().filter(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.sum(m => m.value ?? 0) ?? 0);
+        const spellSaveDc = 8 + this.character.proficiencyBonus + spellcastingModifier + (this.character.allModifiers().filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
 
         return `
 spellcasting_ability: "${statKeys[spellcastingAbility - 1].label}"
@@ -124,10 +124,10 @@ spell_attack_bonus: ${spellAttackBonus >= 0 ? `+${spellAttackBonus}` : `${spellA
         const spellAttackBonus = spellcastingAbilityId ?
             (this.character.getSpellcastingModifier(spellcastingAbilityId) +
                 this.character.proficiencyBonus +
-                (this.character.allModifiers.find(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.value ?? 0))
+                (this.character.allModifiers().find(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.value ?? 0))
             : 0;
 
-        const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(spellcastingAbilityId) + (this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
+        const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(spellcastingAbilityId) + (this.character.allModifiers().filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
        
         if (spell.definition?.saveDcAbilityId) {
             return `DC${spellSaveDc} ${statKeys[spell.definition?.saveDcAbilityId - 1]?.label}`;
