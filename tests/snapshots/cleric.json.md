@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 16051611
 name: Highflow Chugspout the 2nd
 species: "Skeleton"
@@ -55,13 +55,14 @@ stats:
   - 14
   - 16
   - 8
-saves:
-- str: "+2 "
-- dex: "-1 "
-- con: "+2 "
-- int: "+2 "
-- wis: "+6 "
-- cha: "+2 "
+str_save_override: "+2 " 
+dex_save_override: "-1 " 
+con_save_override: "+2 " 
+int_save_override: "+2 " 
+wis_save_override: "+6 " 
+wis_save_prof: ◆
+cha_save_override: "+2 " 
+cha_save_prof: ◆
 acrobatics_prof: ◇
 acrobatics_override: "-1 "
 animal_handling_prof: ◇

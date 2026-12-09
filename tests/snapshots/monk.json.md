@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 173042556
 name: Monk
 species: "Human"
@@ -55,13 +55,14 @@ stats:
   - 13
   - 10
   - 8
-saves:
-- str: "+7 "
-- dex: "+7 "
-- con: "+1 "
-- int: "+1 "
-- wis: "+0 "
-- cha: "-1 "
+str_save_override: "+7 " 
+str_save_prof: ◆
+dex_save_override: "+7 " 
+dex_save_prof: ◆
+con_save_override: "+1 " 
+int_save_override: "+1 " 
+wis_save_override: "+0 " 
+cha_save_override: "-1 "
 acrobatics_prof: ◇
 acrobatics_override: "+2 "
 animal_handling_prof: ◆

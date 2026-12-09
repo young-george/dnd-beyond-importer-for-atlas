@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 164733102
 name: A.E.G.I.S.
 species: "Warforged"
@@ -55,13 +55,14 @@ stats:
   - 18
   - 12
   - 8
-saves:
-- str: "-1 "
-- dex: "+2 "
-- con: "+6 "
-- int: "+7 "
-- wis: "+1 "
-- cha: "-1 "
+str_save_override: "-1 " 
+dex_save_override: "+2 " 
+con_save_override: "+6 " 
+con_save_prof: ◆
+int_save_override: "+7 " 
+int_save_prof: ◆
+wis_save_override: "+1 " 
+cha_save_override: "-1 "
 acrobatics_prof: ◇
 acrobatics_override: "+2 "
 animal_handling_prof: ◇

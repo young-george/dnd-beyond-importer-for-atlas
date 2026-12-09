@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 163345362
 name: Vowyn Zornall
 species: "Gnome"
@@ -55,13 +55,14 @@ stats:
   - 9
   - 14
   - 11
-saves:
-- str: "+7 "
-- dex: "+2 adv"
-- con: "+3 "
-- int: "-1 adv"
-- wis: "+2 adv"
-- cha: "+0 adv"
+str_save_override: "+7 " 
+str_save_prof: ◆
+dex_save_override: "+2 adv" 
+con_save_override: "+3 " 
+con_save_prof: ◆
+int_save_override: "-1 adv" 
+wis_save_override: "+2 adv" 
+cha_save_override: "+0 adv"
 acrobatics_prof: ◇
 acrobatics_override: "+2 "
 animal_handling_prof: ◇

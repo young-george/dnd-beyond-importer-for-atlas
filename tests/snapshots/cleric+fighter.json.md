@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 166044682
 name: Rolf
 species: "Human"
@@ -58,13 +58,14 @@ stats:
   - 10
   - 15
   - 12
-saves:
-- str: "+3 "
-- dex: "-1 "
-- con: "+2 "
-- int: "+0 "
-- wis: "+5 "
-- cha: "+4 "
+str_save_override: "+3 " 
+dex_save_override: "-1 " 
+con_save_override: "+2 " 
+int_save_override: "+0 " 
+wis_save_override: "+5 " 
+wis_save_prof: ◆
+cha_save_override: "+4 " 
+cha_save_prof: ◆
 acrobatics_prof: ◇
 acrobatics_override: "-1 "
 animal_handling_prof: ◇

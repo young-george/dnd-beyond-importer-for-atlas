@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 171620138
 name: All feats
 species: "Human"
@@ -58,13 +58,15 @@ stats:
   - 11
   - 11
   - 14
-saves:
-- str: "+2 "
-- dex: "+3 "
-- con: "+3 "
-- int: "+0 "
-- wis: "+2 "
-- cha: "+2 "
+str_save_override: "+2 " 
+str_save_prof: ◆
+dex_save_override: "+3 " 
+con_save_override: "+3 " 
+con_save_prof: ◆
+int_save_override: "+0 " 
+wis_save_override: "+2 " 
+wis_save_prof: ◆
+cha_save_override: "+2 "
 acrobatics_prof: ◇
 acrobatics_override: "+3 "
 animal_handling_prof: ◆

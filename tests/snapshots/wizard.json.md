@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 168673586
 name: Therai
 species: "Tiefling"
@@ -55,13 +55,14 @@ stats:
   - 18
   - 10
   - 12
-saves:
-- str: "-1 "
-- dex: "+3 "
-- con: "+0 "
-- int: "+7 adv"
-- wis: "+3 "
-- cha: "+1 "
+str_save_override: "-1 " 
+dex_save_override: "+3 " 
+con_save_override: "+0 " 
+int_save_override: "+7 adv" 
+int_save_prof: ◆
+wis_save_override: "+3 " 
+wis_save_prof: ◆
+cha_save_override: "+1 "
 acrobatics_prof: ◇
 acrobatics_override: "+3 "
 animal_handling_prof: ◇

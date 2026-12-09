@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 164732427
 name: Ak'tar
 species: "Orc"
@@ -55,13 +55,14 @@ stats:
   - 8
   - 10
   - 12
-saves:
-- str: "+6 "
-- dex: "+2 adv"
-- con: "+5 "
-- int: "-1 "
-- wis: "+0 "
-- cha: "+1 adv"
+str_save_override: "+6 " 
+str_save_prof: ◆
+dex_save_override: "+2 adv" 
+con_save_override: "+5 " 
+con_save_prof: ◆
+int_save_override: "-1 " 
+wis_save_override: "+0 " 
+cha_save_override: "+1 adv"
 acrobatics_prof: ◇
 acrobatics_override: "+2 "
 animal_handling_prof: ◇

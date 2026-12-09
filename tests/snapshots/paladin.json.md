@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 168838522
 name: Raya
 species: "Human"
@@ -55,13 +55,14 @@ stats:
   - 13
   - 9
   - 18
-saves:
-- str: "+4 "
-- dex: "+8 "
-- con: "+4 "
-- int: "+2 "
-- wis: "+1 "
-- cha: "+11 "
+str_save_override: "+4 " 
+dex_save_override: "+8 " 
+con_save_override: "+4 " 
+int_save_override: "+2 " 
+wis_save_override: "+1 " 
+wis_save_prof: ◆
+cha_save_override: "+11 " 
+cha_save_prof: ◆
 acrobatics_prof: ◇
 acrobatics_override: "+4 "
 animal_handling_prof: ◇

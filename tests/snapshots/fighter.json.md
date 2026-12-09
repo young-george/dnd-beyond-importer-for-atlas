@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 173032227
 name: Fighty McFightface
 species: "Goliath"
@@ -55,13 +55,14 @@ stats:
   - 12
   - 10
   - 8
-saves:
-- str: "+10 "
-- dex: "+4 "
-- con: "+8 "
-- int: "+1 "
-- wis: "+0 "
-- cha: "-1 "
+str_save_override: "+10 " 
+str_save_prof: ◆
+dex_save_override: "+4 " 
+con_save_override: "+8 " 
+con_save_prof: ◆
+int_save_override: "+1 " 
+wis_save_override: "+0 " 
+cha_save_override: "-1 "
 acrobatics_prof: ◆
 acrobatics_override: "+10 "
 animal_handling_prof: ◇

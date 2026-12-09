@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 163437390
 name: Finrod Dewstar
 species: "Elf"
@@ -55,13 +55,14 @@ stats:
   - 10
   - 18
   - 8
-saves:
-- str: "+1 "
-- dex: "+1 "
-- con: "+2 "
-- int: "+3 "
-- wis: "+7 "
-- cha: "-1 "
+str_save_override: "+1 " 
+dex_save_override: "+1 " 
+con_save_override: "+2 " 
+int_save_override: "+3 " 
+int_save_prof: ◆
+wis_save_override: "+7 " 
+wis_save_prof: ◆
+cha_save_override: "-1 "
 acrobatics_prof: ◇
 acrobatics_override: "+1 "
 animal_handling_prof: ◇

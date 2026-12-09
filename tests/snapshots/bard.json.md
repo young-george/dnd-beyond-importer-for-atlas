@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.1
+importer_version: 1.1.2
 dndbeyond_id: 169957259
 name: Elerra
 species: "Tiefling"
@@ -55,13 +55,14 @@ stats:
   - 8
   - 12
   - 18
-saves:
-- str: "+0 "
-- dex: "+6 "
-- con: "+1 "
-- int: "-1 "
-- wis: "+1 "
-- cha: "+7 "
+str_save_override: "+0 " 
+dex_save_override: "+6 " 
+dex_save_prof: ◆
+con_save_override: "+1 " 
+int_save_override: "-1 " 
+wis_save_override: "+1 " 
+cha_save_override: "+7 " 
+cha_save_prof: ◆
 acrobatics_prof: ◆
 acrobatics_override: "+6 "
 animal_handling_prof: ◆
