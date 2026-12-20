@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "Ak'tar",
+    "imagePath": "images/Ak'tar_164732427.png",
+    "size": 1,
+    "statblockPath": "Ak'tar.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/Ak'tar_164732427.png",
+    "id": "token-164732427-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

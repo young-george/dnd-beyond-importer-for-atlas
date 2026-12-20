@@ -1,4 +1,4 @@
-import {App, DropdownComponent, Modal, Setting, Plugin} from "obsidian";
+import {App, DropdownComponent, Modal, Setting, Plugin, ToggleComponent} from "obsidian";
 import {CampaignImportSettings, DnDBeyondImporterSettings} from "./types";
 import {SETTING_DEFINITIONS} from "./settings-tab";
 
@@ -21,7 +21,7 @@ export default class ImportModal extends Modal {
         
         this.setTitle("Import D&D Beyond Character");
         
-        new Setting(contentEl)
+        void new Setting(contentEl)
             .setName("Character URL or ID")
             .setDesc("Paste the character URL or numeric ID. The character must be set to Public on D&D Beyond.")
             .setClass("dndbi-import-url-input")
@@ -36,17 +36,35 @@ export default class ImportModal extends Modal {
         
         const campaign = contentEl.createEl("details", {cls: "dndbi-import-setting-group"});
         campaign.createEl("summary", { text: "Party Settings" });
-
         
-        new Setting(campaign)
+        let encounterToggle: ToggleComponent | null = null;
+        
+        void new Setting(campaign)
             .setName("Import Party")
             .setDesc("Import all character sheets from the campaign associated with the linked character. Note: D&D Beyond campaign URLs are not supported, only paste a character URL or id from the campaign.")
             .addToggle(toggle => {
-                toggle.setValue(false);
-                toggle.onChange((value) => {
-                    this.campaignSettings.importCampagn = value;
+                void toggle.setValue(false)
+                    .onChange((value) => {
+                    this.campaignSettings.importCampaign = value;
+                    encounterToggle?.setDisabled(!value);
+                    if(!value) {
+                        encounterToggle?.setValue(false);
+                    }
                 });
             });
+        
+        void new Setting(campaign)
+            .setName("[BETA] Register Atlas encounter")
+            .setDesc("Automatically register an encounter in Atlas for this party. Requires 'Import Party' to be enabled. This is a beta feature and may not work as expected.")
+            .addToggle(toggle => {
+                encounterToggle = toggle;
+                void toggle.setValue(false)
+                    .setDisabled(!this.campaignSettings.importCampaign)
+                    .onChange((value) => {
+                    this.campaignSettings.createEncounter = value;
+                });
+            })
+        
         
         const advanced = contentEl.createEl("details", {cls: "dndbi-import-setting-group"});
         advanced.createEl("summary", { text: "Advanced Settings" });
@@ -54,39 +72,53 @@ export default class ImportModal extends Modal {
         advanced.createEl("p", { cls: 'setting-item-name', text: "Override plugin settings for this character sheet or party. These settings are remembered for " +
                 "this character or party, and are applied when resyncing. These can be changed later by editing the statblock's frontmatter. Leave as 'Default' to uses the plugin's global settings." });
         
-        new Setting(advanced)
+        void new Setting(advanced)
             .setName(SETTING_DEFINITIONS.includeDescriptions.name)
             .setDesc(SETTING_DEFINITIONS.includeDescriptions.desc)
             .addDropdown(dropdown => {
-                this.addStandardOptions(dropdown, "includeDescriptions")
+                void this.addStandardOptions(dropdown, "includeDescriptions")
             });
 
-        new Setting(advanced)
+        void new Setting(advanced)
             .setName(SETTING_DEFINITIONS.embedDndBeyond.name)
             .setDesc(SETTING_DEFINITIONS.embedDndBeyond.desc)
             .addDropdown(dropdown => {
-                this.addStandardOptions(dropdown, "embedDndBeyond")
+                void this.addStandardOptions(dropdown, "embedDndBeyond")
             });
         
-        new Setting(advanced)
+        void new Setting(advanced)
             .setName(SETTING_DEFINITIONS.importSkillValues.name)
             .setDesc(SETTING_DEFINITIONS.importSkillValues.desc)
             .addDropdown(dropdown => {
-                this.addStandardOptions(dropdown, "importSkillValues")
+                void this.addStandardOptions(dropdown, "importSkillValues")
             });
         
-        new Setting(advanced)
+        void new Setting(advanced)
             .setName(SETTING_DEFINITIONS.importOnStartup.name)
             .setDesc(SETTING_DEFINITIONS.importOnStartup.desc)
             .addDropdown(dropdown => {
-                this.addStandardOptions(dropdown, "importOnStartup")
+                void this.addStandardOptions(dropdown, "importOnStartup")
             });
         
-        new Setting(advanced)
+        void new Setting(advanced)
             .setName(SETTING_DEFINITIONS.importWhenOpening.name)
             .setDesc(SETTING_DEFINITIONS.importWhenOpening.desc)
             .addDropdown(dropdown => {
-                this.addStandardOptions(dropdown, "importWhenOpening")
+                void this.addStandardOptions(dropdown, "importWhenOpening")
+            });
+        
+        void new Setting(advanced)
+            .setName(SETTING_DEFINITIONS.atlasResources.name)
+            .setDesc(SETTING_DEFINITIONS.atlasResources.desc)
+            .addDropdown(dropdown => {
+                void this.addStandardOptions(dropdown, "atlasResources")
+            });
+        
+        void new Setting(advanced)
+            .setName(SETTING_DEFINITIONS.registerToken.name)
+            .setDesc(SETTING_DEFINITIONS.registerToken.desc)
+            .addDropdown(dropdown => {
+                void this.addStandardOptions(dropdown, "registerToken")
             });
         
         const btnRow = contentEl.createDiv({ cls: "dndbi-import-btn-row" });
@@ -122,6 +154,7 @@ export default class ImportModal extends Modal {
             .addOption("false", "No")
             .setValue("default")
             .onChange(value => {
+                // @ts-ignore
                 this.settingsOverrides[key] = {
                     "default": undefined,
                     "true": true,

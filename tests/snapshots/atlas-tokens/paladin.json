@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "Raya",
+    "imagePath": "images/Raya_168838522.png",
+    "size": 1,
+    "statblockPath": "Raya.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/Raya_168838522.png",
+    "id": "token-168838522-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "Soveliss",
+    "imagePath": "images/Soveliss_168818959.png",
+    "size": 1,
+    "statblockPath": "Soveliss.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/Soveliss_168818959.png",
+    "id": "token-168818959-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

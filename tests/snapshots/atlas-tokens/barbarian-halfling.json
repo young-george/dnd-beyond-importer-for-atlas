@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "Butch Tungles",
+    "imagePath": "images/Butch Tungles_154562875.png",
+    "size": 1,
+    "statblockPath": "Butch Tungles.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/Butch Tungles_154562875.png",
+    "id": "token-154562875-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.2
+importer_version: 1.2.0
 dndbeyond_id: 166044682
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -11,6 +11,8 @@ includeDescriptions: undefined
 importOnStartup: undefined
 importWhenOpening: undefined
 importSkillValues: undefined
+atlasResources: undefined
+registerToken: undefined
 # -------------------------------
 name: Rolf
 species: "Human"
@@ -24,7 +26,7 @@ xp: 0
 tags: ["dnd-character", "human", "Cleric", "Fighter"]
 proficiency_bonus: "+3"
 pb: "+3"
-image: [[Rolf_166044682.jpg]]
+image: [[Rolf_166044682.png]]
 heroic_inspiration:
   - name: Inspiration
     max: 1

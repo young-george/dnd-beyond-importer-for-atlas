@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "All feats",
+    "imagePath": "images/All feats_171620138.png",
+    "size": 1,
+    "statblockPath": "All feats.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/All feats_171620138.png",
+    "id": "token-171620138-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

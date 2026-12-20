@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "Vowyn Zornall",
+    "imagePath": "images/Vowyn Zornall_163345362.png",
+    "size": 1,
+    "statblockPath": "Vowyn Zornall.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/Vowyn Zornall_163345362.png",
+    "id": "token-163345362-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

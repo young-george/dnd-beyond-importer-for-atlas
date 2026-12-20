@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "Highflow Chugspout the 2nd",
+    "imagePath": "images/Highflow Chugspout the 2nd_16051611.png",
+    "size": 1,
+    "statblockPath": "Highflow Chugspout the 2nd.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/Highflow Chugspout the 2nd_16051611.png",
+    "id": "token-16051611-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

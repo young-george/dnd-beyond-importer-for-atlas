@@ -1,0 +1,29 @@
+{
+  "description": "Test Campaign",
+  "tokens": [
+    {
+      "id": "token-1-ddbi",
+      "name": "Character 1",
+      "size": 1,
+      "statblockPath": "Character 1.md"
+    },
+    {
+      "id": "token-2-ddbi",
+      "name": "Character 2",
+      "size": 1,
+      "statblockPath": "Character 2.md"
+    }
+  ],
+  "atlasRecord": {
+    "format": 1,
+    "name": "Test Campaign",
+    "collection": "Default",
+    "tags": [
+      "D&D Beyond Importer"
+    ],
+    "id": "encounter-123456-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000,
+    "type": "encounter"
+  }
+}

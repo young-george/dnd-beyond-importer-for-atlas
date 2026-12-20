@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "Rolf",
+    "imagePath": "images/Rolf_166044682.png",
+    "size": 1,
+    "statblockPath": "Rolf.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/Rolf_166044682.png",
+    "id": "token-166044682-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

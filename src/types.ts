@@ -382,12 +382,14 @@ export interface DnDBeyondImporterSettings {
     importWhenOpening: boolean;
     embedDndBeyond: boolean;
     outputFolder: string;
+    registerToken: boolean;
 }
 
 export interface CampaignImportSettings {
-    importCampagn?: boolean;
+    importCampaign?: boolean;
     campaignName?: string;
     isCampaignImport?: boolean;
+    createEncounter?: boolean;
 }
 
 export const DEFAULT_SETTINGS: DnDBeyondImporterSettings = {
@@ -398,7 +400,8 @@ export const DEFAULT_SETTINGS: DnDBeyondImporterSettings = {
     importOnStartup: true,
     importWhenOpening: true,
     embedDndBeyond: true,
-    atlasResources: false
+    atlasResources: false,
+    registerToken: false,
 };
 
 // Advantage/disadvantage on a saving throw or skill check. Checks both the
@@ -422,6 +425,14 @@ export interface PartyInventory {
 }
 
 export interface SheetFrontmatter {
+    embedDndBeyond?: boolean;
+    includeDescriptions?: boolean;
+    importOnStartup?: boolean;
+    importWhenOpening?: boolean;
+    importSkillValues?: boolean;
+    atlasResources?: boolean;
+    registerToken?: boolean;
+    
     hit_dice_pool: {
         name: string;
         max: number;

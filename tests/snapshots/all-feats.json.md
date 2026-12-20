@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.2
+importer_version: 1.2.0
 dndbeyond_id: 171620138
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -11,6 +11,8 @@ includeDescriptions: undefined
 importOnStartup: undefined
 importWhenOpening: undefined
 importSkillValues: undefined
+atlasResources: undefined
+registerToken: undefined
 # -------------------------------
 name: All feats
 species: "Human"
@@ -24,7 +26,7 @@ xp: 0
 tags: ["dnd-character", "human", "Barbarian", "Fighter"]
 proficiency_bonus: "+2"
 pb: "+2"
-image: [[All feats_171620138.jpg]]
+image: [[All feats_171620138.png]]
 heroic_inspiration:
   - name: Inspiration
     max: 1

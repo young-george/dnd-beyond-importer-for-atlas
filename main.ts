@@ -20,6 +20,7 @@ import MarkdownBuilder from "./src/markdown.builder";
 import 'src/array-extensions';
 import TemplateManager from "./src/template-manager";
 import Utilities from "./src/utilities";
+import AtlasRegistrator from "./src/atlas-registrator";
 
 declare global {
 	interface Array<T> {
@@ -64,7 +65,7 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 						
 							const frontmatter = fileCache?.frontmatter;
 							
-							if (!frontmatter?.["dndbeyond_id"]) {
+							if (!frontmatter?.dndbeyond_id) {
 								return;
 							}
 							
@@ -72,7 +73,7 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 								return;
 							}
 							
-							void this.importCharacter(`${frontmatter["dndbeyond_id"]}`);
+							void this.importCharacter(`${frontmatter.dndbeyond_id}`);
 							
 						}
 					}
@@ -186,7 +187,7 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 			(view.leaf as unknown as { rebuildView: () => void }).rebuildView();
 		}
 
-		this.importCharacter(charId, forceSkipAtlasResources).then(() => {
+		this.importCharacter(charId, undefined, undefined, forceSkipAtlasResources).then(() => {
 			refreshBtn.setText("✅ Refreshed");
 			refreshBtn.classList.add("dndbi-flash-success");
 		}).catch((e: unknown) => {
@@ -216,11 +217,6 @@ export default class DnDBeyondImporterPlugin extends Plugin {
     async importCampaign(idOrUrl: string, settingsOverrides?: Partial<DnDBeyondImporterSettings>, campaignSettings?: Partial<CampaignImportSettings>, forceSkipAtlasResources = false): Promise<void> {
 		new TemplateManager(this.app).verifyTemplate();
 		
-		const settingsToUse = {...this.pluginSettings};
-		if (forceSkipAtlasResources) {
-			settingsToUse.atlasResources = false;
-		}
-		
 		const baseCharacterData = await this.fetchCharacterData(idOrUrl);
 		
 		if (!baseCharacterData.campaign){
@@ -228,62 +224,49 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 			return;
 		}
 		
-		await Promise.all(baseCharacterData.campaign.characters.map(async (campaignCharacter) => await this.importCharacter(campaignCharacter.characterId.toString(), settingsOverrides, {campaignName: baseCharacterData.campaign?.name, isCampaignImport: true}, forceSkipAtlasResources)));
-		//
-		// const encounter = {
-		// 	"description": baseCharacterData.campaign.name,
-		// 	"tokens": baseCharacterData.campaign.characters.map(c => ({
-		// 				"id": `token-${c?.characterId}-96cpjf`,
-		// 				"name": c?.characterName ?? "Unknown",
-		// 				"size": 1,
-		// 				"statblockPath": `${c?.characterName}.md`
-		// 		})),
-		// 	"atlasRecord": {
-		// 		"format": 1,
-		// 		"name": baseCharacterData.campaign.name,
-		// 		"collection": "Default",
-		// 		"tags": ["D&D Beyond Importer"],
-		// 		"id": `encounter-${baseCharacterData.campaign.id}-znm1kd`,
-		// 		"createdAt": Date.now(),
-		// 		"modifiedAt": Date.now(),
-		// 		"type": "encounter"
-		// 	}
-		// }
-
-		// const createdFile = await this.app.vault.create(`atlas-vtt/collections/Default/encounters/encounter-${baseCharacterData.campaign.id}-znm1kd.json`, JSON.stringify(encounter, null, 2));
+		if (campaignSettings?.createEncounter){
+			settingsOverrides!.registerToken = true;
+		} 
 		
+		await Promise.all(baseCharacterData.campaign.characters.map(async (campaignCharacter) => await this.importCharacter(campaignCharacter.characterId.toString(), settingsOverrides, {campaignName: baseCharacterData.campaign?.name, isCampaignImport: true, createEncounter: campaignSettings?.createEncounter}, forceSkipAtlasResources)));
+
+		await AtlasRegistrator.registerEncounter(baseCharacterData.campaign, campaignSettings, this.app);
 		new Notice(`✅ Imported campaign ${baseCharacterData.campaign.name}.`, 3000);
 	}
 	
 	async importCharacter(idOrUrl: string, settingsOverrides?: Partial<DnDBeyondImporterSettings>, campaignSettings?: Partial<CampaignImportSettings>, forceSkipAtlasResources: boolean = false): Promise<void> {
 		new TemplateManager(this.app).verifyTemplate();
 		
-		if (campaignSettings?.importCampagn) {
+		if (campaignSettings?.importCampaign) {
 			await this.importCampaign(idOrUrl, settingsOverrides, campaignSettings);
 			return;
 		}
-		
+
+		const settingsToUse = {...this.pluginSettings};
+		if (forceSkipAtlasResources) {
+			settingsToUse.atlasResources = false;
+		}
+
 		const character = await this.fetchCharacterData(idOrUrl);
 
 		const existing: TFile | undefined = this.app.vault.getMarkdownFiles().find(
 			(f: TFile) => {
 				const fm: Record<string, unknown> | undefined =
 					this.app.metadataCache.getFileCache(f)?.frontmatter;
-				return fm?.["dndbeyond_id"] === character.id;
+				return fm?.dndbeyond_id === character.id;
 			}
 		);
 		
 		let markdown: string;
 		try {
-			// markdown = MarkdownBuilder.buildMarkdown(character, settingsToUse, existing ? this.app.metadataCache.getFileCache(existing)?.frontmatter as SheetFrontmatter : undefined);
-			markdown = MarkdownBuilder.buildMarkdown(character, this.pluginSettings, settingsOverrides, existing ? this.app.metadataCache.getFileCache(existing)?.frontmatter as SheetFrontmatter: undefined);
+			markdown = MarkdownBuilder.buildMarkdown(character, settingsToUse, settingsOverrides, existing ? this.app.metadataCache.getFileCache(existing)?.frontmatter as SheetFrontmatter: undefined);
 		} catch (e) {
 			const msg = e instanceof Error ? e.message : String(e);
 			new Notice(`❌ Failed to build character note: ${msg}`, 5000);
 			throw e;
 		}
 
-		const folder = this.toPath(this.pluginSettings.outputFolder || "Characters", campaignSettings?.campaignName || "");
+		const folder = Utilities.toPath(this.pluginSettings.outputFolder || "Characters", campaignSettings?.campaignName || "");
 		if (folder && !this.app.vault.getAbstractFileByPath(folder)) {
 			try {
 				await this.app.vault.createFolder(folder);
@@ -327,7 +310,7 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 			normalizePath(`${imagePath}/${imageOutputFolder.replace('~/', '').replace('~', '')}`) :
 			normalizePath(`${imageOutputFolder}`);
 
-		const existingImage = this.app.vault.getFiles().find(f => f.name === `${character.name ?? "character"}_${character.id}.jpg`);
+		const existingImage = this.app.vault.getFiles().find(f => f.name === `${character.name ?? "character"}_${character.id}.png`);
 		
 		if (!existingImage) {
 
@@ -340,33 +323,14 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 			}
 
 			try {
-				await this.app.vault.createBinary(`${imageDirectory}/${character.name ?? "character"}_${character.id}.jpg`, await requestUrl({url: character.decorations?.avatarUrl ?? ""}).arrayBuffer);
+				await this.app.vault.createBinary(`${imageDirectory}/${character.name ?? "character"}_${character.id}.png`, await requestUrl({url: character.decorations?.avatarUrl ?? ""}).arrayBuffer);
 			} catch (e) {
 				console.error(e);
 			}
 		}
-
-		const atlasDefinition = {
-			"atlasRecord": {
-				"format": 1,
-				"type": "token",
-				"showRing": true,
-				"name": character.name,
-				"imagePath": `${imageDirectory}/${character.name ?? "character"}_${character.id}.jpg`,
-				"size": 1,
-				"statblockPath": this.toPath(folder, `${character.name}.md`),
-				"playerCharacter": true,
-				"collection": "Default",
-				"tags": [],
-				"thumbnailPath": `${imageDirectory}/${character.name ?? "character"}_${character.id}.jpg`,
-				"id": `token-${character.id}-96cpjf`,
-				"createdAt": Date.now(),
-				"modifiedAt": Date.now()
-			}
-		}
-
-		await this.app.vault.create(`atlas-vtt/collections/Default/tokens/token-${character.id}-96cpjf.json`, JSON.stringify(atlasDefinition, null, 2));
-
+		
+		await AtlasRegistrator.registerToken(settingsToUse, settingsOverrides, campaignSettings, character, imageDirectory, folder, this.app);
+		
 		new Notice(`✅ Imported ${character.name ?? "character"}.`, 3000);
 	}
 
@@ -410,9 +374,5 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 		character.modifiers?.item?.push(...partyItems);
 		
 		return character;
-	}
-	
-	private toPath(...parts: string[]): string {
-		return parts.filter(Boolean).map(p => p.trim()).join("/");
 	}
 }

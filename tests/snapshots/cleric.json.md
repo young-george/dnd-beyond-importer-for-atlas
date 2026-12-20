@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.2
+importer_version: 1.2.0
 dndbeyond_id: 16051611
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -11,6 +11,8 @@ includeDescriptions: undefined
 importOnStartup: undefined
 importWhenOpening: undefined
 importSkillValues: undefined
+atlasResources: undefined
+registerToken: undefined
 # -------------------------------
 name: Highflow Chugspout the 2nd
 species: "Skeleton"
@@ -24,7 +26,7 @@ xp: 23000
 tags: ["dnd-character", "skeleton", "Cleric"]
 proficiency_bonus: "+3"
 pb: "+3"
-image: [[Highflow Chugspout the 2nd_16051611.jpg]]
+image: [[Highflow Chugspout the 2nd_16051611.png]]
 heroic_inspiration:
   - name: Inspiration
     max: 1

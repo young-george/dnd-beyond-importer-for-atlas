@@ -3,14 +3,10 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.1.2
+importer_version: 1.2.0
 dndbeyond_id: 164733102
 # ----- Override settings -----
-hit_dice_pool: [object Object],[object Object]
-death_save_failure: [object Object]
-death_save_success: [object Object]
-heroic_inspiration: [object Object]
-slots: [object Object],[object Object]
+
 # -------------------------------
 name: A.E.G.I.S.
 species: "Warforged"
@@ -24,7 +20,7 @@ xp: 0
 tags: ["dnd-character", "warforged", "Artificer"]
 proficiency_bonus: "+3"
 pb: "+3"
-image: [[A.E.G.I.S._164733102.jpg]]
+image: [[A.E.G.I.S._164733102.png]]
 heroic_inspiration:
   - name: Inspiration
     max: 1
@@ -45,12 +41,12 @@ hit_dice_pool:
 death_save_success:
 - name: Success
   max: 3
-  used: 3
+  used: 2
   templateMax: 3
 death_save_failure:
 - name: Failure
   max: 3
-  used: 3
+  used: 1
   templateMax: 3
 initiative: +2 
 ac: 19
@@ -187,7 +183,7 @@ spell_attack_bonus: +8
 slots:
 - name: 1st Level
   max: 4
-  used: 1
+  used: 2
 - name: 2nd Level
   max: 2
   used: 1

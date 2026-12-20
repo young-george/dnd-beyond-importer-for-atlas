@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "Finrod Dewstar",
+    "imagePath": "images/Finrod Dewstar_163437390.png",
+    "size": 1,
+    "statblockPath": "Finrod Dewstar.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/Finrod Dewstar_163437390.png",
+    "id": "token-163437390-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

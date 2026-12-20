@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "Elerra",
+    "imagePath": "images/Elerra_169957259.png",
+    "size": 1,
+    "statblockPath": "Elerra.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/Elerra_169957259.png",
+    "id": "token-169957259-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

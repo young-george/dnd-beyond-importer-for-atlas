@@ -35,6 +35,14 @@ export const SETTING_DEFINITIONS: Record<keyof DnDBeyondImporterSettings, {name:
         name: "Image output folder",
         desc: "Vault folder where character images are saved. Start with ~ to specify relative to imported sheet location.",
     },
+    atlasResources: {
+        name: "Track resources in Atlas",
+        desc: "Track hit dice, heroic inspiration, death saves, and spell slots in Atlas, rather than D&D Beyond. When syncing a character, these fields will be skipped and not overwritten by D&D Beyond values.",
+    },
+    registerToken: {
+        name: "[BETA] Automatically register token in Atlas",
+        desc: "Automatically register the imported character's token in the Atlas asset manager. This will create a token in Atlas' default collection with the character's name and image. After import, the token can be moved to any collection.",
+    }
 }
 
 export default class DnDBeyondSettingTab extends PluginSettingTab {
@@ -106,15 +114,28 @@ export default class DnDBeyondSettingTab extends PluginSettingTab {
                 }
             },
             {
-                name: "Track resources in Atlas (BETA)",
-                desc: "Track hit dice, heroic inspiration, death saves, and spell slots in Atlas, rather than D&D Beyond. When syncing a character, these fields will be skipped and not overwritten by D&D Beyond values.\n" +
-                    "Right click the 'Refresh sheet from D&D Beyond' button in the character note to force a refresh of these values from D&D Beyond, even when this setting is enabled.",
+                name: SETTING_DEFINITIONS.atlasResources.name,
+                desc: SETTING_DEFINITIONS.atlasResources.desc,
                 render: (setting: Setting) => {
                     void setting.addToggle((toggle) =>
                         toggle
                             .setValue(this.plugin.pluginSettings.atlasResources)
                             .onChange((value) => {
                                 this.plugin.pluginSettings.atlasResources = value;
+                                void this.plugin.saveSettings();
+                            })
+                    );
+                }
+            },
+            {
+                name: SETTING_DEFINITIONS.registerToken.name,
+                desc: SETTING_DEFINITIONS.registerToken.desc,
+                render: (setting: Setting) => {
+                    void setting.addToggle((toggle) =>
+                        toggle
+                            .setValue(this.plugin.pluginSettings.registerToken)
+                            .onChange((value) => {
+                                this.plugin.pluginSettings.registerToken = value;
                                 void this.plugin.saveSettings();
                             })
                     );

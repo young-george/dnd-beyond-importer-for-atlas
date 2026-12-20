@@ -4,8 +4,6 @@ import {DdbApiResponse, SheetFrontmatter} from "../src/types";
 import MarkdownBuilder from "../src/markdown.builder";
 import '../src/array-extensions';
 import Utilities from "../src/utilities";
-import CharacterSheet from "../src/character-sheet";
-
 
 it.each(fs.readdirSync('tests/ddb-characters'))('%s', async (fileName) => {
 
@@ -13,7 +11,7 @@ it.each(fs.readdirSync('tests/ddb-characters'))('%s', async (fileName) => {
     
     const markdown = MarkdownBuilder.buildMarkdown((JSON.parse(file) as DdbApiResponse).data!, {
         embedDndBeyond: true,
-        importSkillValues: true
+        importSkillValues: true,
     });
 
     await expect(markdown).toMatchFileSnapshot(`snapshots/${fileName}.md`);
@@ -33,7 +31,7 @@ it('should use existing frontmatter values when enabled', async () => {
         ]
     }
 
-    const markdown = MarkdownBuilder.buildMarkdown((JSON.parse(file) as DdbApiResponse).data!, {embedDndBeyond: true, importSkillValues: true, atlasResources: true}, existingFrontmatter);
+    const markdown = MarkdownBuilder.buildMarkdown((JSON.parse(file) as DdbApiResponse).data!, {embedDndBeyond: true, importSkillValues: true, atlasResources: true}, {}, existingFrontmatter);
 
     await expect(markdown).toMatchFileSnapshot(`snapshots/artificer-atlas-resources.md`);
 

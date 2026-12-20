@@ -1,5 +1,21 @@
 # Release Notes
 
+## 1.2.0
+
+### New Features
+#### Party Import
+- When importing a character, turn on 'Import Party' to import all characters from the connected D&D Beyond campaign.
+- D&D Beyond campaign URLs or ids are _not_ supported. The import must be done using a character from the campaign you'd like to import.
+
+#### Per-import settings
+- When importing a character or party, you can now override the plugin settings for just that import.
+- These settings overrides are stored in the statblock's frontmatter, so they are remembered across refreshes of the character sheet.
+
+#### [BETA] Automatic Atlas registration
+- When importing a character or party, the plugin can now automatically register the character(s) as player tokens in the Atlas asset manager.
+- When importing a party, the plugin can also automatically register an encounter with all party members as combatants.
+- This feature is in beta, and may not work in all cases. Please report any issues.
+
 ## 1.1.2
 - Fix issue with AC bonuses applying multiple times, and with AC bonuses from unequipped items being applied.
 - Fix issue with half-proficiency not being applied to passive skills.

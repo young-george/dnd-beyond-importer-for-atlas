@@ -34,11 +34,13 @@ export default class MarkdownBuilder {
 
         if (!settingsOverrides){
             settingsOverrides = {
-                embedDndBeyond: existingFrontmatter?.["embedDndBeyond"] as boolean | undefined,
-                includeDescriptions: existingFrontmatter?.["includeDescriptions"] as boolean | undefined,
-                importOnStartup: existingFrontmatter?.["importOnStartup"] as boolean | undefined,
-                importWhenOpening: existingFrontmatter?.["importWhenOpening"] as boolean | undefined,
-                importSkillValues: existingFrontmatter?.["importSkillValues"] as boolean | undefined
+                embedDndBeyond: existingFrontmatter?.embedDndBeyond,
+                includeDescriptions: existingFrontmatter?.includeDescriptions,
+                importOnStartup: existingFrontmatter?.importOnStartup,
+                importWhenOpening: existingFrontmatter?.importWhenOpening,
+                importSkillValues: existingFrontmatter?.importSkillValues,
+                atlasResources: existingFrontmatter?.atlasResources,
+                registerToken: existingFrontmatter?.registerToken
             }
         }
         

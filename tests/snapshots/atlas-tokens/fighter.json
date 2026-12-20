@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "Fighty McFightface",
+    "imagePath": "images/Fighty McFightface_173032227.png",
+    "size": 1,
+    "statblockPath": "Fighty McFightface.md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/Fighty McFightface_173032227.png",
+    "id": "token-173032227-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

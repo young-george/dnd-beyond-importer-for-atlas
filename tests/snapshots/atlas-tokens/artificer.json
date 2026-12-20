@@ -1,0 +1,18 @@
+{
+  "atlasRecord": {
+    "format": 1,
+    "type": "token",
+    "showRing": true,
+    "name": "A.E.G.I.S.",
+    "imagePath": "images/A.E.G.I.S._164733102.png",
+    "size": 1,
+    "statblockPath": "A.E.G.I.S..md",
+    "playerCharacter": true,
+    "collection": "Default",
+    "tags": [],
+    "thumbnailPath": "images/A.E.G.I.S._164733102.png",
+    "id": "token-164733102-ddbi",
+    "createdAt": 1769904000000,
+    "modifiedAt": 1769904000000
+  }
+}

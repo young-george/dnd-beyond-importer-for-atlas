@@ -57,4 +57,8 @@ export default class Utilities {
         return !((!globalSettings[settingKey] && !setting) || setting === false);
         
     }
+    
+    static toPath(...parts: string[]): string {
+        return parts.filter(Boolean).map(p => p.trim()).join("/");
+    }
 }
