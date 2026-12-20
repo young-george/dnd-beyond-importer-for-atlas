@@ -1,5 +1,5 @@
 import AbstractRenderer from "./abstract.renderer";
-import {DnDBeyondImporterSettings} from "../types";
+import {DnDBeyondImporterSettings, SheetFrontmatter} from "../types";
 import CharacterSheet from "../character-sheet";
 
 export default class SettingsRenderer extends AbstractRenderer {
@@ -7,7 +7,7 @@ export default class SettingsRenderer extends AbstractRenderer {
     constructor(
         character: CharacterSheet, 
         pluginSettings: Partial<DnDBeyondImporterSettings>, 
-        existingFrontmatter?: Record<string, unknown>,
+        existingFrontmatter?: SheetFrontmatter,
         private settingsOverrides?: Partial<DnDBeyondImporterSettings>
     ) {
         super(character, pluginSettings, existingFrontmatter);

@@ -1,13 +1,13 @@
 import CharacterSheet from "../character-sheet";
-import {DnDBeyondImporterSettings} from "../types";
+import {DnDBeyondImporterSettings, SheetFrontmatter} from "../types";
 
 export default abstract class AbstractRenderer {
     
     character: CharacterSheet;
     pluginSettings: Partial<DnDBeyondImporterSettings>
-    existingFrontmatter?: Record<string, unknown>
+    existingFrontmatter?: SheetFrontmatter
 
-    constructor(character: CharacterSheet, pluginSettings: Partial<DnDBeyondImporterSettings>, existingFrontmatter?: Record<string, unknown>) {
+    constructor(character: CharacterSheet, pluginSettings: Partial<DnDBeyondImporterSettings>, existingFrontmatter?: SheetFrontmatter) {
         this.character = character;
         this.pluginSettings = pluginSettings;
         this.existingFrontmatter = existingFrontmatter;

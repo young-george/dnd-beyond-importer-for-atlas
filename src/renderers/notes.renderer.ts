@@ -3,12 +3,12 @@ import AbstractRenderer from "./abstract.renderer";
 export default class NotesRenderer extends AbstractRenderer {
     render(): string {
         const customNotesDivider = '<!-- PUT CUSTOM NOTES BELOW THIS LINE -->'
-        const notes: string = this.existingFrontmatter?.["notes_2"] as string ?? "";
+        const notes: string = this.existingFrontmatter?.notes_2 ?? "";
         const existingCustomNotes = notes.substring(notes.indexOf(customNotesDivider)).replace(customNotesDivider, '').trim();
         const profIconMap = [null, '◇', '⬖', '◆', '❖'];
         const profValueMap = [null, 0, Math.floor(this.character.proficiencyBonus / 2), this.character.proficiencyBonus, this.character.proficiencyBonus * 2];
         
-        const customProficiencies = this.character.raw.customProficiencies?.map(p => {
+        const customProficiencies = this.character.raw.customProficiencies?.filter(cp => cp.type !== 2 && cp.type !== 3).map(p => {
             const details = `${profIconMap[p.proficiencyLevel]} ${p.name}`;
             if (p.override){
                 return `${details} +${p.override}`;

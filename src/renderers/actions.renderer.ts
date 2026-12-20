@@ -18,42 +18,44 @@ const optionalClassFeatureIds = [
 
 export default class ActionsRenderer extends AbstractRenderer {
 
+    formatUses(uses?: ActionUses): string {
+        if (!uses) return "";
+        const checkboxes = Array.from({ length: uses.maximum }, (_, index) => `<input class='action-use' type='checkbox' ${index < uses.used ? 'checked':''}/>`).join("");
+        return `Uses: ${checkboxes}/ ${uses.reset}`;
+    }
+
+    formatAttackDetails(a: CharacterAction): string {
+        const atkStr = a.attackBonus != null
+            ? (a.attackBonus >= 0 ? `+${a.attackBonus}` : `${a.attackBonus}`)
+            : "";
+        let dmgStr = a.damageDice
+            ? `${a.damageDice}${a.damageBonus !== 0 ? (a.damageBonus >= 0 ? `+${a.damageBonus}` : `${a.damageBonus}`) : ""}`
+            : (a.damageBonus !== 0 ? `${a.damageBonus}` : "");
+
+        if (a.twoHandedDamage){
+            dmgStr = `${dmgStr} (${a.twoHandedDamage} two-handed)`;
+        }
+
+        const hitSave = a.save ? a.save : atkStr;
+
+        return `- name: "${this.character.linkName(a.name, a.description)}"\n  range: "${a.range}"\n  attack: "${hitSave}"\n  damage: "${dmgStr}"\n  type: "${a.damageType ?? ''}"\n  desc: "${a.notes ?? ''} ${this.formatUses(a.uses)}"\n`;
+    }
+    
     render(): string {
 
         const actionsObj = this.extractActions();
         
-        function formatUses(uses?: ActionUses): string {
-            if (!uses) return "";
-            const checkboxes = Array.from({ length: uses.maximum }, (_, index) => `<input class='action-use' type='checkbox' ${index < uses.used ? 'checked':''}/>`).join("");
-            return `Uses: ${checkboxes}/ ${uses.reset}`;
-        }
-        
-        function formatAttackDetails(a: CharacterAction): string {
-            const atkStr = a.attackBonus != null
-                ? (a.attackBonus >= 0 ? `+${a.attackBonus}` : `${a.attackBonus}`)
-                : "";
-            let dmgStr = a.damageDice
-                ? `${a.damageDice}${a.damageBonus !== 0 ? (a.damageBonus >= 0 ? `+${a.damageBonus}` : `${a.damageBonus}`) : ""}`
-                : (a.damageBonus !== 0 ? `${a.damageBonus}` : "");
-            
-            if (a.twoHandedDamage){
-                dmgStr = `${dmgStr} (${a.twoHandedDamage} two-handed)`;
-            }
-            
-            const hitSave = a.save ? a.save : atkStr;
 
-            return `- name: "${a.name}"\n  range: "${a.range}"\n  attack: "${hitSave}"\n  damage: "${dmgStr}"\n  type: "${a.damageType ?? ''}"\n  desc: "${a.notes ?? ''} ${formatUses(a.uses)}"\n`;
-        }
 
         let md = `actions:\n`;
         for (const a of actionsObj.actions.toSorted((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))) {
-            const attackDetails = formatAttackDetails(a);
+            const attackDetails = this.formatAttackDetails(a);
             md += attackDetails;
         }
         if (actionsObj.bonusActions.length) {
             md += `bonus_actions:\n`;
             for (const a of actionsObj.bonusActions) {
-                const attackDetails = formatAttackDetails(a);
+                const attackDetails = this.formatAttackDetails(a);
                 md += attackDetails;
             }
             md += "\n";
@@ -61,7 +63,7 @@ export default class ActionsRenderer extends AbstractRenderer {
         if (actionsObj.reactions.length) {
             md += `reactions:\n`;
             for (const a of actionsObj.reactions) {
-                const attackDetails = formatAttackDetails(a);
+                const attackDetails = this.formatAttackDetails(a);
                 md += attackDetails;
             }
             md += "\n";
@@ -69,7 +71,7 @@ export default class ActionsRenderer extends AbstractRenderer {
         if (actionsObj.other.length) {
             md += `otheractions:\n`;
             for (const a of actionsObj.other) {
-                const attackDetails = formatAttackDetails(a);
+                const attackDetails = this.formatAttackDetails(a);
                 md += attackDetails;
             }
             md += "\n";
@@ -131,13 +133,14 @@ export default class ActionsRenderer extends AbstractRenderer {
                 this.character.stats.dex.mod :
                 (isFinesse ? Math.max(this.character.stats.str.mod, this.character.stats.dex.mod) : this.character.stats.str.mod);
             
-            let isProficient = this.character.allModifiers.find(mod => mod.type === "proficiency" && mod.entityId == item.definition?.categoryId && mod.subType.includes('weapon')) != null;
+            let isProficient = this.character.allModifiers().find(mod => mod.type === "proficiency" && mod.entityId == item.definition?.categoryId && mod.subType.includes('weapon')) != null;
+            isProficient = isProficient || this.character.findModifiers("proficiency", def.type.toLowerCase()).length > 0;
             isProficient = isProficient || this.character.raw.characterValues?.find(cv => cv.typeId === 33 && cv.valueId === item.definition?.id?.toString()) != null;
             
             const attackBonus = ([
                 [true, atkMod],
                 [isProficient, this.character.proficiencyBonus],
-                [isRanged, this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "ranged-weapon-attacks").sum(m => m.value ?? 0)],
+                [isRanged, this.character.allModifiers().filter(mod => mod.type === "bonus" && mod.subType === "ranged-weapon-attacks").sum(m => m.value ?? 0)],
             ] as [boolean, number][]).filter(([condition, _]) => condition).sum(([_, value]) => value ?? 0);
             
             // Only use damage dice if explicitly defined on the item — homebrew items with no
@@ -169,8 +172,11 @@ export default class ActionsRenderer extends AbstractRenderer {
                 }
             }
             
+            const weaponName = this.character.raw.characterValues.find(cv => cv.valueId == item.id?.toString() && cv.typeId == 8)?.value ?? def?.name ?? "Unknown Weapon";
+            
             responses[0].push({
-                name: def.name ?? "Unknown Weapon",
+                name: `${weaponName}`,
+                description: def.description ?? "",
                 isWeaponAttack: true,
                 attackBonus,
                 damageDice: dmgDice,
@@ -185,7 +191,7 @@ export default class ActionsRenderer extends AbstractRenderer {
         }
 
         // Unarmed strike always present
-        const unarmedModifier = Math.max(this.character.stats.str.mod, this.character.raw.classes?.some(c => c.definition?.name === "Monk") ? this.character.stats.dex.mod : 0);
+        const unarmedModifier = Math.max(this.character.stats.str.mod, this.character.raw.classes?.some(c => c.definition?.name === "Monk") ? this.character.stats.dex.mod : -Infinity);
 
         const unarmedDamageDie: {
             diceValue: number; 
@@ -229,18 +235,18 @@ export default class ActionsRenderer extends AbstractRenderer {
                 if (action.activation?.activationType != 3 && action.activation?.activationType != 4) continue;
             }
             
-            const spellcastingAbilityId = action.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.id == action.characterClassId)?.definition?.spellCastingAbilityId;
+            const spellcastingAbilityId = action.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.id == action.characterClassId)?.definition?.spellCastingAbilityId ?? this.character.raw.classes?.find(c => c.definition?.spellCastingAbilityId)?.definition?.spellCastingAbilityId;
             
             const spellAttackBonus = spellcastingAbilityId ?
                 (this.character.getSpellcastingModifier(spellcastingAbilityId) +
                 this.character.proficiencyBonus +
-                (this.character.allModifiers.find(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.value ?? 0))
+                (this.character.allModifiers().find(mod => mod.type === "bonus" && mod.subType === "spell-attacks")?.value ?? 0))
                 : null;
             
-            const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(action.spellCastingAbilityId) + (this.character.allModifiers.filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
+            const spellSaveDc = 8 + this.character.proficiencyBonus + this.character.getSpellcastingModifier(spellcastingAbilityId) + (this.character.allModifiers().filter(mod => mod.type === "bonus" && mod.subType === "spell-save-dc")?.sum(m => m.value ?? 0) ?? 0);
             
             const damages = action.definition?.modifiers?.filter(mod => mod.type === "damage") ?? [];
-            const damageBonuses = this.character.allModifiers.filter(mod => mod.subType === "bonus-damage" && mod.friendlyTypeName === action.definition?.name)?.sum(m => (m.statId ? this.character.statsById[m.statId].mod : m.value) ?? 0) ?? 0;
+            const damageBonuses = this.character.allModifiers().filter(mod => mod.subType === "bonus-damage" && mod.friendlyTypeName === action.definition?.name)?.sum(m => (m.statId ? this.character.statsById[m.statId].mod : m.value) ?? 0) ?? 0;
             
             const builtAction = {
                 name: this.character.linkName(action.definition?.name, action.definition?.description),

@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.9
+importer_version: 1.1.2
 dndbeyond_id: 166044682
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -25,6 +25,11 @@ tags: ["dnd-character", "human", "Cleric", "Fighter"]
 proficiency_bonus: "+3"
 pb: "+3"
 image: [[Rolf_166044682.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 40
 hp_current: 40
 hp_temp: 0
@@ -40,7 +45,17 @@ hit_dice_pool:
   - name: "Fighter (d10)"
     max: 2
     used: 0
-initiative: "2"
+death_save_success:
+- name: Success
+  max: 3
+  used: 3
+  templateMax: 3
+death_save_failure:
+- name: Failure
+  max: 3
+  used: 3
+  templateMax: 3
+initiative: +2 
 ac: 17
 speed: 30
 stats:
@@ -50,35 +65,50 @@ stats:
   - 10
   - 15
   - 12
-saves:
-- str: " +3"
-- dex: " -1"
-- con: " +2"
-- int: " +0"
-- wis: " +5"
-- cha: " +4"
-acrobatics_override: " -1"
-animal_handling_override: " +2"
-arcana_override: " +0"
-athletics_override: " +3"
-deception_override: " +1"
-history_override: " +3"
-insight_override: " +2"
-intimidation_override: " +4"
-investigation_override: " +0"
-medicine_override: " +2"
-nature_override: " +0"
-perception_override: " +2"
-performance_override: " +1"
-persuasion_override: " +1"
-religion_override: " +3"
-sleight_of_hand_override: " -1"
-stealth_override: "▼D -1"
-survival_override: " +2"
-
+str_save_override: "+3 " 
+dex_save_override: "-1 " 
+con_save_override: "+2 " 
+int_save_override: "+0 " 
+wis_save_override: "+5 " 
+wis_save_prof: ◆
+cha_save_override: "+4 " 
+cha_save_prof: ◆
+acrobatics_prof: ◇
+acrobatics_override: "-1 "
+animal_handling_prof: ◇
+animal_handling_override: "+2 "
+arcana_prof: ◇
+arcana_override: "+0 "
+athletics_prof: ◇
+athletics_override: "+3 "
+deception_prof: ◇
+deception_override: "+1 "
 history_prof: ◆
+history_override: "+3 "
+insight_prof: ◇
+insight_override: "+2 "
 intimidation_prof: ◆
+intimidation_override: "+4 "
+investigation_prof: ◇
+investigation_override: "+0 "
+medicine_prof: ◇
+medicine_override: "+2 "
+nature_prof: ◇
+nature_override: "+0 "
+perception_prof: ◇
+perception_override: "+2 "
+performance_prof: ◇
+performance_override: "+1 "
+persuasion_prof: ◇
+persuasion_override: "+1 "
 religion_prof: ◆
+religion_override: "+3 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "-1 "
+stealth_prof: ◇
+stealth_override: "-1 dis"
+survival_prof: ◇
+survival_override: "+2 "
 damage_resistances: None
 damage_immunities: None
 damage_vulnerabilities: None
@@ -86,9 +116,9 @@ senses: Passive Perception **12**, Passive Investigation **10**, Passive Insight
 passive_perception: 12
 passive_investigation: 10
 passive_insight: 12
-languages: Common, Select a Standard Language
-armor_training: Light Armor, Medium Armor, Heavy Armor
-weapon_proficiencies: Simple Weapons, Martial Weapons
+languages: Common
+armor_training: Heavy Armor, Light Armor, Medium Armor
+weapon_proficiencies: Martial Weapons, Simple Weapons
 
 weapon_mastery:
   - name: "Cleave (Halberd)"
@@ -203,10 +233,10 @@ spell_attack_bonus: +5
 slots:
 - name: 1st Level
   max: 4
-  used: 1
+  used: 3
 - name: 2nd Level
   max: 2
-  used: 0
+  used: 2
 - name: 3rd Level
   max: 0
   used: 0
@@ -231,24 +261,28 @@ slots:
 
 tab_2:
 - name: "Bless " 
+  attack: ""
   range: 30 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Cure Wounds " 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 2d8
+  damage: 2d8 + 2
   type: Healing
 - name: "Guiding Bolt " 
+  attack: "+5"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
   damage: 4d6
   type: Radiant
 - name: "Shield of Faith " 
+  attack: ""
   range: 60 ft
   duration: Concentration, up to 10 minutes
   cost: "Bonus Action"
@@ -257,18 +291,21 @@ tab_2:
 
 tab_3:
 - name: "Bless (Upcast)" 
+  attack: ""
   range: 30 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Cure Wounds (Upcast)" 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Action"
-  damage: 
+  damage: 4d8 +2
   type: Healing
 - name: "Guiding Bolt (Upcast)" 
+  attack: "+5"
   range: 120 ft
   duration: Up to 1 round
   cost: "Action"
@@ -277,18 +314,21 @@ tab_3:
 
 spellcasting:
 - name: "Guidance " 
+  attack: ""
   range: Touch
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Toll the Dead " 
+  attack: "DC13 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 2d8
   type: Necrotic
 - name: "Word of Radiance " 
+  attack: "DC13 CON"
   range: Self
   duration: Instantaneous
   cost: "Action"
@@ -353,7 +393,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

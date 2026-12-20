@@ -1,4 +1,11 @@
 
+export const ProfIcons = {
+    expertise: "❖",
+    proficiency: "◆",
+    halfProficiency: "⬖",
+    none: "◇"
+}
+
 export interface Stat {
     score: number;
     mod: number;
@@ -41,6 +48,7 @@ export interface CharacterAction {
     displayOrder?: number;
     save?: string;
     name: string;
+    description?: string;
     isWeaponAttack?: boolean;
     attackBonus: number | null;
     damageDice: string | null;
@@ -60,6 +68,7 @@ export interface DdbStat {
 }
 
 export interface DdbDice {
+    fixedValue: number;
     diceCount: number;
     diceValue: number;
     diceString: string;
@@ -106,7 +115,11 @@ export interface DdbRange {
 }
 
 export interface DdbDefinition {
+    type: string;
     grantedModifiers: DdbModifier[];
+    grantedFeats: {
+        featIds: number[]; name: string
+}[];
     id?: number;
     entityTypeId?: number;
     definitionKey?: string;
@@ -153,6 +166,7 @@ export interface DdbClassSpell {
 }
 
 export interface DdbInventoryItem {
+    id: number;
     grantedModifiers: DdbModifier[];
     definition?: DdbDefinition;
     equipped?: boolean;
@@ -244,7 +258,7 @@ export interface DdbCurrencies {
 export interface CharacterValue {
     valueId: string;
     typeId: number;
-    value: number;
+    value: number | string;
 }
 
 export interface DdbAction extends HasLimitedUse {
@@ -305,6 +319,7 @@ export interface DdbCharacter {
     height: string;
     age: number;
     customProficiencies: {
+        type: number;
         miscBonus?: number;
         magicBonus?: number;
         statId: number;
@@ -315,8 +330,6 @@ export interface DdbCharacter {
     customSenses: {
         senseId: number;
         distance: number;
-        
-        
     }[];
     customDefenseAdjustments?: {
         adjustmentId: number;
@@ -361,6 +374,7 @@ export interface DdbApiResponse {
 }
 
 export interface DnDBeyondImporterSettings {
+    atlasResources: boolean;
     importSkillValues: boolean;
     imageOutputFolder: string;
     includeDescriptions: boolean;
@@ -384,6 +398,7 @@ export const DEFAULT_SETTINGS: DnDBeyondImporterSettings = {
     importOnStartup: true,
     importWhenOpening: true,
     embedDndBeyond: true,
+    atlasResources: false
 };
 
 // Advantage/disadvantage on a saving throw or skill check. Checks both the
@@ -404,4 +419,26 @@ export interface PartyInventory {
             grantedModifiers: DdbModifier[];
         }[];
     };
+}
+
+export interface SheetFrontmatter {
+    hit_dice_pool: {
+        name: string;
+        max: number;
+        used: number;
+    }[];
+    heroic_inspiration: {
+        used: number;
+    }[];
+    death_save_success: {
+        used: number;
+    }[];
+    death_save_failure: {
+        used: number;
+    }[];
+    slots: {
+        name: string;
+        used: number;
+    }[];
+    notes_2?: string;
 }

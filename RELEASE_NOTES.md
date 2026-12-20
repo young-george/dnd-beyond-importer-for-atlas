@@ -1,5 +1,37 @@
 # Release Notes
 
+## 1.1.2
+- Fix issue with AC bonuses applying multiple times, and with AC bonuses from unequipped items being applied.
+- Fix issue with half-proficiency not being applied to passive skills.
+- Fix issue with racial ability score increases applying when they are not supposed to.
+- Update saving throw overrides to use the new `_save_override` and `_save_prof` template fields.
+- Automatically suggest installation of the required character sheet template if it is not installed.
+
+## 1.1.1
+- Improve support for weapon proficiencies.
+- Support customised weapon names.
+- Link weapon descriptions.
+- Improve handling of custom proficiencies.
+
+## 1.1.0
+### New Beta Feature: Track resources in Atlas
+- Add a new setting `Track resources in Atlas` (disabled by default), which prevents plugin from overwriting Atlas resources when refreshing the character sheet.
+- When `Track resources in Atlas` is enabled, the plugin will use the existing values in Atlas for uses of spell slots, hit dice, heroic inspiration, and death saves, instead of overwriting them with values from D&D Beyond.
+- You can freely rely on Atlas to track uses of these fields, while still using D&D Beyond for managing the character sheet and other details.
+- When this setting is enabled, right-click on the 'Refresh sheet from D&D Beyond' button to force refresh those resources anyway.
+
+### Other Changes
+- Fix issue with Unarmed Strike using the wrong To Hit calculation.
+- Fix issue with some spells not showing To Hit or DC when they should.
+- Show attack roll or save DC in the Spellcasting list section.
+- Fix issue with spell damage not including the spellcasting ability modifier when upcasting.
+- Invert spell slot tracking, so they appear to count up rather than down.
+- Fix issue with spellcasting ability modifier or a fixed value not being included in the damage roll when upcasting.
+- Improve handling of when racial Ability Score Increase should be applied.
+
+## 1.0.12
+- Improve handling of spell durations, add handling for generic types.
+
 ## 1.0.11
 - Remove plugin template management, as templates can now be shared through the Armarium.
 - Fix issue with spells were missing the spellcasting ability modifier in the damage roll.

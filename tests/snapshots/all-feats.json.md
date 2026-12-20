@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.9
+importer_version: 1.1.2
 dndbeyond_id: 171620138
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -25,6 +25,11 @@ tags: ["dnd-character", "human", "Barbarian", "Fighter"]
 proficiency_bonus: "+2"
 pb: "+2"
 image: [[All feats_171620138.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 28
 hp_current: 28
 hp_temp: 0
@@ -40,7 +45,17 @@ hit_dice_pool:
   - name: "Fighter (d10)"
     max: 1
     used: 0
-initiative: "10"
+death_save_success:
+- name: Success
+  max: 3
+  used: 3
+  templateMax: 3
+death_save_failure:
+- name: Failure
+  max: 3
+  used: 3
+  templateMax: 3
+initiative: +10 
 ac: 17
 speed: 40
 stats:
@@ -50,38 +65,51 @@ stats:
   - 11
   - 11
   - 14
-saves:
-- str: " +2"
-- dex: " +3"
-- con: " +3"
-- int: " +0"
-- wis: " +2"
-- cha: " +2"
-acrobatics_override: " +3"
-animal_handling_override: " +2"
-arcana_override: " +2"
-athletics_override: " +0"
-deception_override: " +4"
-history_override: " +2"
-insight_override: " +2"
-intimidation_override: " +2"
-investigation_override: " +0"
-medicine_override: " +0"
-nature_override: " +2"
-perception_override: " +0"
-performance_override: " +2"
-persuasion_override: " +2"
-religion_override: " +0"
-sleight_of_hand_override: " +3"
-stealth_override: " +3"
-survival_override: " +0"
-
+str_save_override: "+2 " 
+str_save_prof: ◆
+dex_save_override: "+3 " 
+con_save_override: "+3 " 
+con_save_prof: ◆
+int_save_override: "+0 " 
+wis_save_override: "+2 " 
+wis_save_prof: ◆
+cha_save_override: "+2 "
+acrobatics_prof: ◇
+acrobatics_override: "+3 "
 animal_handling_prof: ◆
+animal_handling_override: "+2 "
 arcana_prof: ◆
+arcana_override: "+2 "
+athletics_prof: ◇
+athletics_override: "+0 "
 deception_prof: ◆
+deception_override: "+4 "
 history_prof: ◆
+history_override: "+2 "
 insight_prof: ◆
+insight_override: "+2 "
+intimidation_prof: ◇
+intimidation_override: "+2 "
+investigation_prof: ◇
+investigation_override: "+0 "
+medicine_prof: ◇
+medicine_override: "+0 "
 nature_prof: ◆
+nature_override: "+2 "
+perception_prof: ◇
+perception_override: "+0 "
+performance_prof: ◇
+performance_override: "+2 "
+persuasion_prof: ◇
+persuasion_override: "+2 "
+religion_prof: ◇
+religion_override: "+0 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "+3 "
+stealth_prof: ◇
+stealth_override: "+3 "
+survival_prof: ◇
+survival_override: "+0 "
 damage_resistances: Damage Dealt by Traps
 damage_immunities: None
 damage_vulnerabilities: None
@@ -89,10 +117,10 @@ senses: Passive Perception **15**, Passive Investigation **15**, Passive Insight
 passive_perception: 15
 passive_investigation: 15
 passive_insight: 12
-languages: Common, Select a Standard Language, Abyssal, Common Sign Language, Dwarvish, Choose a Language, Telepathy
-armor_training: Light Armor, Medium Armor, Heavy Armor
-weapon_proficiencies: Simple Weapons, Martial Weapons, Improvised Weapons, Choose a Weapon
-tool_proficiencies: Alchemist's Supplies, Bagpipes, Brewer's Supplies, Calligrapher's Supplies, Cook's Utensils, Drum, Poisoner's Kit
+languages: Abyssal, Common, Common Sign Language, Dwarvish, Telepathy
+armor_training: Heavy Armor, Light Armor, Medium Armor
+weapon_proficiencies: Improvised Weapons, Martial Weapons, Simple Weapons
+tool_proficiencies: Alchemist's Supplies, Bagpipes, Birdpipes, Brewer's Supplies, Calligrapher's Supplies, Cook's Utensils, Drum, Poisoner's Kit
 weapon_mastery:
   - name: "Topple (Battleaxe)"
   - name: "Topple (Blunderbuss (Steinhardt's))"
@@ -386,7 +414,7 @@ otheractions:
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: / null"
+  desc: " Uses: / undefined"
 - name: "Pull (Atgeir)"
   range: ""
   attack: ""
@@ -443,48 +471,56 @@ otheractions:
   desc: " "
 spellcasting:
 - name: " " 
+  attack: ""
   range: undefined
-  duration: Unknown
+  duration: undefined
   cost: "Other"
   damage: 
   type: 
 - name: " " 
+  attack: ""
   range: undefined
-  duration: Unknown
+  duration: undefined
   cost: "Other"
   damage: 
   type: 
 - name: "Acid Splash " 
+  attack: "DC10 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 1d6
   type: Acid
 - name: "Fire Bolt " 
+  attack: "+2"
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
   damage: 1d10
   type: Fire
 - name: "Guidance " 
+  attack: ""
   range: Touch
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Light " 
+  attack: ""
   range: Touch
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Poison Spray " 
+  attack: "+2"
   range: 30 ft
   duration: Instantaneous
   cost: "Action"
   damage: 1d12
   type: Poison
 - name: "Starry Wisp " 
+  attack: "+2"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
@@ -493,18 +529,21 @@ spellcasting:
 
 tab_2:
 - name: "Bane " 
+  attack: "DC12 CHA"
   range: 30 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Charm Person " 
+  attack: "DC10 WIS"
   range: 30 ft
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Chromatic Orb " 
+  attack: "+2"
   range: 90 ft
   duration: Instantaneous
   cost: "Action"
@@ -642,7 +681,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.9
+importer_version: 1.1.2
 dndbeyond_id: 163345362
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -25,6 +25,11 @@ tags: ["dnd-character", "gnome", "Barbarian"]
 proficiency_bonus: "+3"
 pb: "+3"
 image: [[Vowyn Zornall_163345362.jpg]]
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
 hp: 40
 hp_current: 23
 hp_temp: 0
@@ -37,7 +42,17 @@ hit_dice_pool:
   - name: "Barbarian (d12)"
     max: 5
     used: 0
-initiative: "2"
+death_save_success:
+- name: Success
+  max: 3
+  used: 3
+  templateMax: 3
+death_save_failure:
+- name: Failure
+  max: 3
+  used: 3
+  templateMax: 3
+initiative: +2 
 ac: 12
 speed: 40
 stats:
@@ -47,35 +62,50 @@ stats:
   - 9
   - 14
   - 11
-saves:
-- str: " +7"
-- dex: " +2"
-- con: " +3"
-- int: "▲A -1"
-- wis: "▲A +2"
-- cha: "▲A +0"
-acrobatics_override: " +2"
-animal_handling_override: " +2"
-arcana_override: " -1"
-athletics_override: " +7"
-deception_override: " +0"
-history_override: " -1"
-insight_override: " +2"
-intimidation_override: " +3"
-investigation_override: " -1"
-medicine_override: " +2"
-nature_override: " -1"
-perception_override: " +5"
-performance_override: " +0"
-persuasion_override: " +0"
-religion_override: " -1"
-sleight_of_hand_override: " +2"
-stealth_override: " +2"
-survival_override: " +2"
-
+str_save_override: "+7 " 
+str_save_prof: ◆
+dex_save_override: "+2 adv" 
+con_save_override: "+3 " 
+con_save_prof: ◆
+int_save_override: "-1 adv" 
+wis_save_override: "+2 adv" 
+cha_save_override: "+0 adv"
+acrobatics_prof: ◇
+acrobatics_override: "+2 "
+animal_handling_prof: ◇
+animal_handling_override: "+2 "
+arcana_prof: ◇
+arcana_override: "-1 "
 athletics_prof: ◆
+athletics_override: "+7 "
+deception_prof: ◇
+deception_override: "+0 "
+history_prof: ◇
+history_override: "-1 "
+insight_prof: ◇
+insight_override: "+2 "
 intimidation_prof: ◆
+intimidation_override: "+3 "
+investigation_prof: ◇
+investigation_override: "-1 "
+medicine_prof: ◇
+medicine_override: "+2 "
+nature_prof: ◇
+nature_override: "-1 "
 perception_prof: ◆
+perception_override: "+5 "
+performance_prof: ◇
+performance_override: "+0 "
+persuasion_prof: ◇
+persuasion_override: "+0 "
+religion_prof: ◇
+religion_override: "-1 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "+2 "
+stealth_prof: ◇
+stealth_override: "+2 "
+survival_prof: ◇
+survival_override: "+2 "
 damage_resistances: None
 damage_immunities: None
 damage_vulnerabilities: None
@@ -83,9 +113,9 @@ senses: Passive Perception **15**, Passive Investigation **9**, Passive Insight 
 passive_perception: 15
 passive_investigation: 9
 passive_insight: 12
-languages: Common, Halfling, Dwarvish
+languages: Common, Dwarvish, Halfling
 armor_training: Light Armor, Medium Armor
-weapon_proficiencies: Simple Weapons, Martial Weapons
+weapon_proficiencies: Martial Weapons, Simple Weapons
 
 weapon_mastery:
   - name: "Push (Warhammer)"
@@ -155,18 +185,21 @@ bonus_actions:
   desc: " "
 spellcasting:
 - name: "Mending " 
+  attack: ""
   range: Touch
   duration: Instantaneous
   cost: "Time: 1 minute"
   damage: 
   type: 
 - name: "Prestidigitation " 
+  attack: ""
   range: 10 ft
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Prestidigitation " 
+  attack: ""
   range: 10 ft
   duration: Up to 1 hour
   cost: "Action"
@@ -228,7 +261,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

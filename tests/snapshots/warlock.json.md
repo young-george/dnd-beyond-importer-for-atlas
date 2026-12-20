@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.0.9
+importer_version: 1.1.2
 dndbeyond_id: 168818959
 # ----- Override settings -----
 embedDndBeyond: undefined
@@ -25,8 +25,13 @@ tags: ["dnd-character", "human", "Warlock"]
 proficiency_bonus: "+3"
 pb: "+3"
 image: [[Soveliss_168818959.jpg]]
-hp: 52
-hp_current: 52
+heroic_inspiration:
+  - name: Inspiration
+    max: 1
+    used: 1
+    templateMax: 1
+hp: 45
+hp_current: 45
 hp_temp: 0
 
 hit_dice: "7d8"
@@ -37,54 +42,78 @@ hit_dice_pool:
   - name: "Warlock (d8)"
     max: 7
     used: 0
-initiative: "2"
+death_save_success:
+- name: Success
+  max: 3
+  used: 3
+  templateMax: 3
+death_save_failure:
+- name: Failure
+  max: 3
+  used: 3
+  templateMax: 3
+initiative: +2 
 ac: 14
 speed: 30
 stats:
-  - 9
-  - 15
+  - 8
   - 14
-  - 12
-  - 14
-  - 18
-saves:
-- str: " -1"
-- dex: " +2"
-- con: " +2"
-- int: " +1"
-- wis: " +5"
-- cha: " +7"
-acrobatics_override: " +2"
-animal_handling_override: " +2"
-arcana_override: " +4"
-athletics_override: " -1"
-deception_override: " +7"
-history_override: " +1"
-insight_override: " +5"
-intimidation_override: " +4"
-investigation_override: " +1"
-medicine_override: " +2"
-nature_override: " +1"
-perception_override: " +2"
-performance_override: " +4"
-persuasion_override: " +4"
-religion_override: " +4"
-sleight_of_hand_override: " +2"
-stealth_override: " +2"
-survival_override: " +2"
-
+  - 13
+  - 11
+  - 13
+  - 17
+str_save_override: "-1 " 
+dex_save_override: "+2 " 
+con_save_override: "+1 " 
+int_save_override: "+0 " 
+wis_save_override: "+4 " 
+wis_save_prof: ◆
+cha_save_override: "+6 " 
+cha_save_prof: ◆
+acrobatics_prof: ◇
+acrobatics_override: "+2 "
+animal_handling_prof: ◇
+animal_handling_override: "+1 "
 arcana_prof: ◆
+arcana_override: "+3 "
+athletics_prof: ◇
+athletics_override: "-1 "
 deception_prof: ◆
+deception_override: "+6 "
+history_prof: ◇
+history_override: "+0 "
 insight_prof: ◆
+insight_override: "+4 "
+intimidation_prof: ◇
+intimidation_override: "+3 "
+investigation_prof: ◇
+investigation_override: "+0 "
+medicine_prof: ◇
+medicine_override: "+1 "
+nature_prof: ◇
+nature_override: "+0 "
+perception_prof: ◇
+perception_override: "+1 "
+performance_prof: ◇
+performance_override: "+3 "
+persuasion_prof: ◇
+persuasion_override: "+3 "
 religion_prof: ◆
+religion_override: "+3 "
+sleight_of_hand_prof: ◇
+sleight_of_hand_override: "+2 "
+stealth_prof: ◇
+stealth_override: "+2 "
+survival_prof: ◇
+survival_override: "+1 "
 damage_resistances: None
 damage_immunities: None
 damage_vulnerabilities: None
-senses: Passive Perception **12**, Passive Investigation **11**, Passive Insight **15**, 
-passive_perception: 12
-passive_investigation: 11
-passive_insight: 15
-languages: Common, Abyssal
+senses: Passive Perception **11**, Passive Investigation **10**, Passive Insight **14**, 
+passive_perception: 11
+passive_investigation: 10
+passive_insight: 14
+languages: Abyssal, Common
 armor_training: Light Armor
 weapon_proficiencies: Simple Weapons
 tool_proficiencies: Calligrapher's Supplies
@@ -96,21 +125,15 @@ actions:
   damage: "1d4+2"
   type: "Piercing"
   desc: "Finesse, Light, Thrown, Nick "
-- name: "Unarmed Strike"
-  range: "5 ft"
-  attack: "+3"
-  damage: "1"
-  type: "Bludgeoning"
-  desc: " "
 - name: "Eldritch Blast"
   range: "120 ft"
-  attack: "+7"
-  damage: "1d10+4"
+  attack: "+6"
+  damage: "1d10+3"
   type: "Force"
   desc: " "
 - name: "Primal Savagery"
   range: "Self"
-  attack: ""
+  attack: "+6"
   damage: "1d10"
   type: "Acid"
   desc: " "
@@ -149,7 +172,7 @@ bonus_actions:
 reactions:
 - name: "Hellish Rebuke"
   range: "60 ft"
-  attack: "DC11 DEX"
+  attack: "DC14 DEX"
   damage: "2d10"
   type: "Fire"
   desc: " "
@@ -162,8 +185,8 @@ otheractions:
   type: ""
   desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
 spellcasting_ability: "CHA"
-spell_save_dc: 15
-spell_attack_bonus: +7
+spell_save_dc: 14
+spell_attack_bonus: +6
 
 slots:
 - name: 1st Level
@@ -177,7 +200,7 @@ slots:
   used: 0
 - name: 4th Level
   max: 2
-  used: 0
+  used: 2
 - name: 5th Level
   max: 0
   used: 0
@@ -196,54 +219,63 @@ slots:
 
 tab_2:
 - name: "Bane " 
+  attack: "DC11 CHA"
   range: 30 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Cause Fear " 
+  attack: "DC14 WIS"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Charm Person " 
+  attack: "DC14 WIS"
   range: 30 ft
   duration: Up to 1 hour
   cost: "Action"
   damage: 
   type: 
 - name: "Dissonant Whispers " 
+  attack: "DC14 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
   damage: 3d6
   type: Psychic
 - name: "Hellish Rebuke " 
+  attack: "DC14 DEX"
   range: 60 ft
   duration: Instantaneous
   cost: "Reaction"
   damage: 2d10
   type: Fire
 - name: "Hex " 
+  attack: ""
   range: 90 ft
   duration: Concentration, up to 1 hour
   cost: "Bonus Action"
   damage: 1d6
   type: Necrotic
 - name: "Jump " 
+  attack: ""
   range: Touch
   duration: Up to 1 minute
   cost: "Bonus Action"
   damage: 
   type: 
 - name: "Silent Image " 
+  attack: ""
   range: 60 ft
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Tasha's Hideous Laughter " 
+  attack: "DC14 WIS"
   range: 30 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
@@ -252,12 +284,14 @@ tab_2:
 
 tab_4:
 - name: "Clairvoyance " 
+  attack: ""
   range: 5280 ft
   duration: Concentration, up to 10 minutes
   cost: "Time: 1 minute"
   damage: 
   type: 
 - name: "Hunger of Hadar " 
+  attack: "DC14 DEX"
   range: 150 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
@@ -266,12 +300,14 @@ tab_4:
 
 tab_5:
 - name: "Confusion " 
+  attack: "DC14 WIS"
   range: 90 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Summon Aberration " 
+  attack: ""
   range: 90 ft
   duration: Concentration, up to 1 hour
   cost: "Action"
@@ -280,24 +316,28 @@ tab_5:
 
 tab_3:
 - name: "Darkness " 
+  attack: ""
   range: 60 ft
   duration: Concentration, up to 10 minutes
   cost: "Action"
   damage: 
   type: 
 - name: "Detect Thoughts " 
+  attack: "DC14 WIS"
   range: Self
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Detect Thoughts " 
+  attack: "DC14 WIS"
   range: Self
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Phantasmal Force " 
+  attack: "DC14 INT"
   range: 60 ft
   duration: Concentration, up to 1 minute
   cost: "Action"
@@ -306,36 +346,42 @@ tab_3:
 
 spellcasting:
 - name: "Eldritch Blast " 
+  attack: "+6"
   range: 120 ft
   duration: Instantaneous
   cost: "Action"
   damage: 1d10
   type: Force
 - name: "Guidance " 
+  attack: ""
   range: Touch
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Primal Savagery " 
+  attack: "+6"
   range: Self
   duration: Instantaneous
   cost: "Action"
   damage: 2d10
   type: Acid
 - name: "Resistance " 
+  attack: ""
   range: Touch
   duration: Concentration, up to 1 minute
   cost: "Action"
   damage: 
   type: 
 - name: "Sword Burst " 
+  attack: "DC14 DEX"
   range: 5 ft
   duration: Instantaneous
   cost: "Action"
   damage: 2d6
   type: Force
 - name: "Toll the Dead " 
+  attack: "DC14 WIS"
   range: 60 ft
   duration: Instantaneous
   cost: "Action"
@@ -428,7 +474,7 @@ eyes:
 skin: 
 hair: 
 personality: |-
-  "
+  
 allies: |-
   
 appearance:

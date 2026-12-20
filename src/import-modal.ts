@@ -35,11 +35,12 @@ export default class ImportModal extends Modal {
             );
         
         const campaign = contentEl.createEl("details", {cls: "dndbi-import-setting-group"});
-        campaign.createEl("summary", { text: "Campaign Settings" });
+        campaign.createEl("summary", { text: "Party Settings" });
 
+        
         new Setting(campaign)
-            .setName("Import Campaign")
-            .setDesc("Import all character sheets from the campaign associated with the linked character.")
+            .setName("Import Party")
+            .setDesc("Import all character sheets from the campaign associated with the linked character. Note: D&D Beyond campaign URLs are not supported, only paste a character URL or id from the campaign.")
             .addToggle(toggle => {
                 toggle.setValue(false);
                 toggle.onChange((value) => {
@@ -50,8 +51,8 @@ export default class ImportModal extends Modal {
         const advanced = contentEl.createEl("details", {cls: "dndbi-import-setting-group"});
         advanced.createEl("summary", { text: "Advanced Settings" });
         
-        advanced.createEl("p", { cls: 'setting-item-name', text: "Override plugin settings for this character sheet. These settings are remembered for " +
-                "this character, and are applied when resyncing. These can be changed later by editing the statblock's frontmatter. Leave as 'Default' to uses the plugin's global settings." });
+        advanced.createEl("p", { cls: 'setting-item-name', text: "Override plugin settings for this character sheet or party. These settings are remembered for " +
+                "this character or party, and are applied when resyncing. These can be changed later by editing the statblock's frontmatter. Leave as 'Default' to uses the plugin's global settings." });
         
         new Setting(advanced)
             .setName(SETTING_DEFINITIONS.includeDescriptions.name)

@@ -19,11 +19,11 @@ ${this.renderHitDice()}`
         const temp = this.character.raw.temporaryHitPoints ?? 0;
         const conMod = this.character.stats.con.mod;
         // Per-level HP bonuses (Tough feat +2/level, Dwarven Toughness +1/level, etc.)
-        const hpPerLevel = this.character.allModifiers
+        const hpPerLevel = this.character.allModifiers()
             .filter((m) => m.type === "bonus" && m.subType === "hit-points-per-level" && m.value != null)
             .reduce((sum, m) => sum + (m.value ?? 0), 0);
         // Flat HP bonuses
-        const flatHp = this.character.allModifiers
+        const flatHp = this.character.allModifiers()
             .filter((m) => m.type === "bonus" && m.subType === "hit-points" && m.value != null)
             .reduce((sum, m) => sum + (m.value ?? 0), 0);
         // If the user has manually overridden HP in D&D Beyond we use that value as-is.
@@ -34,12 +34,19 @@ ${this.renderHitDice()}`
     }
 
     renderHitDice(): string {
-        const dicePools = this.character.raw?.classes?.map(c => ({
-            name: `${c.definition?.name} (d${c.definition?.hitDice})`,
-            max: c.level,
-            used: c.hitDiceUsed,
-            formula: `${c.level}d${c.definition?.hitDice}`,
-        })) ?? [];
+        
+        const dicePools = this.character.raw?.classes?.map(c => {
+            const used = this.character.useAtlasResource<number>(
+                (frontMatter) => frontMatter?.hit_dice_pool?.find(d => d.name === `${c.definition?.name} (d${c.definition?.hitDice})`)?.used ?? 0,
+                (char) => c.hitDiceUsed ?? 0
+            );
+            return {
+                name: `${c.definition?.name} (d${c.definition?.hitDice})`,
+                max: c.level,
+                used,
+                formula: `${c.level}d${c.definition?.hitDice}`,
+            }
+        }) ?? [];
 
         return `
 hit_dice: "${dicePools.map(d => d.formula).join(", ")}"

@@ -5,6 +5,10 @@ import {creatureSizes} from "../damageTypes";
 export default class BasicDetailsRenderer extends AbstractRenderer {
 
     render(): string {
+        const inspiration = this.character.useAtlasResource<boolean>(
+            (frontMatter) => frontMatter?.heroic_inspiration?.[0]?.used === 0,
+            (char) => char.raw.inspiration
+        );
         
         return `
 name: ${this.character.raw.name ?? ""}
@@ -23,7 +27,7 @@ image: [[${this.character.raw.name ?? "character"}_${this.character.raw.id}.jpg]
 heroic_inspiration:
   - name: Inspiration
     max: 1
-    used: ${this.character.raw.inspiration ? 0 : 1}
+    used: ${inspiration ? 0 : 1}
     templateMax: 1
 `
 // image: ${this.character.raw.decorations?.avatarUrl?.split('?')[0] ?? ""}
@@ -38,7 +42,7 @@ heroic_inspiration:
     
     raceName = () => this.character.raw.race?.fullName ?? this.character.raw.race?.baseName ?? "Unknown Race"
     
-    size = () => this.character.allModifiers.find(m => m.type === "size")?.friendlySubtypeName ?? creatureSizes.find(s => s.id === this.character.raw.race?.sizeId)?.name ?? "Medium";
+    size = () => this.character.allModifiers().find(m => m.type === "size")?.friendlySubtypeName ?? creatureSizes.find(s => s.id === this.character.raw.race?.sizeId)?.name ?? "Medium";
     
     alignmentName(id: number): string {
         const map: Record<number, string> = {
