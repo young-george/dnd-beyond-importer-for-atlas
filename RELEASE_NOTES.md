@@ -1,5 +1,10 @@
 # Release Notes
 
+## 1.2.1
+- Support Atlas' new counters per action/ability use, allowing for more accurate tracking of uses in Atlas.
+    - Requires latest version of Atlas and the [5e 2024 character sheet](obsidian://atlas-vtt-install?uid=84b6a9acf6503e644507e6a17b00ea53&version=6) template.
+- Integrate with the Atlas Update Hub.
+
 ## 1.2.0
 
 ### New Features

@@ -6,13 +6,7 @@ statblock: true
 importer_version: 1.2.0
 dndbeyond_id: 166044682
 # ----- Override settings -----
-embedDndBeyond: undefined
-includeDescriptions: undefined
-importOnStartup: undefined
-importWhenOpening: undefined
-importSkillValues: undefined
-atlasResources: undefined
-registerToken: undefined
+
 # -------------------------------
 name: Rolf
 species: "Human"
@@ -128,106 +122,142 @@ weapon_mastery:
   - name: "Push (Warhammer)"
 actions:
 - name: "Halberd"
+  name_raw: "Halberd"
   range: "5 ft "
   attack: "+6"
   damage: "1d10+3"
   type: "Slashing"
-  desc: "Heavy, Reach, Two-Handed, Cleave "
+  desc: "Heavy, Reach, Two-Handed, Cleave" 
 - name: "Unarmed Strike"
+  name_raw: "Unarmed Strike"
   range: "5 ft"
   attack: "+6"
   damage: "4"
   type: "Bludgeoning"
-  desc: " "
+  desc: "" 
 - name: "Guiding Bolt"
+  name_raw: "Guiding Bolt"
   range: "120 ft"
   attack: "+5"
   damage: "4d6"
   type: "Radiant"
-  desc: " "
+  desc: "" 
 - name: "Channel Divinity"
+  name_raw: "Channel Divinity"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 2
+    used: 0
+    reset: long-rest
+
 - name: "Channel Divinity: Divine Spark"
+  name_raw: "Channel Divinity: Divine Spark"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Channel Divinity: Turn Undead"
+  name_raw: "Channel Divinity: Turn Undead"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Cleave (Halberd)"
+  name_raw: "Cleave (Halberd)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Push (Warhammer)"
+  name_raw: "Push (Warhammer)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Slow (Javelin)"
+  name_raw: "Slow (Javelin)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 bonus_actions:
 - name: "Shield of Faith"
+  name_raw: "Shield of Faith"
   range: "60 ft"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Second Wind"
+  name_raw: "Second Wind"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' checked/><input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 2
+    used: 1
+    reset: long-rest
+
 - name: "War Priest: Bonus Attack"
+  name_raw: "War Priest: Bonus Attack"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' checked/><input class='action-use' type='checkbox' />/ short rest"
+  desc: "" 
+  counter:
+    max: 2
+    used: 1
+    reset: short-rest
+
 
 reactions:
 - name: "Channel Divinity: Guided Strike (Benefit Ally)"
+  name_raw: "Channel Divinity: Guided Strike (Benefit Ally)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 
 otheractions:
 - name: "Action Surge"
+  name_raw: "Action Surge"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' />/ short rest"
+  desc: "" 
+  counter:
+    max: 1
+    used: 0
+    reset: short-rest
+
 - name: "Channel Divinity: Guided Strike (Self)"
+  name_raw: "Channel Divinity: Guided Strike (Self)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Tactical Mind"
+  name_raw: "Tactical Mind"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: ""
 spellcasting_ability: "WIS"
 spell_save_dc: 13
 spell_attack_bonus: +5

@@ -6,13 +6,7 @@ statblock: true
 importer_version: 1.2.0
 dndbeyond_id: 164732427
 # ----- Override settings -----
-embedDndBeyond: undefined
-includeDescriptions: undefined
-importOnStartup: undefined
-importWhenOpening: undefined
-importSkillValues: undefined
-atlasResources: undefined
-registerToken: undefined
+
 # -------------------------------
 name: Ak'tar
 species: "Orc"
@@ -125,80 +119,106 @@ weapon_mastery:
   - name: "Vex (Handaxe)"
 actions:
 - name: "Greataxe"
+  name_raw: "Greataxe"
   range: "5 ft "
   attack: "+6"
   damage: "1d12+3"
   type: "Slashing"
-  desc: "Heavy, Two-Handed, Cleave "
+  desc: "Heavy, Two-Handed, Cleave" 
 - name: "Unarmed Strike"
+  name_raw: "Unarmed Strike"
   range: "5 ft"
   attack: "+6"
   damage: "4"
   type: "Bludgeoning"
-  desc: " "
+  desc: "" 
 - name: "Cleave (Greataxe)"
+  name_raw: "Cleave (Greataxe)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Frenzy Attack"
+  name_raw: "Frenzy Attack"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Topple (Battleaxe)"
+  name_raw: "Topple (Battleaxe)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Vex (Handaxe)"
+  name_raw: "Vex (Handaxe)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 bonus_actions:
 - name: "Adrenaline Rush"
+  name_raw: "Adrenaline Rush"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: / short rest"
+  desc: "" 
+  counter:
+    max: 0
+    used: 0
+    reset: short-rest
+
 - name: "Enhanced Dual Wielding"
+  name_raw: "Enhanced Dual Wielding"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Extend Rage"
+  name_raw: "Extend Rage"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Rage (Enter)"
+  name_raw: "Rage (Enter)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 3
+    used: 0
+    reset: long-rest
+
 
 otheractions:
 - name: "Rage: Primal Knowledge"
+  name_raw: "Rage: Primal Knowledge"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Relentless Endurance"
+  name_raw: "Relentless Endurance"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 1
+    used: 0
+    reset: long-rest
 
 class_features:
 - name: "Core Barbarian Traits"

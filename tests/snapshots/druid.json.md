@@ -6,13 +6,7 @@ statblock: true
 importer_version: 1.2.0
 dndbeyond_id: 163437390
 # ----- Override settings -----
-embedDndBeyond: undefined
-includeDescriptions: undefined
-importOnStartup: undefined
-importWhenOpening: undefined
-importSkillValues: undefined
-atlasResources: undefined
-registerToken: undefined
+
 # -------------------------------
 name: Finrod Dewstar
 species: "Elf"
@@ -122,110 +116,152 @@ tool_proficiencies: Calligrapher's Supplies, Herbalism Kit
 weapon_mastery:
 actions:
 - name: "Longbow"
+  name_raw: "Longbow"
   range: "150 ft (600 ft)"
   attack: "+4"
   damage: "1d8+1"
   type: "Piercing"
-  desc: "Ammunition, Heavy, Range, Two-Handed, Slow "
+  desc: "Ammunition, Heavy, Range, Two-Handed, Slow" 
 - name: "Longsword"
+  name_raw: "Longsword"
   range: "5 ft "
   attack: "+4"
   damage: "1d8+1"
   type: "Slashing"
-  desc: "Versatile, Sap "
+  desc: "Versatile, Sap" 
 - name: "Unarmed Strike"
+  name_raw: "Unarmed Strike"
   range: "5 ft"
   attack: "+4"
   damage: "2"
   type: "Bludgeoning"
-  desc: " "
+  desc: "" 
 - name: "Chromatic Orb"
+  name_raw: "Chromatic Orb"
   range: "90 ft"
   attack: "+7"
   damage: "3d8"
   type: "Acid, Cold, Fire, Lightning, Poison, Thunder"
-  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 1
+    used: 0
+    reset: long-rest
+
 - name: "Guiding Bolt"
+  name_raw: "Guiding Bolt"
   range: "120 ft"
   attack: "+7"
   damage: "4d6"
   type: "Radiant"
-  desc: " "
+  desc: "" 
 - name: "Guiding Bolt"
+  name_raw: "Guiding Bolt"
   range: "120 ft"
   attack: "+7"
   damage: "4d6"
   type: "Radiant"
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 4
+    used: 0
+    reset: long-rest
+
 - name: "Starry Wisp"
+  name_raw: "Starry Wisp"
   range: "60 ft"
   attack: "+7"
   damage: "1d8"
   type: "Radiant"
-  desc: " "
+  desc: "" 
 - name: "Healing Word"
+  name_raw: "Healing Word"
   range: "60 ft"
   attack: "+1"
   damage: "2d4"
   type: ""
-  desc: " "
+  desc: "" 
 bonus_actions:
 - name: "Barkskin"
+  name_raw: "Barkskin"
   range: "Touch"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Hunter's Mark"
+  name_raw: "Hunter's Mark"
   range: "90 ft"
   attack: ""
   damage: "1d6"
   type: "Force"
-  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 1
+    used: 0
+    reset: long-rest
+
 - name: "Misty Step"
+  name_raw: "Misty Step"
   range: "Self"
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 1
+    used: 0
+    reset: long-rest
+
 - name: "Misty Step"
+  name_raw: "Misty Step"
   range: "Self"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Archer: Luminous Arrow"
+  name_raw: "Archer: Luminous Arrow"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Assume Starry Form"
+  name_raw: "Assume Starry Form"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Wild Shape"
+  name_raw: "Wild Shape"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 2
+    used: 0
+    reset: long-rest
+
 
 otheractions:
 - name: "Leave Druidic Message"
+  name_raw: "Leave Druidic Message"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Star Map: Ceremony"
+  name_raw: "Star Map: Ceremony"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: ""
 spellcasting_ability: "WIS"
 spell_save_dc: 15
 spell_attack_bonus: +7

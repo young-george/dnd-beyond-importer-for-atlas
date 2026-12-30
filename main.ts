@@ -21,6 +21,9 @@ import 'src/array-extensions';
 import TemplateManager from "./src/template-manager";
 import Utilities from "./src/utilities";
 import AtlasRegistrator from "./src/atlas-registrator";
+import { NEEDS_API, isSupported, onAtlasReady } from './atlas';
+import {CompanionNote, NewToken} from "./atlas-api";
+import changelog from './RELEASE_NOTES.md';
 
 declare global {
 	interface Array<T> {
@@ -37,6 +40,15 @@ function extractCharacterId(url: string): string | null {
 	return null;
 }
 
+const RELEASE_NOTES: CompanionNote[] = changelog
+	.split(/^## /m)
+	.slice(1)
+	.map((release) => {
+		const [heading = '', ...lines] = release.split(/\r?\n/);
+		const [version = '', date] = heading.trim().split(' - ');
+		return { version, date, markdown: lines.join('\n').trim() };
+	});
+
 export default class DnDBeyondImporterPlugin extends Plugin {
 	pluginSettings: Partial<DnDBeyondImporterSettings> = {
 		importWhenOpening: true,
@@ -48,6 +60,19 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 	async onload() {
 	
 		await this.loadSettings();
+
+		onAtlasReady(this, (api) => {
+			if ('companions' in api) {
+				this.register(api.companions.signIn({
+					id: this.manifest.id,
+					repository: 'young-george/dnd-beyond-importer-for-atlas',
+					needsApi: NEEDS_API,
+					notes: RELEASE_NOTES
+				}));
+			}
+			if (!isSupported(api)) return;
+			// Register everything else here.
+		});
 		
 		this.app.workspace.onLayoutReady(async () => {
 			this.app.workspace.on('active-leaf-change', async(leaf: WorkspaceLeaf | null) => {
@@ -329,7 +354,7 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 			}
 		}
 		
-		await AtlasRegistrator.registerToken(settingsToUse, settingsOverrides, campaignSettings, character, imageDirectory, folder, this.app);
+		await AtlasRegistrator.registerToken(settingsToUse, settingsOverrides, campaignSettings, character, imageDirectory, folder, this.app, this);
 		
 		new Notice(`✅ Imported ${character.name ?? "character"}.`, 3000);
 	}

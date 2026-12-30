@@ -33,7 +33,7 @@ export default class MarkdownBuilder {
         if (!character) throw new Error("Unexpected API response structure");
 
         if (!settingsOverrides){
-            settingsOverrides = {
+            settingsOverrides = Object.fromEntries(Object.entries({
                 embedDndBeyond: existingFrontmatter?.embedDndBeyond,
                 includeDescriptions: existingFrontmatter?.includeDescriptions,
                 importOnStartup: existingFrontmatter?.importOnStartup,
@@ -41,7 +41,7 @@ export default class MarkdownBuilder {
                 importSkillValues: existingFrontmatter?.importSkillValues,
                 atlasResources: existingFrontmatter?.atlasResources,
                 registerToken: existingFrontmatter?.registerToken
-            }
+            }).filter(([_, value]) => `${value}` !== "undefined" && value !== undefined));
         }
         
         const overrideSettings = Object.assign({}, settings, Object.fromEntries(Object.entries(settingsOverrides ?? {}).filter(([_, value]) => value !== undefined)));
@@ -59,7 +59,7 @@ export default class MarkdownBuilder {
             new DefensesRenderer(sheet, overrideSettings),
             new SensesRenderer(sheet, overrideSettings),
             new ProficienciesRenderer(sheet, overrideSettings),
-            new ActionsRenderer(sheet, overrideSettings),
+            new ActionsRenderer(sheet, overrideSettings, existingFrontmatter),
             new SpellcastingRenderer(sheet, overrideSettings),
             new FeaturesRenderer(sheet, overrideSettings),
             new EquipmentRenderer(sheet, overrideSettings),

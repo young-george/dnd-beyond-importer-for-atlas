@@ -6,13 +6,7 @@ statblock: true
 importer_version: 1.2.0
 dndbeyond_id: 154562875
 # ----- Override settings -----
-embedDndBeyond: undefined
-includeDescriptions: undefined
-importOnStartup: undefined
-importWhenOpening: undefined
-importSkillValues: undefined
-atlasResources: undefined
-registerToken: undefined
+
 # -------------------------------
 name: Butch Tungles
 species: "Halfling"
@@ -125,72 +119,88 @@ weapon_mastery:
   - name: "Topple (Battleaxe)"
 actions:
 - name: "Greataxe"
+  name_raw: "Greataxe"
   range: "5 ft "
   attack: "+6"
   damage: "1d12+3"
   type: "Slashing"
-  desc: "Heavy, Two-Handed, Cleave "
+  desc: "Heavy, Two-Handed, Cleave" 
 - name: "Handaxe"
+  name_raw: "Handaxe"
   range: "20 ft (60 ft)"
   attack: "+6"
   damage: "1d6+3"
   type: "Slashing"
-  desc: "Light, Thrown, Vex "
+  desc: "Light, Thrown, Vex" 
 - name: "Handaxe"
+  name_raw: "Handaxe"
   range: "20 ft (60 ft)"
   attack: "+6"
   damage: "1d6+3"
   type: "Slashing"
-  desc: "Light, Thrown, Vex "
+  desc: "Light, Thrown, Vex" 
 - name: "Handaxe"
+  name_raw: "Handaxe"
   range: "20 ft (60 ft)"
   attack: "+6"
   damage: "1d6+3"
   type: "Slashing"
-  desc: "Light, Thrown, Vex "
+  desc: "Light, Thrown, Vex" 
 - name: "Handaxe"
+  name_raw: "Handaxe"
   range: "20 ft (60 ft)"
   attack: "+6"
   damage: "1d6+3"
   type: "Slashing"
-  desc: "Light, Thrown, Vex "
+  desc: "Light, Thrown, Vex" 
 - name: "Unarmed Strike"
+  name_raw: "Unarmed Strike"
   range: "5 ft"
   attack: "+6"
   damage: "4"
   type: "Bludgeoning"
-  desc: " "
+  desc: "" 
 - name: "Cleave (Greataxe)"
+  name_raw: "Cleave (Greataxe)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Topple (Battleaxe)"
+  name_raw: "Topple (Battleaxe)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Vex (Handaxe)"
+  name_raw: "Vex (Handaxe)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 bonus_actions:
 - name: "Rage (Enter)"
+  name_raw: "Rage (Enter)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 4
+    used: 0
+    reset: long-rest
+
 - name: "Rage (Instinctive Pounce)"
+  name_raw: "Rage (Instinctive Pounce)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: ""
 
 class_features:
 - name: "Core Barbarian Traits"

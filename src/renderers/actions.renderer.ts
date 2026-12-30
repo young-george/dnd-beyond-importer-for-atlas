@@ -1,5 +1,5 @@
 import AbstractRenderer from "./abstract.renderer";
-import {ActionUses, CharacterAction, DdbDefinition, DdbDice, HasLimitedUse} from "../types";
+import {ActionUses, CharacterAction, DdbAction, DdbDefinition, DdbDice, HasLimitedUse} from "../types";
 import {statKeys} from "../damageTypes";
 
 const optionalClassFeatureIds = [
@@ -18,10 +18,14 @@ const optionalClassFeatureIds = [
 
 export default class ActionsRenderer extends AbstractRenderer {
 
-    formatUses(uses?: ActionUses): string {
-        if (!uses) return "";
-        const checkboxes = Array.from({ length: uses.maximum }, (_, index) => `<input class='action-use' type='checkbox' ${index < uses.used ? 'checked':''}/>`).join("");
-        return `Uses: ${checkboxes}/ ${uses.reset}`;
+    formatUses(action: CharacterAction): string {
+        if (!action.uses) return "";
+        return `
+  counter:
+    max: ${action.uses.maximum}
+    used: ${action.uses.used}
+    reset: ${action.uses.reset ?? ''}
+`;
     }
 
     formatAttackDetails(a: CharacterAction): string {
@@ -37,8 +41,7 @@ export default class ActionsRenderer extends AbstractRenderer {
         }
 
         const hitSave = a.save ? a.save : atkStr;
-
-        return `- name: "${this.character.linkName(a.name, a.description)}"\n  range: "${a.range}"\n  attack: "${hitSave}"\n  damage: "${dmgStr}"\n  type: "${a.damageType ?? ''}"\n  desc: "${a.notes ?? ''} ${this.formatUses(a.uses)}"\n`;
+        return `- name: "${this.character.linkName(a.name, a.description)}"\n  name_raw: "${a.name_raw}"\n  range: "${a.range}"\n  attack: "${hitSave}"\n  damage: "${dmgStr}"\n  type: "${a.damageType ?? ''}"\n  desc: "${a.notes ?? ''}" ${this.formatUses(a)}\n`;
     }
     
     render(): string {
@@ -176,6 +179,7 @@ export default class ActionsRenderer extends AbstractRenderer {
             
             responses[0].push({
                 name: `${weaponName}`,
+                name_raw: `${weaponName}`,
                 description: def.description ?? "",
                 isWeaponAttack: true,
                 attackBonus,
@@ -209,6 +213,7 @@ export default class ActionsRenderer extends AbstractRenderer {
         if (unarmedDmg > 0) {
             responses[0].push({
                 name: "Unarmed Strike",
+                name_raw: "Unarmed Strike",
                 attackBonus: unarmedModifier + this.character.proficiencyBonus,
                 isWeaponAttack: true,
                 damageDice: unarmedDamageDie.diceString ?? null,
@@ -250,6 +255,7 @@ export default class ActionsRenderer extends AbstractRenderer {
             
             const builtAction = {
                 name: this.character.linkName(action.definition?.name, action.definition?.description),
+                name_raw: action.definition?.name,
                 isWeaponAttack: !!action.definition?.saveDcAbilityId || !!action.spellCastingAbilityId,
                 attackBonus: action.activation?.activationType === 1 ? spellAttackBonus : null,
                 save: action.definition?.saveDcAbilityId ? `DC${spellSaveDc} ${statKeys[action.definition?.saveDcAbilityId - 1]?.label}` : undefined,
@@ -280,6 +286,7 @@ export default class ActionsRenderer extends AbstractRenderer {
             
             const builtAction = {
                 name: this.character.linkName(action.name ?? "", action.description),
+                name_raw: action.name,
                 isWeaponAttack: false,
                 attackBonus: null,
                 damageDice: null,
@@ -306,6 +313,7 @@ export default class ActionsRenderer extends AbstractRenderer {
 
             const builtAction = {
                 name: this.character.linkName(action.name ?? "", action.description),
+                name_raw: action.name,
                 isWeaponAttack: false,
                 attackBonus,
                 damageDice,
@@ -326,8 +334,16 @@ export default class ActionsRenderer extends AbstractRenderer {
             return undefined;
         }
         const maximum = action.limitedUse.statModifierUsesId ? this.character.statsById[action.limitedUse.statModifierUsesId]?.mod : action.limitedUse.maxUses;
+
+        let used = action.limitedUse.numberUsed;
         
-        return {used: action.limitedUse.numberUsed, maximum, reset: [null, "short rest", "long rest", "day"][action.limitedUse.resetType ?? 0] ?? undefined};
+        const existingAction = [...this.existingFrontmatter?.actions ?? [], ...this.existingFrontmatter?.bonus_actions ?? [], ...this.existingFrontmatter?.reactions ?? [], ...this.existingFrontmatter?.otheractions ?? []].find(a => a.name_raw === action.name);
+
+        if (existingAction?.counter && this.pluginSettings.atlasResources){
+            used = existingAction.counter.used
+        }
+        
+        return {used, maximum, reset: [null, "short-rest", "long-rest", "day"][action.limitedUse.resetType ?? 0] ?? undefined};
     }
     
     private getActionResponse() {

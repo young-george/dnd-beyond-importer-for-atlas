@@ -6,13 +6,7 @@ statblock: true
 importer_version: 1.2.0
 dndbeyond_id: 163345362
 # ----- Override settings -----
-embedDndBeyond: undefined
-includeDescriptions: undefined
-importOnStartup: undefined
-importWhenOpening: undefined
-importSkillValues: undefined
-atlasResources: undefined
-registerToken: undefined
+
 # -------------------------------
 name: Vowyn Zornall
 species: "Gnome"
@@ -125,66 +119,81 @@ weapon_mastery:
   - name: "Graze (Glaive)"
 actions:
 - name: "Glaive"
+  name_raw: "Glaive"
   range: "10 ft "
   attack: "+7"
   damage: "1d10+4"
   type: "Slashing"
-  desc: "Heavy, Reach, Two-Handed, Graze "
+  desc: "Heavy, Reach, Two-Handed, Graze" 
 - name: "Unarmed Strike"
+  name_raw: "Unarmed Strike"
   range: "5 ft"
   attack: "+7"
   damage: "5"
   type: "Bludgeoning"
-  desc: " "
+  desc: "" 
 - name: "Warhammer"
+  name_raw: "Warhammer"
   range: "5 ft "
   attack: "+7"
   damage: "1d8+4"
   type: "Bludgeoning"
-  desc: "Versatile, Push "
+  desc: "Versatile, Push" 
 - name: "Create Tiny Clockwork Device"
+  name_raw: "Create Tiny Clockwork Device"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Graze (Glaive)"
+  name_raw: "Graze (Glaive)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Push (Warhammer)"
+  name_raw: "Push (Warhammer)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Tiny Clockwork Device: Dismantle"
+  name_raw: "Tiny Clockwork Device: Dismantle"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Topple (Battleaxe)"
+  name_raw: "Topple (Battleaxe)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 bonus_actions:
 - name: "Rage (Enter)"
+  name_raw: "Rage (Enter)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' checked/><input class='action-use' type='checkbox' checked/><input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 3
+    used: 2
+    reset: long-rest
+
 - name: "Tiny Clockwork Device: Activate"
+  name_raw: "Tiny Clockwork Device: Activate"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: ""
 spellcasting:
 - name: "Mending " 
   attack: ""

@@ -6,13 +6,7 @@ statblock: true
 importer_version: 1.2.0
 dndbeyond_id: 168818959
 # ----- Override settings -----
-embedDndBeyond: undefined
-includeDescriptions: undefined
-importOnStartup: undefined
-importWhenOpening: undefined
-importSkillValues: undefined
-atlasResources: undefined
-registerToken: undefined
+
 # -------------------------------
 name: Soveliss
 species: "Human"
@@ -122,70 +116,89 @@ tool_proficiencies: Calligrapher's Supplies
 weapon_mastery:
 actions:
 - name: "Dagger"
+  name_raw: "Dagger"
   range: "20 ft (60 ft)"
   attack: "+5"
   damage: "1d4+2"
   type: "Piercing"
-  desc: "Finesse, Light, Thrown, Nick "
+  desc: "Finesse, Light, Thrown, Nick" 
 - name: "Eldritch Blast"
+  name_raw: "Eldritch Blast"
   range: "120 ft"
   attack: "+6"
   damage: "1d10+3"
   type: "Force"
-  desc: " "
+  desc: "" 
 - name: "Primal Savagery"
+  name_raw: "Primal Savagery"
   range: "Self"
   attack: "+6"
   damage: "1d10"
   type: "Acid"
-  desc: " "
+  desc: "" 
 bonus_actions:
 - name: "Hex"
+  name_raw: "Hex"
   range: "90 ft"
   attack: ""
   damage: "1d6"
   type: "Necrotic"
-  desc: " "
+  desc: "" 
 - name: "Jump"
+  name_raw: "Jump"
   range: "Touch"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Awakened Mind"
+  name_raw: "Awakened Mind"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Awakened Mind: Clairvoyant Combatant"
+  name_raw: "Awakened Mind: Clairvoyant Combatant"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' />/ short rest"
+  desc: "" 
+  counter:
+    max: 1
+    used: 0
+    reset: short-rest
+
 - name: "Gaze of Two Minds: Perceive Senses"
+  name_raw: "Gaze of Two Minds: Perceive Senses"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 
 reactions:
 - name: "Hellish Rebuke"
+  name_raw: "Hellish Rebuke"
   range: "60 ft"
   attack: "DC14 DEX"
   damage: "2d10"
   type: "Fire"
-  desc: " "
+  desc: "" 
 
 otheractions:
 - name: "Magical Cunning"
+  name_raw: "Magical Cunning"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 1
+    used: 0
+    reset: long-rest
 spellcasting_ability: "CHA"
 spell_save_dc: 14
 spell_attack_bonus: +6

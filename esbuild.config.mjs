@@ -38,6 +38,7 @@ const context = await esbuild.context({
   treeShaking: true,
   outfile: "main.js",
   minify: prod,
+  loader: { '.md': 'text', '.webp': 'dataurl' },
 });
 
 if (prod) {

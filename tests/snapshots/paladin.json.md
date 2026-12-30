@@ -6,13 +6,7 @@ statblock: true
 importer_version: 1.2.0
 dndbeyond_id: 168838522
 # ----- Override settings -----
-embedDndBeyond: undefined
-includeDescriptions: undefined
-importOnStartup: undefined
-importWhenOpening: undefined
-importSkillValues: undefined
-atlasResources: undefined
-registerToken: undefined
+
 # -------------------------------
 name: Raya
 species: "Human"
@@ -124,128 +118,167 @@ weapon_mastery:
   - name: "Push (Pike)"
 actions:
 - name: "Javelin"
+  name_raw: "Javelin"
   range: "30 ft (120 ft)"
   attack: "+5"
   damage: "1d6+2"
   type: "Piercing"
-  desc: "Thrown, Slow "
+  desc: "Thrown, Slow" 
 - name: "Quarterstaff"
+  name_raw: "Quarterstaff"
   range: "5 ft "
   attack: "+5"
   damage: "1d6+2"
   type: "Bludgeoning"
-  desc: "Versatile, Topple "
+  desc: "Versatile, Topple" 
 - name: "Unarmed Strike"
+  name_raw: "Unarmed Strike"
   range: "5 ft"
   attack: "+5"
   damage: "3"
   type: "Bludgeoning"
-  desc: " "
+  desc: "" 
 - name: "Channel Divinity"
+  name_raw: "Channel Divinity"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 2
+    used: 0
+    reset: long-rest
+
 - name: "Push (Pike)"
+  name_raw: "Push (Pike)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Sacred Weapon: Imbue Weapon"
+  name_raw: "Sacred Weapon: Imbue Weapon"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Topple (Quarterstaff)"
+  name_raw: "Topple (Quarterstaff)"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 bonus_actions:
 - name: "Divine Favor"
+  name_raw: "Divine Favor"
   range: "Self"
   attack: ""
   damage: "1d4"
   type: "Radiant"
-  desc: " "
+  desc: "" 
 - name: "Divine Smite"
+  name_raw: "Divine Smite"
   range: "Self"
   attack: ""
   damage: "2d8"
   type: "Radiant"
-  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 1
+    used: 0
+    reset: long-rest
+
 - name: "Divine Smite"
+  name_raw: "Divine Smite"
   range: "Self"
   attack: ""
   damage: "2d8"
   type: "Radiant"
-  desc: " "
+  desc: "" 
 - name: "Divine Smite"
+  name_raw: "Divine Smite"
   range: "Self"
   attack: ""
   damage: "2d8"
   type: "Radiant"
-  desc: " "
+  desc: "" 
 - name: "Searing Smite"
+  name_raw: "Searing Smite"
   range: "Self"
   attack: "DC15 CON"
   damage: "1d6"
   type: "Fire, Fire"
-  desc: " "
+  desc: "" 
 - name: "Shield of Faith"
+  name_raw: "Shield of Faith"
   range: "60 ft"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Shield of Faith"
+  name_raw: "Shield of Faith"
   range: "60 ft"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Thunderous Smite"
+  name_raw: "Thunderous Smite"
   range: "Self"
   attack: "DC15 STR"
   damage: "2d6"
   type: "Thunder"
-  desc: " "
+  desc: "" 
 - name: "Channel Divinity: Divine Sense"
+  name_raw: "Channel Divinity: Divine Sense"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Lay On Hands: Heal"
+  name_raw: "Lay On Hands: Heal"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Lay On Hands: Healing Pool"
+  name_raw: "Lay On Hands: Healing Pool"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 35
+    used: 0
+    reset: long-rest
+
 - name: "Lay On Hands: Purify Poison"
+  name_raw: "Lay On Hands: Purify Poison"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 
 otheractions:
 - name: "Luck Points"
+  name_raw: "Luck Points"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: / long rest"
+  desc: "" 
+  counter:
+    max: 0
+    used: 0
+    reset: long-rest
 spellcasting_ability: "CHA"
 spell_save_dc: 15
 spell_attack_bonus: +7

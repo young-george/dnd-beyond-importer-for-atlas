@@ -6,13 +6,7 @@ statblock: true
 importer_version: 1.2.0
 dndbeyond_id: 168673586
 # ----- Override settings -----
-embedDndBeyond: undefined
-includeDescriptions: undefined
-importOnStartup: undefined
-importWhenOpening: undefined
-importSkillValues: undefined
-atlasResources: undefined
-registerToken: undefined
+
 # -------------------------------
 name: Therai
 species: "Tiefling"
@@ -121,94 +115,118 @@ tool_proficiencies: Disguise Kit, Thieves' Tools
 weapon_mastery:
 actions:
 - name: "Rapier"
+  name_raw: "Rapier"
   range: "5 ft "
   attack: "+6"
   damage: "1d8+3"
   type: "Piercing"
-  desc: "Finesse, Vex "
+  desc: "Finesse, Vex" 
 - name: "Scorching Ray"
+  name_raw: "Scorching Ray"
   range: "120 ft"
   attack: "+8"
   damage: "2d6"
   type: "Fire"
-  desc: " "
+  desc: "" 
 - name: "Vampiric Touch"
+  name_raw: "Vampiric Touch"
   range: "Self"
   attack: "+8"
   damage: "3d6"
   type: "Necrotic"
-  desc: " "
+  desc: "" 
 - name: "Witch Bolt"
+  name_raw: "Witch Bolt"
   range: "60 ft"
   attack: "+8"
   damage: "2d12 + 1d12"
   type: "Lightning, Lightning"
-  desc: " "
+  desc: "" 
 bonus_actions:
 - name: "Dragon's Breath"
+  name_raw: "Dragon's Breath"
   range: "Touch"
   attack: "DC16 DEX"
   damage: "3d6"
   type: "Acid, Cold, Fire, Lightning, Poison"
-  desc: " "
+  desc: "" 
 - name: "Misty Step"
+  name_raw: "Misty Step"
   range: "Self"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Shadow Blade"
+  name_raw: "Shadow Blade"
   range: "Self"
   attack: ""
   damage: "2d8"
   type: "Psychic"
-  desc: " "
+  desc: "" 
 - name: "Bladesong"
+  name_raw: "Bladesong"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: / long rest"
+  desc: "" 
+  counter:
+    max: 0
+    used: 0
+    reset: long-rest
+
 
 reactions:
 - name: "Counterspell"
+  name_raw: "Counterspell"
   range: "60 ft"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Feather Fall"
+  name_raw: "Feather Fall"
   range: "60 ft"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Shield"
+  name_raw: "Shield"
   range: "Self"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Reactive Spell"
+  name_raw: "Reactive Spell"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 
 otheractions:
 - name: "Arcane Recovery"
+  name_raw: "Arcane Recovery"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 1
+    used: 0
+    reset: long-rest
+
 - name: "Cantrip Formulas"
+  name_raw: "Cantrip Formulas"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: ""
 spellcasting_ability: "INT"
 spell_save_dc: 16
 spell_attack_bonus: +8

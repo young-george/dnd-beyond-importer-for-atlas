@@ -35,6 +35,7 @@ export interface DdbLimitedUses {
 }
 
 export interface HasLimitedUse {
+    name: string;
     limitedUse?: DdbLimitedUses;
 }
 
@@ -48,6 +49,7 @@ export interface CharacterAction {
     displayOrder?: number;
     save?: string;
     name: string;
+    name_raw?: string;
     description?: string;
     isWeaponAttack?: boolean;
     attackBonus: number | null;
@@ -413,6 +415,7 @@ export const DEFAULT_SETTINGS: DnDBeyondImporterSettings = {
 // "no status" — it's an explicit import of what D&D Beyond reports.
 export type AdvState = "advantage" | "disadvantage" | "none";
 
+
 export interface PartyInventory {
     data: {
         partyItems: {
@@ -421,6 +424,16 @@ export interface PartyInventory {
             equippedEntityId: number;
             grantedModifiers: DdbModifier[];
         }[];
+    };
+}
+
+interface FrontmatterAction {
+    name: string;
+    name_raw: string;
+    counter?: {
+        used: number;
+        maximum: number;
+        reset?: string;
     };
 }
 
@@ -452,4 +465,8 @@ export interface SheetFrontmatter {
         used: number;
     }[];
     notes_2?: string;
+    actions: FrontmatterAction[];
+    bonus_actions: FrontmatterAction[];
+    reactions: FrontmatterAction[];
+    otheractions: FrontmatterAction[];
 }

@@ -54,7 +54,7 @@
 }
 
 .dnd-beyond-imported-character {
-	iframe {
+	.dnd-frame, iframe {
 		position: absolute;
 		top: 0;
 		left: 0;

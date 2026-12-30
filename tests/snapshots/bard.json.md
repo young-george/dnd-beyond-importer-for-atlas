@@ -6,13 +6,7 @@ statblock: true
 importer_version: 1.2.0
 dndbeyond_id: 169957259
 # ----- Override settings -----
-embedDndBeyond: undefined
-includeDescriptions: undefined
-importOnStartup: undefined
-importWhenOpening: undefined
-importSkillValues: undefined
-atlasResources: undefined
-registerToken: undefined
+
 # -------------------------------
 name: Elerra
 species: "Tiefling"
@@ -122,76 +116,97 @@ tool_proficiencies: Bagpipes, Fiddle, Flute, Hand Drum, Pan Flute, Trumpet
 weapon_mastery:
 actions:
 - name: "Dagger"
+  name_raw: "Dagger"
   range: "20 ft (60 ft)"
   attack: "+6"
   damage: "1d4+3"
   type: "Piercing"
-  desc: "Finesse, Light, Thrown, Nick "
+  desc: "Finesse, Light, Thrown, Nick" 
 - name: "Dagger"
+  name_raw: "Dagger"
   range: "20 ft (60 ft)"
   attack: "+6"
   damage: "1d4+3"
   type: "Piercing"
-  desc: "Finesse, Light, Thrown, Nick "
+  desc: "Finesse, Light, Thrown, Nick" 
 - name: "Unarmed Strike"
+  name_raw: "Unarmed Strike"
   range: "5 ft"
   attack: "+3"
   damage: "1"
   type: "Bludgeoning"
-  desc: " "
+  desc: "" 
 bonus_actions:
 - name: "Healing Word"
+  name_raw: "Healing Word"
   range: "60 ft"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Mass Healing Word"
+  name_raw: "Mass Healing Word"
   range: "60 ft"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Bardic Inspiration"
+  name_raw: "Bardic Inspiration"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ short rest"
+  desc: "" 
+  counter:
+    max: 4
+    used: 0
+    reset: short-rest
+
 - name: "Bardic Inspiration"
+  name_raw: "Bardic Inspiration"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ short rest"
+  desc: "" 
+  counter:
+    max: 4
+    used: 0
+    reset: short-rest
+
 
 reactions:
 - name: "Combat Inspiration: Defense"
+  name_raw: "Combat Inspiration: Defense"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Combat Inspiration: Offense"
+  name_raw: "Combat Inspiration: Offense"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Countercharm"
+  name_raw: "Countercharm"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 
 otheractions:
 - name: "Regain Bardic Inspiration"
+  name_raw: "Regain Bardic Inspiration"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: ""
 spellcasting_ability: "CHA"
 spell_save_dc: 15
 spell_attack_bonus: +7

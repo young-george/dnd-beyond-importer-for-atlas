@@ -6,13 +6,7 @@ statblock: true
 importer_version: 1.2.0
 dndbeyond_id: 16051611
 # ----- Override settings -----
-embedDndBeyond: undefined
-includeDescriptions: undefined
-importOnStartup: undefined
-importWhenOpening: undefined
-importSkillValues: undefined
-atlasResources: undefined
-registerToken: undefined
+
 # -------------------------------
 name: Highflow Chugspout the 2nd
 species: "Skeleton"
@@ -122,74 +116,95 @@ weapon_proficiencies: Simple Weapons
 weapon_mastery:
 actions:
 - name: "Javelin"
+  name_raw: "Javelin"
   range: "30 ft (120 ft)"
   attack: "+5"
   damage: "1d6+2"
   type: "Piercing"
-  desc: "Thrown, Slow "
+  desc: "Thrown, Slow" 
 - name: "Mace"
+  name_raw: "Mace"
   range: "5 ft "
   attack: "+5"
   damage: "1d6+2"
   type: "Bludgeoning"
-  desc: "Sap "
+  desc: "Sap" 
 - name: "Unarmed Strike"
+  name_raw: "Unarmed Strike"
   range: "5 ft"
   attack: "+5"
   damage: "3"
   type: "Bludgeoning"
-  desc: " "
+  desc: "" 
 - name: "Guiding Bolt"
+  name_raw: "Guiding Bolt"
   range: "120 ft"
   attack: "+6"
   damage: "4d6"
   type: "Radiant"
-  desc: " "
+  desc: "" 
 - name: "Channel Divinity: Preserve Life"
+  name_raw: "Channel Divinity: Preserve Life"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Channel Divinity: Turn Undead"
+  name_raw: "Channel Divinity: Turn Undead"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 bonus_actions:
 - name: "Healing Word"
+  name_raw: "Healing Word"
   range: "60 ft"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Shield of Faith"
+  name_raw: "Shield of Faith"
   range: "60 ft"
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: "" 
 - name: "Harness Divine Power"
+  name_raw: "Harness Divine Power"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ long rest"
+  desc: "" 
+  counter:
+    max: 2
+    used: 0
+    reset: long-rest
+
 
 otheractions:
 - name: "Channel Divinity"
+  name_raw: "Channel Divinity"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " Uses: <input class='action-use' type='checkbox' /><input class='action-use' type='checkbox' />/ short rest"
+  desc: "" 
+  counter:
+    max: 2
+    used: 0
+    reset: short-rest
+
 - name: "Destroy Undead"
+  name_raw: "Destroy Undead"
   range: ""
   attack: ""
   damage: ""
   type: ""
-  desc: " "
+  desc: ""
 spellcasting_ability: "WIS"
 spell_save_dc: 14
 spell_attack_bonus: +6

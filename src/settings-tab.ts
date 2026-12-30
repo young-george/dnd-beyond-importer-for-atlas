@@ -37,7 +37,7 @@ export const SETTING_DEFINITIONS: Record<keyof DnDBeyondImporterSettings, {name:
     },
     atlasResources: {
         name: "Track resources in Atlas",
-        desc: "Track hit dice, heroic inspiration, death saves, and spell slots in Atlas, rather than D&D Beyond. When syncing a character, these fields will be skipped and not overwritten by D&D Beyond values.",
+        desc: "Track hit dice, heroic inspiration, death saves, spell slots, and action/ability uses in Atlas, rather than D&D Beyond. When syncing a character, these fields will be skipped and not overwritten by D&D Beyond values.",
     },
     registerToken: {
         name: "[BETA] Automatically register token in Atlas",
