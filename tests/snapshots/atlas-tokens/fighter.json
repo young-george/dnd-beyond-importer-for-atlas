@@ -1,1 +1,15 @@
-null
+[
+  {
+    "id": "token-Fighty McFightface",
+    "image": {
+      "data": [],
+      "type": "Buffer",
+    },
+    "name": "Fighty McFightface",
+    "playerCharacter": true,
+    "statblockPath": "Characters/Test Campaign/Fighty McFightface.md",
+    "tags": [
+      "D&D Beyond Character",
+    ],
+  },
+]

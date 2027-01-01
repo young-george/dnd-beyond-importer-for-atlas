@@ -1,1 +1,15 @@
-null
+[
+  {
+    "id": "token-Elerra",
+    "image": {
+      "data": [],
+      "type": "Buffer",
+    },
+    "name": "Elerra",
+    "playerCharacter": true,
+    "statblockPath": "Characters/Test Campaign/Elerra.md",
+    "tags": [
+      "D&D Beyond Character",
+    ],
+  },
+]

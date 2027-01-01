@@ -2,22 +2,22 @@
   "description": "Test Campaign",
   "tokens": [
     {
-      "id": "token-1-ddbi",
+      "id": "token-Character 1",
       "name": "Character 1",
-      "size": 1,
-      "statblockPath": "Character 1.md"
+      "collectionId": "collection-1",
+      "imagePath": "Images/Character 1_1.png"
     },
     {
-      "id": "token-2-ddbi",
+      "id": "token-Character 2",
       "name": "Character 2",
-      "size": 1,
-      "statblockPath": "Character 2.md"
+      "collectionId": "collection-1",
+      "imagePath": "Images/Character 2_1.png"
     }
   ],
   "atlasRecord": {
     "format": 1,
     "name": "Test Campaign",
-    "collection": "Default",
+    "collection": "collection-1",
     "tags": [
       "D&D Beyond Importer"
     ],

@@ -1,1 +1,15 @@
-null
+[
+  {
+    "id": "token-Highflow Chugspout the 2nd",
+    "image": {
+      "data": [],
+      "type": "Buffer",
+    },
+    "name": "Highflow Chugspout the 2nd",
+    "playerCharacter": true,
+    "statblockPath": "Characters/Test Campaign/Highflow Chugspout the 2nd.md",
+    "tags": [
+      "D&D Beyond Character",
+    ],
+  },
+]

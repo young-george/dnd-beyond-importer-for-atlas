@@ -1,5 +1,10 @@
 # Release Notes
 
+## 1.2.2
+- Update 'Automatically register token in Atlas' to use official Atlas token creation APIs. Creating a token with Atlas registration
+enabled will now cause Atlas' token creation screen to appear, giving you more control of the appearance of the token (like 
+zoom, position, ring appearance, etc.).
+
 ## 1.2.1
 - Support Atlas' new counters per action/ability use, allowing for more accurate tracking of uses in Atlas.
     - Requires latest version of Atlas and the [5e 2024 character sheet](obsidian://atlas-vtt-install?uid=84b6a9acf6503e644507e6a17b00ea53&version=6) template.

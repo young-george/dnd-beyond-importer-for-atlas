@@ -3,7 +3,7 @@ cssClasses: ["dnd-beyond-imported-character"]
 obsidianUIMode: preview
 atlas-template: "5e-2024-character-sheet-4r8tqz"
 statblock: true
-importer_version: 1.2.0
+importer_version: 1.2.2
 dndbeyond_id: 168818959
 # ----- Override settings -----
 

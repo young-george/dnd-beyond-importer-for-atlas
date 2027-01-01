@@ -1,1 +1,15 @@
-null
+[
+  {
+    "id": "token-Soveliss",
+    "image": {
+      "data": [],
+      "type": "Buffer",
+    },
+    "name": "Soveliss",
+    "playerCharacter": true,
+    "statblockPath": "Characters/Test Campaign/Soveliss.md",
+    "tags": [
+      "D&D Beyond Character",
+    ],
+  },
+]

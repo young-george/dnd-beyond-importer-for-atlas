@@ -1,1 +1,15 @@
-null
+[
+  {
+    "id": "token-Therai",
+    "image": {
+      "data": [],
+      "type": "Buffer",
+    },
+    "name": "Therai",
+    "playerCharacter": true,
+    "statblockPath": "Characters/Test Campaign/Therai.md",
+    "tags": [
+      "D&D Beyond Character",
+    ],
+  },
+]

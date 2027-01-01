@@ -1,1 +1,15 @@
-null
+[
+  {
+    "id": "token-Monk",
+    "image": {
+      "data": [],
+      "type": "Buffer",
+    },
+    "name": "Monk",
+    "playerCharacter": true,
+    "statblockPath": "Characters/Test Campaign/Monk.md",
+    "tags": [
+      "D&D Beyond Character",
+    ],
+  },
+]

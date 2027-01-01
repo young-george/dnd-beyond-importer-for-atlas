@@ -22,7 +22,7 @@ import TemplateManager from "./src/template-manager";
 import Utilities from "./src/utilities";
 import AtlasRegistrator from "./src/atlas-registrator";
 import { NEEDS_API, isSupported, onAtlasReady } from './atlas';
-import {CompanionNote, NewToken} from "./atlas-api";
+import {CompanionNote, TokenForCreator} from "./atlas-api";
 import changelog from './RELEASE_NOTES.md';
 
 declare global {
@@ -40,7 +40,7 @@ function extractCharacterId(url: string): string | null {
 	return null;
 }
 
-const RELEASE_NOTES: CompanionNote[] = changelog
+const RELEASE_NOTES: CompanionNote[] = (changelog as string)
 	.split(/^## /m)
 	.slice(1)
 	.map((release) => {
@@ -71,7 +71,6 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 				}));
 			}
 			if (!isSupported(api)) return;
-			// Register everything else here.
 		});
 		
 		this.app.workspace.onLayoutReady(async () => {
@@ -253,13 +252,16 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 			settingsOverrides!.registerToken = true;
 		} 
 		
-		await Promise.all(baseCharacterData.campaign.characters.map(async (campaignCharacter) => await this.importCharacter(campaignCharacter.characterId.toString(), settingsOverrides, {campaignName: baseCharacterData.campaign?.name, isCampaignImport: true, createEncounter: campaignSettings?.createEncounter}, forceSkipAtlasResources)));
+		const newTokens = await Promise.all(baseCharacterData.campaign.characters.map(async (campaignCharacter) => await this.importCharacter(campaignCharacter.characterId.toString(), settingsOverrides, {campaignName: baseCharacterData.campaign?.name, isCampaignImport: true, createEncounter: campaignSettings?.createEncounter}, forceSkipAtlasResources)));
+		
+		const registeredTokens = await AtlasRegistrator.registerTokens(this.pluginSettings, settingsOverrides, campaignSettings, newTokens.filter(t => t != undefined), this);
 
-		await AtlasRegistrator.registerEncounter(baseCharacterData.campaign, campaignSettings, this.app);
+		await AtlasRegistrator.registerEncounter(baseCharacterData.campaign, registeredTokens, campaignSettings, this.app, this);
+		
 		new Notice(`✅ Imported campaign ${baseCharacterData.campaign.name}.`, 3000);
 	}
 	
-	async importCharacter(idOrUrl: string, settingsOverrides?: Partial<DnDBeyondImporterSettings>, campaignSettings?: Partial<CampaignImportSettings>, forceSkipAtlasResources: boolean = false): Promise<void> {
+	async importCharacter(idOrUrl: string, settingsOverrides?: Partial<DnDBeyondImporterSettings>, campaignSettings?: Partial<CampaignImportSettings>, forceSkipAtlasResources: boolean = false): Promise<TokenForCreator | undefined> {
 		new TemplateManager(this.app).verifyTemplate();
 		
 		if (campaignSettings?.importCampaign) {
@@ -354,9 +356,14 @@ export default class DnDBeyondImporterPlugin extends Plugin {
 			}
 		}
 		
-		await AtlasRegistrator.registerToken(settingsToUse, settingsOverrides, campaignSettings, character, imageDirectory, folder, this.app, this);
+		if (!campaignSettings?.isCampaignImport){
+			const newToken = await AtlasRegistrator.getNewToken(character, imageDirectory, folder, this.app);
+			await AtlasRegistrator.registerTokens(settingsToUse, settingsOverrides, campaignSettings, [newToken], this);
+		}
 		
 		new Notice(`✅ Imported ${character.name ?? "character"}.`, 3000);
+		
+		return AtlasRegistrator.getNewToken(character, imageDirectory, folder, this.app);
 	}
 
 	private async fetchCharacterData(idOrUrl: string) {

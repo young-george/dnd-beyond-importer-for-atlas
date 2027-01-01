@@ -1,1 +1,15 @@
-null
+[
+  {
+    "id": "token-Ak'tar",
+    "image": {
+      "data": [],
+      "type": "Buffer",
+    },
+    "name": "Ak'tar",
+    "playerCharacter": true,
+    "statblockPath": "Characters/Test Campaign/Ak'tar.md",
+    "tags": [
+      "D&D Beyond Character",
+    ],
+  },
+]

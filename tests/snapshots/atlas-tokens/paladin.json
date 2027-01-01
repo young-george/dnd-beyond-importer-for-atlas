@@ -1,1 +1,15 @@
-null
+[
+  {
+    "id": "token-Raya",
+    "image": {
+      "data": [],
+      "type": "Buffer",
+    },
+    "name": "Raya",
+    "playerCharacter": true,
+    "statblockPath": "Characters/Test Campaign/Raya.md",
+    "tags": [
+      "D&D Beyond Character",
+    ],
+  },
+]

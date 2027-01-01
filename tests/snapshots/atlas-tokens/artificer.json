@@ -1,1 +1,15 @@
-null
+[
+  {
+    "id": "token-A.E.G.I.S.",
+    "image": {
+      "data": [],
+      "type": "Buffer",
+    },
+    "name": "A.E.G.I.S.",
+    "playerCharacter": true,
+    "statblockPath": "Characters/Test Campaign/A.E.G.I.S..md",
+    "tags": [
+      "D&D Beyond Character",
+    ],
+  },
+]

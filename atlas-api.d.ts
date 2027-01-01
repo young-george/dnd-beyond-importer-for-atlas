@@ -1,5 +1,5 @@
 /**
- * Type definitions for the Atlas VTT plugin API, version 0.4.
+ * Type definitions for the Atlas VTT plugin API, version 0.5.
  * Documentation: https://atlas-vtt.dev/docs/api
  *
  * Add this file to your source directory and import from it with `import type`. It contains no runtime code.
@@ -8,11 +8,6 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 import type { EventRef, TFile } from 'obsidian';
-
-declare module '*.md' {
-  const text: string;
-  export default text;
-}
 
 declare module 'obsidian' {
   interface Workspace {
@@ -33,21 +28,6 @@ export type Remove = () => void;
 
 /** Fills `el`, a row of Appearance settings, while the panel shows it; what it returns runs when the panel goes. */
 export type SettingMount = (el: HTMLElement) => (() => void) | void;
-
-/** A tab of the asset manager that `assetManager.open` can open on. */
-export type AssetManagerTabId = 'scenes' | 'maps' | 'encounters' | 'tokens' | 'party' | 'books';
-
-/** What `assetManager.open` shows as the manager opens, over the place it was left at. */
-export interface AssetManagerShow {
-  /**
-   * Library assets (tokens, maps, encounters, scenes) by id: the manager shows the collection that holds the first one it
-   * knows, with those of them in that collection selected and scrolled to, and no search or tag filter hiding them.
-   * Ids it does not know are left out; with none it knows, it opens as without them.
-   */
-  readonly ids?: readonly string[];
-  /** Text for the search field, as the GM would type it. */
-  readonly search?: string;
-}
 
 /** The layer over one Atlas view where plugins put panels of their own. */
 export interface ViewOverlayHost {
@@ -200,7 +180,7 @@ export interface AtlasApi {
     /**
      * Makes a library token as Atlas's token creator does: the art converted and cropped into the
      * ring, written to Atlas's assets folder with a thumbnail, and the token recorded in the
-     * collection. Rejects input that is not a token, and a collection the library does not hold.
+     * collection. With `whole` the GM can move all of the art in Edit token and let it come over the ring. Rejects input that is not a token, and a collection the library does not hold.
      */
     readonly create: (token: NewToken) => Promise<CreatedToken>;
     /**
@@ -236,15 +216,7 @@ export interface AtlasApi {
     /** The library's books, of every provider, once Atlas has read them: an empty list means the library holds none. */
     readonly list: () => Promise<readonly BookSummary[]>;
   };
-  readonly assetManager: {
-    /**
-     * Opens the asset manager over the window on `tab`, or where it was left.
-     * `show` names assets to show selected, or text for its search field.
-     */
-    readonly open: (tab?: AssetManagerTabId, show?: AssetManagerShow) => void;
-    /** Closes the asset manager where it is open. */
-    readonly close: () => void;
-  };
+  readonly assetManager: AssetManagerApi;
   readonly playerView: {
     /**
      * Shows a picture to the players as Atlas's "Display on player view" shows an image of the vault: in the player
@@ -316,12 +288,40 @@ export interface CollectionSummary {
   readonly statblockRoles: readonly StatblockRoleSummary[];
 }
 
+/**
+ * A square over a picture, all three in fractions of the picture's width: its left edge, its top edge (also by the width,
+ * so 1 is the middle of a picture twice as tall as wide) and its side. It may reach past the picture's edges.
+ */
+export interface PictureSquare {
+  readonly x: number;
+  readonly y: number;
+  readonly side: number;
+}
+
+/**
+ * Since API 0.5. The whole art behind a token's square `image`, as Create tokens keeps it: Atlas draws this picture in
+ * place of the square one, so in Edit token the GM can move and zoom all of it and let it come over the ring (Overflow).
+ * Until then the ring cuts it.
+ */
+export interface WholeArt {
+  /** The art's bytes, of any proportions: a still PNG, JPEG, WebP, GIF or BMP of at most 16 MiB. See-through art gets vellum behind it. */
+  readonly image: ArrayBuffer;
+  /**
+   * The square of this picture that the token's `image` shows. Atlas lays the art so that it lies in the ring as `image`
+   * alone would, by `libraryTokens.ring()`. A token holds art 3 token diameters long: of a longer
+   * picture, what lies farthest from this square is cut off, and the rest lies where it did.
+   */
+  readonly frame: PictureSquare;
+}
+
 /** A library token to make. */
 export interface NewToken {
   readonly collectionId: string;
   readonly name: string;
   /** The art's bytes: a PNG, JPEG, WebP, GIF or BMP. */
   readonly image: ArrayBuffer;
+  /** Since API 0.5: the art `image` is a square of, for a still `image`. An older Atlas ignores it and makes the token from `image`. */
+  readonly whole?: WholeArt;
   /** The statblock note the token links; the note need not exist yet, and nothing is written into it. */
   readonly statblockPath?: string;
   /**
@@ -331,15 +331,40 @@ export interface NewToken {
   readonly tags?: readonly string[];
   /** Its ring and colour, which its placed tokens follow; left out, Atlas's default ring. See-through art in a ring gets vellum behind it, as in Create tokens. */
   readonly look?: LookInput;
+  /**
+   * Since API 0.5: what your plugin knows the token by, a text of at most 200 characters, best begun with your plugin's
+   * id. It is kept with the token and listed with it, whatever the GM renames it to and wherever they move it, so a call
+   * cut off before it answered can be told from one that made nothing. The GM never sees it. An older Atlas ignores it.
+   */
+  readonly key?: string;
+  /** Since API 0.5: `true` makes the token a player character, as "Make player character" in the asset manager does: it stands under Players, and sees once placed on a map. An older Atlas ignores it. */
+  readonly playerCharacter?: boolean;
+}
+
+/** A token for the token creator (`assetManager.createTokens`): what `libraryTokens.create` takes, but for the collection, which the GM chooses there. */
+export type TokenForCreator = Omit<NewToken, 'collectionId'>;
+
+/** A token the GM made in the token creator, as they left it there. */
+export interface TokenMadeByGm extends CreatedToken {
+  readonly name: string;
+  readonly collectionId: string;
 }
 
 /** What to change on a library token; a field left out stays. */
 export interface TokenChange {
   readonly name?: string;
-  /** New art's bytes (PNG, JPEG, WebP, GIF, BMP), converted and cropped into the ring as `create` does. */
+  /**
+   * New art's bytes (PNG, JPEG, WebP, GIF, BMP), converted and cropped into the ring as `create` does. Where the GM gives
+   * the token other art while the call runs, theirs stays, and the call makes the rest of the change.
+   */
   readonly image?: ArrayBuffer;
-  /** The statblock note the token links. */
-  readonly statblockPath?: string;
+  /**
+   * Since API 0.5: the art the new `image` is a square of; refused without `image`. It takes the place of the whole art the
+   * token had. New art without it leaves the token no whole art.
+   */
+  readonly whole?: WholeArt;
+  /** The statblock note the token links. Since API 0.5 `null` takes its link away; an older Atlas refuses it. Neither note is written. */
+  readonly statblockPath?: string | null;
   /** Tags that replace the token's own, taken as `create` takes them; left out, the token keeps its tags. */
   readonly tags?: readonly string[];
   /**
@@ -347,6 +372,11 @@ export interface TokenChange {
    * them on every map, but for what was changed on a placed token itself.
    */
   readonly look?: LookInput | null;
+  /**
+   * Since API 0.5: `true` makes the token a player character, `false` no longer one. Tokens already on a map keep the
+   * sight they have. An older Atlas ignores it beside other changes and refuses it alone: ask for API 0.5 first.
+   */
+  readonly playerCharacter?: boolean;
 }
 
 /** A library token made by `libraryTokens.create` or changed by `libraryTokens.update`. */
@@ -368,6 +398,12 @@ export interface LibraryTokenSummary {
   readonly tags: readonly string[];
   /** Its own ring and colour, where it has one: its placed tokens follow them. */
   readonly look?: LookSummary;
+  /** Since API 0.5: when it was last changed, in milliseconds since 1970; any change of it sets it, the GM's too. */
+  readonly modifiedAt?: number;
+  /** Since API 0.5: the key it was made with (`NewToken.key`), where it was made with one. */
+  readonly key?: string;
+  /** Since API 0.5: there, and `true`, for a player character. */
+  readonly playerCharacter?: true;
 }
 
 /** A circle over a picture, in fractions of the picture's side from its top-left corner. */
@@ -605,24 +641,28 @@ export interface FieldMark {
 export interface SheetArt {
   /** Any address an image loads from (a vault resource path, a `blob:` or `data:` address); null for an empty socket. */
   readonly src: string | null;
+  /** Since API 0.5: the vault path of the file `src` shows, where it shows one. Art of a library token is drawn with that token's look. */
+  readonly imagePath?: string;
   /** The collection whose tokens the panel lists; Atlas's default collection without it. */
   readonly collectionId?: string;
+  /** Since API 0.5: a way to art that only the plugin has, as a button over the panel's choices. `label` is shown as it is; the panel closes, then `run` is called. */
+  readonly pick?: { readonly label: string; readonly run: () => void };
   readonly onChoose: (choice: ArtChoice) => void;
 }
 
 /** What the user chose in a sheet's token panel: a library token, a vault image, or no art. */
 export type ArtChoice =
-  | {
-    readonly kind: 'token';
-    readonly tokenId: string;
-    /** The vault path of the token's art. */
-    readonly imagePath: string;
-    readonly name: string;
-    /** The statblock note the token links; null for none. */
-    readonly linkedNote: string | null;
-  }
-  | { readonly kind: 'image'; readonly path: string }
-  | { readonly kind: 'remove' };
+    | {
+  readonly kind: 'token';
+  readonly tokenId: string;
+  /** The vault path of the token's art. */
+  readonly imagePath: string;
+  readonly name: string;
+  /** The statblock note the token links; null for none. */
+  readonly linkedNote: string | null;
+}
+    | { readonly kind: 'image'; readonly path: string }
+    | { readonly kind: 'remove' };
 
 /** A sheet shown by `statblocks.sheet`. */
 export interface SheetHandle {
@@ -863,4 +903,56 @@ export interface CompanionsApi {
    * same id replaces the first; the first one's `Remove` then does nothing. Call it once Atlas announces its API.
    */
   readonly signIn: (companion: CompanionSignIn) => Remove;
+}
+
+/** A tab of the asset manager that `assetManager.open` can open on. */
+export type AssetManagerTabId = 'scenes' | 'maps' | 'encounters' | 'tokens' | 'party' | 'books';
+
+/** What `assetManager.open` shows as the manager opens, over the place it was left at. */
+export interface AssetManagerShow {
+  /**
+   * Library assets (tokens, maps, encounters, scenes) by id: the manager shows the collection that holds the first one it
+   * knows, with those of them in that collection selected and scrolled to, and no search or tag filter hiding them.
+   * Ids it does not know are left out; with none it knows, it opens as without them.
+   */
+  readonly ids?: readonly string[];
+  /** Text for the search field, as the GM would type it. */
+  readonly search?: string;
+}
+
+/** How the token editor of `assetManager.editTokens` closed. */
+export interface EditedTokens {
+  /** Whether the GM saved: at least one of the tokens was stored. */
+  readonly saved: boolean;
+}
+
+/** Atlas's asset manager, its token creator and its token editor. */
+export interface AssetManagerApi {
+  /**
+   * Opens the asset manager over the window on `tab`, or where it was left.
+   * `show` names assets to show selected, or text for its search field.
+   */
+  readonly open: (tab?: AssetManagerTabId, show?: AssetManagerShow) => void;
+  /**
+   * Since API 0.5. Opens Atlas's token creator with a card for each of `tokens`, all selected, where the GM chooses ring,
+   * background, depth, name, tags and collection and takes out what they do not want. Nothing is stored until they press
+   * Create, and nothing at all where they close it instead; cards left in the asset manager's own creator are not
+   * touched. `collectionId` is the collection it opens with; left out, Atlas's default. It lies over everything in
+   * Atlas's window, plugins' panels included. Resolves once it has closed, with what became of each token, in the order
+   * given: null for one that was not made. One is named also where the vault could not say whether it was stored, so look
+   * it up (`libraryTokens.list`) before you count on it. While a creator or editor of these calls is open already, nothing opens and
+   * all are null. Rejects, before anything opens, for a token `libraryTokens.create` would refuse, and for an unknown
+   * collection.
+   */
+  readonly createTokens: (tokens: readonly TokenForCreator[], collectionId?: string) => Promise<readonly (TokenMadeByGm | null)[]>;
+  /**
+   * Since API 0.5. Opens Atlas's token editor on the library tokens `ids` names, in that order and all selected, so a
+   * ring, background or depth chosen there goes to all of them. It lies over everything in Atlas's window, plugins'
+   * panels included, without the asset manager, and closing it leaves the GM where they were. Resolves once it has
+   * closed. Ids that name no token are left out; with none left, or while such an editor is open already, nothing opens
+   * and it resolves with `saved` false. Rejects what is no list of ids.
+   */
+  readonly editTokens: (ids: readonly string[]) => Promise<EditedTokens>;
+  /** Closes the asset manager where it is open. */
+  readonly close: () => void;
 }
